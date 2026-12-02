@@ -34,7 +34,7 @@ async function sendPDFEmail(email: string, pdfData: string, kosztorysData: any):
           <p><strong>Powierzchnia:</strong> ${kosztorysData.powierzchnia} m²</p>
           <p><strong>Rodzaj powierzchni:</strong> ${kosztorysData.rodzajPowierzchni}</p>
           <p><strong>Kolor:</strong> ${kosztorysData.kolor}</p>
-          <p><strong>Koszt całkowity:</strong> <span style="color: #059669; font-size: 18px; font-weight: bold;">${kosztorysData.kosztCalkowity} zł</span></p>
+          <p><strong>Wycena netto:</strong> <span style="color: #059669; font-size: 18px; font-weight: bold;">${kosztorysData.kosztCalkowity} zł netto</span></p>
         </div>
 
         <div style="background: #ecfdf5; padding: 15px; border-radius: 8px; border-left: 4px solid #10b981;">

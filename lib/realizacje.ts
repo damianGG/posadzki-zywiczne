@@ -102,7 +102,7 @@ function mapToRealizacja(data: RealizacjaData): Realizacja {
  * Get all realizacje from Supabase database
  * This function is async and fetches from the database
  */
-export const getAllRealizacje = cache(async (): Promise<Realizacja[]> => {
+export const getAllRealizacje = cache(async (requireDatabase = false): Promise<Realizacja[]> => {
   let databaseProjects: Realizacja[] = [];
   try {
     const result = await listRealizacje({
@@ -114,9 +114,12 @@ export const getAllRealizacje = cache(async (): Promise<Realizacja[]> => {
     if (result.success && result.data) {
       databaseProjects = result.data.map(mapToRealizacja);
     } else {
+      if (requireDatabase) throw new Error('Nie można pobrać kompletnej listy realizacji.');
       console.error('Error loading realizacje from database:', result.error);
     }
   } catch (error) {
+    // A sitemap must never cache the two local fallback entries as a full list.
+    if (requireDatabase) throw error;
     console.error('Error loading realizacje:', error);
   }
 

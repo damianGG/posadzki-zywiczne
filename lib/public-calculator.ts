@@ -7,6 +7,7 @@ import {
   type Service, type SurfaceType, type StepConfig,
 } from "@/lib/neon-calculator";
 import { calculateFloorEstimate } from "@/lib/calculator-engine";
+import { applyConfirmedServiceTerms, CALCULATOR_PRICE_TERMS, CALCULATOR_PRICE_NOTE, CALCULATOR_WARRANTY_NOTE } from "@/lib/calculator-terms";
 
 export class CalculatorInputError extends Error {
   constructor(message: string) { super(message); this.name = "CalculatorInputError"; }
@@ -17,7 +18,7 @@ type DatabaseCatalog = {
   roomTypes: RoomType[]; concreteStates: ConcreteState[]; stepConfigs: StepConfig[];
 };
 
-const catalogFromDatabase = unstable_cache(async (): Promise<DatabaseCatalog> => {
+export const getCalculatorCatalog = unstable_cache(async (): Promise<DatabaseCatalog> => {
   const [s, c, a, r, b, steps] = await Promise.all([
     getAllSurfaceTypes(), getAllColors(), getAllServices(),
     getAllRoomTypes(), getAllConcreteStates(), getAllStepConfigs(),
@@ -27,10 +28,10 @@ const catalogFromDatabase = unstable_cache(async (): Promise<DatabaseCatalog> =>
     throw new Error("Cennik jest obecnie niedostępny.");
   }
   return {
-    surfaceTypes: s.data, colors: c.data, services: a.data || [],
+    surfaceTypes: s.data, colors: c.data, services: (a.data || []).map(applyConfirmedServiceTerms),
     roomTypes: r.data, concreteStates: b.data || [], stepConfigs: steps.data || [],
   };
-}, ["public-calculator-v1"], { revalidate: 60 });
+}, ["public-calculator-net-included-cokol-v2"], { revalidate: 60 });
 
 const numeric = (value: number | null | undefined) =>
   value == null ? null : Number(value);
@@ -52,9 +53,11 @@ const publicService = (s: Service) => ({
   is_included_in_floor_price: Boolean(s.is_included_in_floor_price),
 });
 export async function getPublicCalculatorOptions() {
-  const config = await catalogFromDatabase();
+  const config = await getCalculatorCatalog();
   return {
     version: "1", currency: "PLN", source: "aktualny cennik posadzkizywiczne.com",
+    ...CALCULATOR_PRICE_TERMS,
+    warranty_note: CALCULATOR_WARRANTY_NOTE,
     rooms: config.roomTypes.filter(x => x.is_available !== false).map(x => ({ id: x.room_id, name: x.name })),
     surfaces: config.surfaceTypes.filter(x => x.is_active !== false).map(publicSurface),
     colors: config.colors.filter(x => x.is_active !== false).map(publicColor),
@@ -65,7 +68,7 @@ export async function getPublicCalculatorOptions() {
     steps: {
       concrete_state_required_for_garage: config.stepConfigs.find(x => x.step_id === "concrete_state")?.is_visible !== false,
     },
-    note: "Stawki są orientacyjne; wynik może wymagać obwodu, oględzin i potwierdzenia podatku VAT.",
+    note: CALCULATOR_PRICE_NOTE,
   };
 }
 function requiredString(value: unknown, name: string) {
@@ -97,7 +100,7 @@ export async function createPublicEstimate(body: unknown) {
       serviceIds.some(x => typeof x !== "string" || x.length > 100))) {
     throw new CalculatorInputError("service_ids musi być listą maksymalnie 30 identyfikatorów.");
   }
-  const catalog = await catalogFromDatabase();
+  const catalog = await getCalculatorCatalog();
   const room = catalog.roomTypes.find(x => x.room_id === roomId && x.is_available !== false);
   const surface = catalog.surfaceTypes.find(x => x.type_id === surfaceId && x.is_active !== false);
   const color = catalog.colors.find(x => x.color_id === colorId && x.is_active !== false);
@@ -137,6 +140,7 @@ export async function createPublicEstimate(body: unknown) {
   });
   return {
     ...calculation,
+    warranty_note: CALCULATOR_WARRANTY_NOTE,
     room: { id: room.room_id, name: room.name },
     surface: { id: surface.type_id, name: surface.name },
     color: { id: color.color_id, name: color.name },

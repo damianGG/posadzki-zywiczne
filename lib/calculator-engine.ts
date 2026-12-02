@@ -1,3 +1,5 @@
+import { CALCULATOR_PRICE_TERMS } from "./calculator-terms";
+
 /**
  * Single deterministic calculation engine shared by the public calculator and
  * read-only AI endpoints. No database, React or network dependencies.
@@ -99,6 +101,8 @@ export function calculateFloorEstimate(params: CalculationParams) {
   const complete = missing.length === 0;
   return {
     currency: "PLN" as const,
+    ...CALCULATOR_PRICE_TERMS,
+    total_gross_pln: null,
     area_m2: area,
     perimeter_m: perimeter ?? null,
     items: rows,
@@ -107,8 +111,8 @@ export function calculateFloorEstimate(params: CalculationParams) {
     price_per_m2_pln: complete ? money(known / area) : null,
     complete,
     missing_information: missing.length
-      ? [{ field: "perimeter_m", reason: "Podaj obwód pomieszczenia w mb, aby doliczyć wybrane cokoły lub uszczelnienia." }]
+      ? [{ field: "perimeter_m", reason: "Podaj obwód pomieszczenia w mb, aby doliczyć wybrane usługi rozliczane za mb." }]
       : [],
-    disclaimer: "Wycena orientacyjna, niewiążąca. Wymaga potwierdzenia stanu i wilgotności podłoża, zakresu robót, terminu, dojazdu oraz zasad naliczenia VAT.",
+    disclaimer: "Wycena orientacyjna, niewiążąca; wszystkie kwoty netto. Wymaga potwierdzenia stanu i wilgotności podłoża, zakresu robót, terminu, dojazdu oraz stawki VAT i ceny brutto w indywidualnej ofercie.",
   };
 }
