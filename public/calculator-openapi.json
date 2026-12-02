@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "PosadzkiŻywiczne — API kalkulatora",
-    "version": "1.0.0",
-    "description": "Publiczne, bezpieczne API do niewiążących wycen posadzek. Nie wystawia ofert handlowych i nie wysyła zapytań."
+    "version": "1.1.0",
+    "description": "Publiczne, bezpieczne API do niewiążących wycen posadzek. Nie wystawia ofert handlowych i nie wysyła zapytań. Wszystkie kwoty netto, bez VAT. Cokół w cenie posadzki. Stawka VAT i cena brutto wymagają indywidualnej oferty."
   },
   "servers": [
     {
@@ -21,7 +21,34 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "price_basis",
+                    "vat_included",
+                    "vat_rate",
+                    "vat_note",
+                    "warranty_note"
+                  ],
+                  "properties": {
+                    "price_basis": {
+                      "type": "string",
+                      "const": "net"
+                    },
+                    "vat_included": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "vat_rate": {
+                      "type": "null",
+                      "description": "Stawkę VAT potwierdza indywidualna oferta."
+                    },
+                    "vat_note": {
+                      "type": "string"
+                    },
+                    "warranty_note": {
+                      "type": "string"
+                    }
+                  }
                 }
               }
             }
@@ -36,7 +63,7 @@
       "post": {
         "operationId": "calculateResinFloorEstimate",
         "summary": "Oblicz orientacyjną wycenę",
-        "description": "Przy braku obwodu, gdy potrzebny do cokołów, total_pln=null i brakujące dane w missing_information. Bez arbitralnych rabatów.",
+        "description": "Przy braku obwodu dla wybranych płatnych usług za mb total_pln=null, a missing_information opisuje brakujące dane. Cokół jest w cenie i sam nie wymaga obwodu do wyceny. Wszystkie kwoty netto; bez arbitralnych rabatów. Gwarancja 10 lat dotyczy systemów balkonowych na warunkach oferty i umowy, nie wszystkich posadzek.",
         "requestBody": {
           "required": true,
           "content": {
@@ -90,7 +117,93 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "price_basis",
+                    "vat_included",
+                    "vat_rate",
+                    "vat_note",
+                    "warranty_note",
+                    "currency",
+                    "items",
+                    "known_subtotal_pln",
+                    "total_pln",
+                    "total_gross_pln",
+                    "complete",
+                    "missing_information"
+                  ],
+                  "properties": {
+                    "price_basis": {
+                      "type": "string",
+                      "const": "net"
+                    },
+                    "vat_included": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "vat_rate": {
+                      "type": "null",
+                      "description": "Stawkę VAT potwierdza indywidualna oferta."
+                    },
+                    "vat_note": {
+                      "type": "string"
+                    },
+                    "warranty_note": {
+                      "type": "string"
+                    },
+                    "currency": {
+                      "type": "string",
+                      "const": "PLN"
+                    },
+                    "known_subtotal_pln": {
+                      "type": "number",
+                      "description": "Suma znanych pozycji netto, bez brakujących usług."
+                    },
+                    "total_pln": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "description": "Pełna wycena netto; null, jeśli brakuje danych."
+                    },
+                    "total_gross_pln": {
+                      "type": "null",
+                      "description": "Cena brutto wymaga potwierdzenia stawki VAT."
+                    },
+                    "complete": {
+                      "type": "boolean"
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "amount_pln": {
+                            "type": "number",
+                            "description": "Wartość netto pozycji."
+                          },
+                          "included_in_floor_price": {
+                            "type": "boolean",
+                            "description": "true: pozycja wliczona w cenę posadzki, bez dopłaty."
+                          }
+                        }
+                      }
+                    },
+                    "missing_information": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "field": {
+                            "type": "string"
+                          },
+                          "reason": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }

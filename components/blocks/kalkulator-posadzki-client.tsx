@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback, useMemo } from "react"
 import { calculateFloorEstimate } from "@/lib/calculator-engine"
+import { CALCULATOR_PRICE_NOTE, CALCULATOR_WARRANTY_NOTE } from "@/lib/calculator-terms"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input"
@@ -31,7 +32,7 @@ import Link from "next/link"
 
 // Constants
 const PLACEHOLDER_IMAGE = "/placeholder.svg"
-const FINAL_PRICE_NOTE = "Cena końcowa zawiera dojazd, materiał i robociznę."
+const FINAL_PRICE_NOTE = CALCULATOR_PRICE_NOTE
 
 interface PriceRange {
     min_m2: number
@@ -696,9 +697,9 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
     const transformedServices = React.useMemo(() => {
         if (!initialData?.services || initialData.services.length === 0) {
             if (process.env.NODE_ENV === 'development') {
-                console.warn('Using fallback services - Supabase data not available')
+                console.warn('No services configured')
             }
-            return { data: fallbackDodatkiUslugi, isFallback: true }
+            return { data: [], isFallback: false }
         }
 
         try {
@@ -723,15 +724,15 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
 
             if (transformed.length === 0) {
                 if (process.env.NODE_ENV === 'development') {
-                    console.warn('No active services found - using fallback data')
+                    console.warn('No active services configured')
                 }
-                return { data: fallbackDodatkiUslugi, isFallback: true }
+                return { data: [], isFallback: false }
             }
 
             return { data: transformed, isFallback: false }
         } catch (error) {
             console.error('Error transforming services:', error)
-            return { data: fallbackDodatkiUslugi, isFallback: true }
+            return { data: [], isFallback: false }
         }
     }, [initialData])
 
@@ -769,9 +770,9 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
     const transformedConcreteStates = React.useMemo(() => {
         if (!initialData?.concreteStates || initialData.concreteStates.length === 0) {
             if (process.env.NODE_ENV === 'development') {
-                console.warn('Using fallback concrete states - Supabase data not available')
+                console.warn('No concrete states configured')
             }
-            return { data: fallbackStanyBetonu, isFallback: true }
+            return { data: [], isFallback: false }
         }
 
         try {
@@ -785,15 +786,15 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
 
             if (transformed.length === 0) {
                 if (process.env.NODE_ENV === 'development') {
-                    console.warn('No concrete states found - using fallback data')
+                    console.warn('No concrete states configured')
                 }
-                return { data: fallbackStanyBetonu, isFallback: true }
+                return { data: [], isFallback: false }
             }
 
             return { data: transformed, isFallback: false }
         } catch (error) {
             console.error('Error transforming concrete states:', error)
-            return { data: fallbackStanyBetonu, isFallback: true }
+            return { data: [], isFallback: false }
         }
     }, [initialData])
 
@@ -1346,13 +1347,13 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
         doc.text(formatTextForPDF(`Kolor: ${wybranyKolorObj.nazwa}`), 20, yPosition)
         yPosition += 6
         doc.text(
-            formatTextForPDF(`Cena podstawowa: ${wybranyRodzajPowierzchniObj.cenaZaM2.toFixed(2)} zl/m²`),
+            formatTextForPDF(`Cena podstawowa: ${wybranyRodzajPowierzchniObj.cenaZaM2.toFixed(2)} zl netto/m²`),
             20,
             yPosition,
         )
         if (wybranyKolorObj.cenaDodatkowa > 0) {
             yPosition += 6
-            doc.text(formatTextForPDF(`Doplata za kolor: ${wybranyKolorObj.cenaDodatkowa.toFixed(2)} zl/m²`), 20, yPosition)
+            doc.text(formatTextForPDF(`Doplata za kolor: ${wybranyKolorObj.cenaDodatkowa.toFixed(2)} zl netto/m²`), 20, yPosition)
         }
 
         yPosition += 20
@@ -1394,8 +1395,8 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
         doc.text(formatTextForPDF("Pozycja"), tablePositionX, yPosition)
         doc.text(formatTextForPDF("Ilość"), tableQtyX, yPosition)
         doc.text(formatTextForPDF("Jednostka"), tableUnitX, yPosition)
-        doc.text(formatTextForPDF("Cena jedn."), tablePriceX, yPosition)
-        doc.text(formatTextForPDF("Wartosc"), tableValueX, yPosition)
+        doc.text(formatTextForPDF("Cena netto"), tablePriceX, yPosition)
+        doc.text(formatTextForPDF("Wartość netto"), tableValueX, yPosition)
 
         yPosition += 5
         doc.line(20, yPosition, pageWidth - 20, yPosition)
@@ -1461,9 +1462,9 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
 
         doc.setFontSize(11)
         doc.setFont(pdfFontFamily, "normal")
-        doc.text(formatTextForPDF(`Koszt całkowity: ${pdfCost.toFixed(2)} zł`), 20, yPosition)
+        doc.text(formatTextForPDF(`Koszt całkowity: ${pdfCost.toFixed(2)} zł netto`), 20, yPosition)
         yPosition += 6
-        doc.text(formatTextForPDF(`Koszt za m²: ${pdfCostPerM2.toFixed(2)} zł/m²`), 20, yPosition)
+        doc.text(formatTextForPDF(`Koszt za m²: ${pdfCostPerM2.toFixed(2)} zł netto/m²`), 20, yPosition)
         yPosition += 6
         if (discountPercent > 0) {
             doc.text(formatTextForPDF(`${discountConfig.message} (${discountPercent}%).`), 20, yPosition)
@@ -1472,7 +1473,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
         if (isFlatRate) {
             doc.text(
                 formatTextForPDF(
-                    `Dla tej powierzchni obowiązuje cena ryczałtowa ${flatRateAmount.toFixed(2)} zł.`
+                    `Dla tej powierzchni obowiązuje cena ryczałtowa ${flatRateAmount.toFixed(2)} zł netto.`
                 ),
                 20,
                 yPosition,
@@ -1539,7 +1540,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
             { align: "center" },
         )
         doc.text(
-            formatTextForPDF("Kosztorys wygenerowany automatycznie. Ceny mogą ulec zmianie."),
+            formatTextForPDF("Stawkę VAT, cenę brutto i warunki gwarancji potwierdzamy w indywidualnej ofercie."),
             pageWidth / 2,
             pageHeight - PDF_FOOTER_SECOND_LINE_OFFSET,
             { align: "center" },
@@ -1640,6 +1641,9 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                         <p className="text-sm sm:text-base text-gray-600 mt-2">
                             Oblicz koszt posadzki żywicznej dla swojego pomieszczenia
                         </p>
+                        <p className="text-sm font-medium text-gray-800 mt-2">{CALCULATOR_PRICE_NOTE}</p>
+                        <p className="text-xs text-gray-600 mt-2">Stawkę VAT i cenę brutto potwierdzamy w indywidualnej ofercie.</p>
+                        <p className="text-xs text-gray-600 mt-2 max-w-3xl mx-auto">{CALCULATOR_WARRANTY_NOTE}</p>
                     </div>
                 </div>
             </div>
@@ -1824,7 +1828,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                                         <p className="text-xs text-gray-600 mt-1">{stan.opis}</p>
                                                         {(stan.cenaDodatkowa > 0 || stan.showPriceInLabel) && (
                                                             <p className="text-sm font-bold text-orange-600 mt-2">
-                                                                {stan.cenaDodatkowa > 0 ? `+${stan.cenaDodatkowa} zł/m²` : "Bez dopłaty"}
+                                                                {stan.cenaDodatkowa > 0 ? `+${stan.cenaDodatkowa} zł netto/m²` : "Bez dopłaty"}
                                                             </p>
                                                         )}
                                                     </div>
@@ -2256,7 +2260,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                                                         <h3 className="font-medium text-sm truncate">{kolor.nazwa}</h3>
                                                                         <p className="text-xs text-gray-600">{kolor.kodRAL}</p>
                                                                         <p className="text-xs font-medium text-green-600">
-                                                                            {kolor.cenaDodatkowa > 0 ? `+${kolor.cenaDodatkowa} zł/m²` : "Bez dopłaty"}
+                                                                            {kolor.cenaDodatkowa > 0 ? `+${kolor.cenaDodatkowa} zł netto/m²` : "Bez dopłaty"}
                                                                         </p>
                                                                     </div>
                                                                     <div className="flex-shrink-0">
@@ -2281,7 +2285,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                                             <p className="text-sm font-medium">{kolor.nazwa}</p>
                                                             <p className="text-xs text-gray-600 mt-1">
                                                                 {kolor.cenaDodatkowa > 0
-                                                                    ? `Wykończenie z posypką zwiększającą antypoślizgowość. Dopłata: ${kolor.cenaDodatkowa} zł/m²`
+                                                                    ? `Wykończenie z posypką zwiększającą antypoślizgowość. Dopłata: ${kolor.cenaDodatkowa} zł netto/m²`
                                                                     : "Standardowe wykończenie gładkie w kolorze RAL"}
                                                             </p>
                                                         </TooltipContent>
@@ -2392,9 +2396,9 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                                                                     <span className="text-blue-600 italic">w cenie posadzki</span>
                                                                                 ) : (
                                                                                     <>
-                                                                                        {dodatek.cenaZaM2 && `${dodatek.cenaZaM2} zł/m²`}
-                                                                                        {dodatek.cenaZaMb && `${dodatek.cenaZaMb} zł/mb`}
-                                                                                        {dodatek.cenaStala && `${dodatek.cenaStala} zł`}
+                                                                                        {dodatek.cenaZaM2 && `${dodatek.cenaZaM2} zł netto/m²`}
+                                                                                        {dodatek.cenaZaMb && `${dodatek.cenaZaMb} zł netto/mb`}
+                                                                                        {dodatek.cenaStala && `${dodatek.cenaStala} zł netto`}
                                                                                     </>
                                                                                 )}
                                                                             </span>
@@ -2405,7 +2409,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                                                     <p className="text-sm font-medium">{dodatek.nazwa}</p>
                                                                     <p className="text-xs text-gray-600 mt-1">{dodatek.opis}</p>
                                                                     {dodatek.obowiazkowy && (
-                                                                        <p className="text-xs text-blue-600 mt-1 font-semibold">Ta usługa jest obowiązkowa i zawarta w cenie</p>
+                                                                        <p className="text-xs text-blue-600 mt-1 font-semibold">Ta usługa jest obowiązkowa</p>
                                                                     )}
                                                                 </TooltipContent>
                                                             </Tooltip>
@@ -2441,11 +2445,11 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                         </div>
                                         <Separator className="my-2" />
                                         <div className="flex justify-between text-lg font-bold text-green-700">
-                                            <span>{requiresPerimeter ? "Suma częściowa:" : "Koszt całkowity:"}</span>
-                                            <span className="animate-pulse">{kosztPoRabacie.toFixed(2)} zł</span>
+                                            <span>{requiresPerimeter ? "Suma częściowa netto:" : "Wycena netto:"}</span>
+                                            <span className="animate-pulse">{kosztPoRabacie.toFixed(2)} zł netto</span>
                                         </div>
                                         <div className="text-center text-sm text-green-600">
-                                            ({kosztPoRabacieZaM2.toFixed(2)} zł/m²)
+                                            ({kosztPoRabacieZaM2.toFixed(2)} zł netto/m²)
                                         </div>
                                         {discountPercent > 0 && (
                                             <div className="text-center text-xs text-green-700 font-medium">
@@ -2454,7 +2458,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                         )}
                                         <div className="text-center text-xs text-gray-600">
                                             {requiresPerimeter
-                                                ? "Suma częściowa: bez cokołów i innych usług za mb. Podaj obwód, aby poznać pełną wycenę."
+                                                ? "Suma częściowa netto: bez wybranych płatnych usług za mb. Cokół jest w cenie. Podaj obwód, aby uzupełnić wycenę."
                                                 : FINAL_PRICE_NOTE}
                                         </div>
                                     </CardContent>
@@ -2615,7 +2619,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                                     <span className="font-medium text-gray-700">Rodzaj powierzchni:</span>
                                                     <p className="text-sm font-bold text-gray-900">{wybranyRodzajPowierzchniObj.nazwa}</p>
                                                     <p className="text-base sm:text-lg font-bold text-blue-600">
-                                                        {wybranyRodzajPowierzchniObj.cenaZaM2} zł/m²
+                                                        {wybranyRodzajPowierzchniObj.cenaZaM2} zł netto/m²
                                                     </p>
                                                 </div>
                                                 <div>
@@ -2623,23 +2627,23 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                                     <p className="text-sm font-bold text-gray-900">{wybranyKolorObj.kodRAL}</p>
                                                     <p className="text-base sm:text-lg font-bold text-green-600">
                                                         {wybranyKolorObj.cenaDodatkowa > 0
-                                                            ? `+${wybranyKolorObj.cenaDodatkowa} zł/m²`
+                                                            ? `+${wybranyKolorObj.cenaDodatkowa} zł netto/m²`
                                                             : "Bez dopłaty"}
                                                     </p>
                                                 </div>
                                                 <div>
-                                                    <span className="font-medium text-gray-700">Koszt całkowity:</span>
+                                                    <span className="font-medium text-gray-700">{requiresPerimeter ? "Suma częściowa netto:" : "Wycena netto:"}</span>
                                                     <p className="text-base sm:text-lg font-bold text-green-600">
-                                                        {kosztPoRabacie.toFixed(2)} zł
+                                                        {kosztPoRabacie.toFixed(2)} zł netto
                                                     </p>
-                                                    <p className="text-sm text-gray-600">({kosztPoRabacieZaM2.toFixed(2)} zł/m²)</p>
+                                                    <p className="text-sm text-gray-600">({kosztPoRabacieZaM2.toFixed(2)} zł netto/m²)</p>
                                                     {discountPercent > 0 && (
                                                         <p className="text-xs text-green-700 font-medium">
                                                             {discountConfig.message} ({discountPercent}%)
                                                         </p>
                                                     )}
                                                     <p className="text-xs text-gray-600">
-                                                        {FINAL_PRICE_NOTE}
+                                                        {requiresPerimeter ? "Suma częściowa netto: podaj obwód dla wybranych płatnych usług za mb. Cokół w cenie." : FINAL_PRICE_NOTE}
                                                     </p>
                                                 </div>
                                             </div>
@@ -2671,13 +2675,13 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                         {/* Compact summary */}
                         <div className="bg-green-50 border border-green-200 rounded-lg p-3 mb-3">
                             <div className="flex items-center justify-between mb-2">
-                                <span className="text-sm font-medium text-gray-700">Koszt całkowity:</span>
-                                <span className="text-xl font-bold text-green-700">{kosztPoRabacie.toFixed(2)} zł</span>
+                                <span className="text-sm font-medium text-gray-700">{requiresPerimeter ? "Suma częściowa netto:" : "Wycena netto:"}</span>
+                                <span className="text-xl font-bold text-green-700">{kosztPoRabacie.toFixed(2)} zł netto</span>
                             </div>
                             <div className="flex items-center justify-between text-xs text-gray-600">
                                 <span>{powierzchnia.toFixed(2)} m²</span>
                                 <span>•</span>
-                                <span>{kosztPoRabacieZaM2.toFixed(2)} zł/m²</span>
+                                <span>{kosztPoRabacieZaM2.toFixed(2)} zł netto/m²</span>
                                 <span>•</span>
                                 <span className="truncate flex-shrink-0 min-w-0">{wybranyKolorObj?.kodRAL || ''}</span>
                             </div>
@@ -2687,7 +2691,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                 </p>
                             )}
                             <p className="text-xs text-gray-600 mt-2">
-                                {FINAL_PRICE_NOTE}
+                                {requiresPerimeter ? "Suma częściowa netto: podaj obwód dla wybranych płatnych usług za mb. Cokół w cenie." : FINAL_PRICE_NOTE}
                             </p>
                         </div>
 

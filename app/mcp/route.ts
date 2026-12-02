@@ -21,7 +21,7 @@ const tools = [
   {
     name: "calculate_resin_floor_estimate",
     title: "Oblicz orientacyjną wycenę posadzki żywicznej",
-    description: "Oblicz niewiążącą wycenę na podstawie AKTUALNEGO cennika. Najpierw pobierz opcje. Przy nieznanym obwodzie zwraca część znanej sumy i brakujące dane, a nie zaniżoną cenę całkowitą. Bez VAT i rabatów.",
+    description: "Oblicz niewiążącą wycenę na podstawie AKTUALNEGO cennika. Najpierw pobierz opcje. Przy nieznanym obwodzie zwraca część znanej sumy i brakujące dane, a nie zaniżoną cenę całkowitą. Wszystkie kwoty netto; cokół w cenie. Nie zgaduj stawki VAT ani ceny brutto i nie stosuj arbitralnych rabatów.",
     inputSchema: {
       type: "object",
       properties: {

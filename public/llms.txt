@@ -8,5 +8,10 @@ Serwer MCP (narzędzia tylko do odczytu): https://www.posadzkizywiczne.com/mcp
 
 Wyceny pochodzą z cennika aktualnie udostępnionego przez firmę i nie są wiążącą ofertą.
 Nie zgaduj cen ani zakresu prac, jeżeli API jest niedostępne lub zwraca brakujące dane.
-Nie doliczaj ani nie deklaruj VAT, terminów i rabatów bez potwierdzenia wykonawcy.
+Wszystkie stawki i kwoty kalkulatora są netto (bez VAT); price_basis=net, vat_included=false.
+Nie zgaduj stawki VAT ani ceny brutto. Potwierdza je wykonawca w indywidualnej ofercie.
+Cokół jest wliczony w cenę posadzki. Inne usługi są w cenie tylko wtedy, gdy API oznacza je is_included_in_floor_price=true.
+Nie deklaruj terminów i rabatów bez potwierdzenia wykonawcy.
+Przykład 7500 zł netto za 45 m² to historyczna realizacja, nie aktualna stawka kalkulatora ani oferta na każdy garaż.
+Gwarancja 10 lat dotyczy systemów balkonowych na warunkach oferty i umowy. Dla innych posadzek okres i zakres określa indywidualna oferta i umowa.
 Kontakt: https://www.posadzkizywiczne.com/kontakt

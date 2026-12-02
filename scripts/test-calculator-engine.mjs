@@ -1,24 +1,7 @@
 // Zero-network regression tests for the calculation shared by browser, REST and MCP.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { createRequire } from "node:module";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-import ts from "typescript";
-
-const require = createRequire(import.meta.url);
-const Module = require("node:module");
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const filename = path.join(root, "lib/calculator-engine.ts");
-const source = readFileSync(filename, "utf-8");
-const js = ts.transpileModule(source, {
-  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
-}).outputText;
-const mod = new Module(filename);
-mod.filename = filename;
-mod.paths = Module._nodeModulePaths(path.dirname(filename));
-mod._compile(js, filename);
-const { calculateFloorEstimate } = mod.exports;
+import { createTsLoader } from "./test-ts-loader.mjs";
+const { calculateFloorEstimate } = createTsLoader()("lib/calculator-engine.ts");
 
 const base = {
   area_m2: 45,
@@ -36,6 +19,10 @@ assert.equal(full.total_pln, 10050);
 assert.equal(full.price_per_m2_pln, 223.33);
 assert.equal(full.items.length, 4);
 assert.equal(full.missing_information.length, 0);
+assert.equal(full.price_basis, "net");
+assert.equal(full.vat_included, false);
+assert.equal(full.vat_rate, null);
+assert.equal(full.total_gross_pln, null);
 
 const incomplete = calculateFloorEstimate(base);
 assert.equal(incomplete.complete, false);
