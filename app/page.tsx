@@ -11,12 +11,15 @@ import StoneCarpetTeaser from "@/components/stone-carpet-teaser";
 import RelatedRealizations from "@/components/related-realizations";
 import Link from "next/link";
 import { localServicePages } from "@/lib/local-service-pages";
+import { getPreviewBalconyRealization } from "@/lib/preview-balcony-realization";
 
 export const revalidate = 300;
 
 export default async function Home() {
   const latestPosts = getLatestBlogPosts(3);
   const serviceProjects = await getAllRealizacje();
+  const balcony = getPreviewBalconyRealization();
+  const balconyPrice = balcony?.content?.projectPrice;
 
   return (
     <main>
@@ -35,10 +38,10 @@ export default async function Home() {
           </article>
           <article className="flex min-w-0 flex-col rounded-2xl brand-surface p-6">
             <h3 className="text-xl font-semibold tracking-tight">Balkon</h3>
-            <p className="mt-2 text-sm font-medium text-zinc-600">Przykład realizacji · Kraków · ok. 20 m²</p>
-            <p className="mt-3 text-3xl font-semibold tracking-tight">ok. 4 500 zł</p>
-            <p className="mt-3 text-sm leading-relaxed text-zinc-600">Orientacyjny koszt wykonania posadzki żywicznej. Zakres prac i sposób rozliczenia VAT do potwierdzenia.</p>
-            <div className="mt-auto pt-5"><Link href="/posadzki-zywiczne-na-balkony" className="inline-block font-semibold underline underline-offset-4">Zobacz posadzki balkonowe</Link></div>
+            <p className="mt-2 text-sm font-medium text-zinc-600">{balcony ? `Realizacja · ${balcony.location} · ${balcony.details.surface}` : "Balkony i tarasy"}</p>
+            <p className="mt-3 text-3xl font-semibold tracking-tight">{balconyPrice ? <>{balconyPrice.approximate && "ok. "}{balconyPrice.amount.toLocaleString("pl-PL")} zł <span className="text-base">{balconyPrice.basis}</span></> : "Wycena indywidualna"}</p>
+            <p className="mt-3 text-sm leading-relaxed text-zinc-600">{balcony ? "Prefabrykowany żelbet, Sikafloor-400 N, płatki akrylowe i lakier. Czas wykonania: 3 dni." : "Dobór systemu do podłoża, warunków zewnętrznych i oczekiwanego wykończenia."}</p>
+            <div className="mt-auto pt-5"><Link href={balcony ? `/realizacje/${balcony.slug}` : "/posadzki-zywiczne-na-balkony"} className="inline-block font-semibold underline underline-offset-4">{balcony ? "Zobacz szczegóły realizacji" : "Zobacz posadzki balkonowe"}</Link></div>
           </article>
           <article className="flex min-w-0 flex-col rounded-2xl brand-surface p-6">
             <h3 className="text-xl font-semibold tracking-tight">Hala przemysłowa</h3>
