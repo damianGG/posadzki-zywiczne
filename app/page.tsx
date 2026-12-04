@@ -25,7 +25,7 @@ export default async function Home() {
       <section className="mx-auto max-w-7xl scroll-mt-28 px-4 py-10 sm:px-6" id="home-price-section" aria-labelledby="home-price">
         <h2 id="home-price" className="text-3xl font-semibold tracking-tight">Ile kosztuje posadzka żywiczna?</h2>
         <p className="mt-3 max-w-3xl text-zinc-600">Zobacz przykładowe koszty wykonania posadzki w różnych obiektach. Ostateczna cena zależy od metrażu, stanu podłoża i dobranej technologii.</p>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <article className="flex min-w-0 flex-col rounded-2xl brand-surface p-6">
             <h3 className="text-xl font-semibold tracking-tight">Garaż</h3>
             <p className="mt-2 text-sm font-medium text-zinc-600">Wykonana realizacja · 45 m²</p>
@@ -46,6 +46,13 @@ export default async function Home() {
             <p className="mt-3 text-3xl font-semibold tracking-tight">Wycena indywidualna</p>
             <p className="mt-3 text-sm leading-relaxed text-zinc-600">Koszt zależy od obciążeń, przygotowania betonu, grubości systemu i warunków pracy obiektu.</p>
             <div className="mt-auto pt-5"><Link href="/hale-magazyny" className="inline-block font-semibold underline underline-offset-4">Zobacz posadzki przemysłowe</Link></div>
+          </article>
+          <article className="flex min-w-0 flex-col rounded-2xl brand-surface p-6">
+            <h3 className="text-xl font-semibold tracking-tight">Gabinet kosmetyczny</h3>
+            <p className="mt-2 text-sm font-medium text-zinc-600">Przykład do uzupełnienia</p>
+            <p className="mt-3 text-3xl font-semibold tracking-tight">Wycena indywidualna</p>
+            <p className="mt-3 text-sm leading-relaxed text-zinc-600">Metraż, technologia i zakres wykonania do uzupełnienia.</p>
+            <div className="mt-auto pt-5"><Link href="/realizacje" className="inline-block font-semibold underline underline-offset-4">Zobacz realizacje</Link></div>
           </article>
         </div>
         <div className="mt-6 flex flex-wrap gap-4">
