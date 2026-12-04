@@ -9,6 +9,12 @@ import { Contact1 } from '@/blocks/contact/contact1';
 import { CTA2 } from '@/blocks/cta/cta2';
 import RealizationTechnology from "@/components/realization-technology";
 import { ImageGallery } from '@/components/ui/image-gallery';
+import { getPreviewBalconyRealization } from '@/lib/preview-balcony-realization';
+
+async function getProject(slug: string) {
+  const preview = getPreviewBalconyRealization();
+  return preview?.slug === slug ? preview : getRealizacjaBySlug(slug);
+}
 
 // Revalidate every 60 seconds to show new realizacje
 export const revalidate = 60;
@@ -26,7 +32,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const realizacja = await getRealizacjaBySlug(slug);
+  const realizacja = await getProject(slug);
 
   if (!realizacja) {
     return {
@@ -38,16 +44,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${realizacja.title} | Realizacje Posadzek Żywicznych`,
     description: realizacja.description,
     keywords: realizacja.keywords.join(', '),
+    ...(getPreviewBalconyRealization()?.slug === slug ? { robots: { index: false, follow: false } } : {}),
     openGraph: {
       title: realizacja.title,
       description: realizacja.description,
       url: `${SITE_URL}/realizacje/${slug}`,
-      images: [
-        {
-          url: absoluteUrl(realizacja.images.main),
-          alt: realizacja.title,
-        },
-      ],
+      images: realizacja.images.main ? [{ url: absoluteUrl(realizacja.images.main), alt: realizacja.title }] : [],
       type: 'article',
       publishedTime: realizacja.date,
     },
@@ -59,7 +61,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function RealizacjaDetailPage({ params }: Props) {
   const { slug } = await params;
-  const realizacja = await getRealizacjaBySlug(slug);
+  const realizacja = await getProject(slug);
 
   if (!realizacja) {
     notFound();
@@ -77,7 +79,7 @@ export default async function RealizacjaDetailPage({ params }: Props) {
     '@type': 'Article',
     headline: realizacja.title,
     description: realizacja.description,
-    image: absoluteUrl(realizacja.images.main),
+    ...(realizacja.images.main ? { image: absoluteUrl(realizacja.images.main) } : {}),
     datePublished: realizacja.date,
     author: {
       '@type': 'Organization',
@@ -168,7 +170,7 @@ export default async function RealizacjaDetailPage({ params }: Props) {
         </section>
 
         {/* Main Image with Gallery */}
-        <section className="w-full py-8">
+        {realizacja.images.main && <section className="w-full py-8">
           <div className="container mx-auto px-4">
             <div className="max-w-6xl mx-auto">
               <ImageGallery 
@@ -178,7 +180,7 @@ export default async function RealizacjaDetailPage({ params }: Props) {
               />
             </div>
           </div>
-        </section>
+        </section>}
 
         {/* Details Grid */}
         <section className="w-full py-12">
