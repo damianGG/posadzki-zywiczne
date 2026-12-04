@@ -212,6 +212,21 @@ export default async function RealizacjaDetailPage({ params }: Props) {
                 )}
               </div>
 
+              {realizacja.content?.projectPrice &&
+                Number.isFinite(realizacja.content.projectPrice.amount) &&
+                realizacja.content.projectPrice.amount > 0 &&
+                ["netto", "brutto"].includes(realizacja.content.projectPrice.basis) && (
+                <section className="mb-12 rounded-2xl brand-surface p-6 sm:p-8" aria-labelledby="realization-price">
+                  <h2 id="realization-price" className="text-xl font-semibold">Cena wykonania realizacji</h2>
+                  <p className="mt-3 text-4xl font-bold tracking-tight">
+                    {realizacja.content.projectPrice.approximate && "ok. "}
+                    {realizacja.content.projectPrice.amount.toLocaleString("pl-PL", { maximumFractionDigits: 2 })} zł{" "}
+                    <span className="text-lg">{realizacja.content.projectPrice.basis}</span>
+                  </p>
+                  <p className="mt-3 text-sm text-zinc-600">Cena historyczna tego zlecenia, nie aktualny cennik. Koszt podobnej posadzki zależy od zakresu i stanu podłoża.</p>
+                </section>
+              )}
+
               {/* Features */}
               <div className="mb-12">
                 <h2 className="text-2xl font-bold mb-6">Zastosowane rozwiązania</h2>
