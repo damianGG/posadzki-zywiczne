@@ -22,20 +22,35 @@ export default async function Home() {
     <main>
       <HeroMainPage variant="home" />
       <Feature5 projects={serviceProjects} />
-      <section className="mx-auto grid max-w-7xl gap-6 scroll-mt-28 px-4 py-10 sm:px-6 md:grid-cols-[1fr_1fr] md:items-center" id="home-price-section" aria-labelledby="home-price">
-        <div>
-          <h2 id="home-price" className="text-3xl font-semibold tracking-tight">Ile kosztuje posadzka żywiczna?</h2>
-          <p className="mt-3 max-w-xl text-zinc-600">Sprawdź orientacyjny koszt garażu bez podawania danych kontaktowych. Dla innych zastosowań dobierzemy zakres indywidualnie.</p>
-          <div className="mt-5 flex flex-wrap gap-4">
-            <Link href="/kalkulator?typ=garaz" className="rounded-full brand-button px-6 py-3 font-semibold">Oblicz koszt garażu</Link>
-            <Link href="/zamow" className="rounded-full border px-6 py-3 font-semibold">Zapytaj o inną posadzkę</Link>
-          </div>
+      <section className="mx-auto max-w-7xl scroll-mt-28 px-4 py-10 sm:px-6" id="home-price-section" aria-labelledby="home-price">
+        <h2 id="home-price" className="text-3xl font-semibold tracking-tight">Ile kosztuje posadzka żywiczna?</h2>
+        <p className="mt-3 max-w-3xl text-zinc-600">Zobacz przykładowe koszty wykonania posadzki w różnych obiektach. Ostateczna cena zależy od metrażu, stanu podłoża i dobranej technologii.</p>
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          <article className="flex min-w-0 flex-col rounded-2xl brand-surface p-6">
+            <h3 className="text-xl font-semibold tracking-tight">Garaż</h3>
+            <p className="mt-2 text-sm font-medium text-zinc-600">Wykonana realizacja · 45 m²</p>
+            <p className="mt-3 text-3xl font-semibold tracking-tight">7 500 zł <span className="text-base">netto</span></p>
+            <p className="mt-3 text-sm leading-relaxed text-zinc-600">Przygotowanie podłoża, żywica, kratka, cokoły i uszczelnienie. Historyczna cena zlecenia, nie cennik.</p>
+            <div className="mt-auto pt-5"><Link href="/garaze#cena" className="inline-block font-semibold underline underline-offset-4">Zobacz dokładny zakres</Link></div>
+          </article>
+          <article className="flex min-w-0 flex-col rounded-2xl brand-surface p-6">
+            <h3 className="text-xl font-semibold tracking-tight">Balkon</h3>
+            <p className="mt-2 text-sm font-medium text-zinc-600">Przykład realizacji · Kraków · ok. 20 m²</p>
+            <p className="mt-3 text-3xl font-semibold tracking-tight">ok. 4 500 zł</p>
+            <p className="mt-3 text-sm leading-relaxed text-zinc-600">Orientacyjny koszt wykonania posadzki żywicznej. Zakres prac i sposób rozliczenia VAT do potwierdzenia.</p>
+            <div className="mt-auto pt-5"><Link href="/posadzki-zywiczne-na-balkony" className="inline-block font-semibold underline underline-offset-4">Zobacz posadzki balkonowe</Link></div>
+          </article>
+          <article className="flex min-w-0 flex-col rounded-2xl brand-surface p-6">
+            <h3 className="text-xl font-semibold tracking-tight">Hala przemysłowa</h3>
+            <p className="mt-2 text-sm font-medium text-zinc-600">Przykładowa powierzchnia · 500 m²</p>
+            <p className="mt-3 text-3xl font-semibold tracking-tight">Wycena indywidualna</p>
+            <p className="mt-3 text-sm leading-relaxed text-zinc-600">Koszt zależy od obciążeń, przygotowania betonu, grubości systemu i warunków pracy obiektu.</p>
+            <div className="mt-auto pt-5"><Link href="/hale-magazyny" className="inline-block font-semibold underline underline-offset-4">Zobacz posadzki przemysłowe</Link></div>
+          </article>
         </div>
-        <div className="rounded-2xl brand-surface p-6 sm:p-8">
-          <p className="text-sm font-medium text-zinc-600">Przykład wykonanego garażu · 45 m²</p>
-          <p className="mt-2 text-4xl font-semibold tracking-tight">7 500 zł <span className="text-lg">netto</span></p>
-          <p className="mt-3 text-sm text-zinc-600">Przygotowanie podłoża, żywica, kratka, cokoły i uszczelnienie. Historyczna cena konkretnego zlecenia, nie cennik.</p>
-          <Link href="/garaze#cena" className="mt-4 inline-block font-semibold underline underline-offset-4">Zobacz dokładny zakres</Link>
+        <div className="mt-6 flex flex-wrap gap-4">
+          <Link href="/kalkulator?typ=garaz" className="rounded-full brand-button px-6 py-3 font-semibold">Oblicz koszt garażu</Link>
+          <Link href="/zamow" className="rounded-full border px-6 py-3 font-semibold">Zapytaj o inną posadzkę</Link>
         </div>
       </section>
       <div id="home-realizations" className="scroll-mt-28"><RelatedRealizations title="Zobacz efekty naszych prac" projects={serviceProjects} /></div>
