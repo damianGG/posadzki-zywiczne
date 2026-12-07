@@ -186,6 +186,25 @@ export default async function LocalServicePage({ params }: Props) {
         </section>
       )}
 
+      <section className="container mx-auto max-w-6xl px-4 py-12" aria-labelledby="local-cost-heading">
+        <div className="grid gap-6 rounded-2xl border bg-muted/30 p-6 md:grid-cols-2 md:items-center md:p-8">
+          <div>
+            <h2 id="local-cost-heading" className="text-2xl font-bold md:text-3xl">Ile kosztuje posadzka żywiczna {page.cityLocative}?</h2>
+            <p className="mt-3 leading-relaxed text-muted-foreground">Cena zależy od metrażu, stanu betonu, systemu, cokołów i zakresu napraw. Do wstępnej kalkulacji garażu możesz użyć naszego kalkulatora bez podawania danych kontaktowych.</p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link href="/kalkulator?typ=garaz" className="rounded-lg bg-primary px-5 py-3 font-semibold text-primary-foreground">Oblicz koszt garażu</Link>
+              <Link href="/zamow" className="rounded-lg border bg-background px-5 py-3 font-semibold">Wyceń inny obiekt</Link>
+            </div>
+          </div>
+          <div className="rounded-xl border bg-background p-5">
+            <p className="text-sm font-medium text-muted-foreground">Przykład z naszego portfolio – garaż 45 m²</p>
+            <p className="mt-2 text-3xl font-bold">7 500 zł netto</p>
+            <p className="mt-3 text-sm text-muted-foreground">Historyczna cena konkretnego zlecenia, a nie aktualny cennik lokalny. Zakres obejmował przygotowanie podłoża, żywicę, kratkę, cokoły i uszczelnienie.</p>
+            <Link href="/garaze#cena" className="mt-4 inline-block font-semibold text-primary underline underline-offset-4">Zobacz zakres przykładowej realizacji</Link>
+          </div>
+        </div>
+      </section>
+
       <section className="container mx-auto max-w-6xl space-y-12 px-4 py-14">
         {page.sections.map(section => (
           <div key={section.title} className="max-w-4xl">
@@ -228,6 +247,9 @@ export default async function LocalServicePage({ params }: Props) {
           <Link href="/garaze" className="rounded-lg border p-5 font-semibold hover:border-primary">Posadzki żywiczne do garaży</Link>
           <Link href="/posadzki-zywiczne-na-balkony" className="rounded-lg border p-5 font-semibold hover:border-primary">Balkony i tarasy</Link>
           <Link href="/posadzki-elektrostatyczne" className="rounded-lg border p-5 font-semibold hover:border-primary">Posadzki elektrostatyczne ESD</Link>
+          <Link href="/hale-magazyny" className="rounded-lg border p-5 font-semibold hover:border-primary">Posadzki przemysłowe do hal</Link>
+          <Link href="/parkingi" className="rounded-lg border p-5 font-semibold hover:border-primary">Posadzki parkingowe</Link>
+          <Link href="/systemy" className="rounded-lg border p-5 font-semibold hover:border-primary">Systemy epoksydowe i poliuretanowe</Link>
           <Link href={`/blog/posadzki-zywiczne-${page.slug}`} className="rounded-lg border p-5 font-semibold hover:border-primary">
             Poradnik techniczny – {page.city}
           </Link>

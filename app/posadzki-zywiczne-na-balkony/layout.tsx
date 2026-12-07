@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { generatePageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = generatePageMetadata({
-  title: "Posadzki Żywiczne na Balkony i Tarasy | Wodoodporne i Estetyczne",
+  title: "Posadzki żywiczne na balkony i tarasy – remont i wycena",
   description:
-    "Posadzki żywiczne na balkony i tarasy. Wodoodporne, odporne na warunki atmosferyczne i estetyczne rozwiązanie. Sprawdź naszą ofertę!",
+    "Zobacz zdjęcia balkonów i tarasów, porównaj żywicę z płatkami, gładką powłokę i kamienny dywan. Dobór hydroizolacji i wycena ze zdjęć.",
   keywords: "posadzki żywiczne balkony, tarasy, posadzki zewnętrzne, wodoodporne posadzki",
   path: "/posadzki-zywiczne-na-balkony",
   image: "/remont-balkon.webp",

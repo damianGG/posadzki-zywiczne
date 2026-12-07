@@ -12,8 +12,8 @@ import SocialProofSection from "@/blocks/socialproofsection/SocialProofSection";
 const heroImage = "https://res.cloudinary.com/dvvqfkmsw/image/upload/v1793190382/realizacje/chatgpt/posadzka-zywiczna-garaz-30m2-sedziszow-malopolski/garaz-30m2-ral7035-oryginal-b2e28c4ecd288ef1.jpg";
 
 export const metadata: Metadata = {
-  title: "Posadzka żywiczna do garażu – kolory, realizacje i wycena",
-  description: "Zobacz prawdziwe realizacje posadzek żywicznych do garaży, wybierz wykończenie i kolor, poznaj detale oraz oblicz orientacyjny koszt wykonania.",
+  title: "Posadzka żywiczna do garażu – cena, zdjęcia i kalkulator",
+  description: "Zobacz wykonane garaże, kolory i wykończenia. Sprawdź przykład ceny 45 m² za 7 500 zł netto i oblicz orientacyjny koszt swojego garażu.",
   keywords: "posadzka żywiczna do garażu, posadzki garażowe, żywica do garażu, płatki dekoracyjne, wycena garażu",
   alternates: { canonical: absoluteUrl("/garaze") },
   openGraph: {
