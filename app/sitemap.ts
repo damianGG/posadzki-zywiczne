@@ -62,5 +62,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const systemPages = catalogSystems.filter(system => !system.isConcept).map(system => ({ url: `${SITE_URL}/systemy/${system.slug}` }));
   const cityPages = stoneCities.map(city => ({ url: `${SITE_URL}/kamienny-dywan/${city.slug}` }));
   const localPages = Object.keys(localServicePages).map(city => ({ url: `${SITE_URL}/posadzki-zywiczne/${city}` }));
-  return [...staticPages, ...systemPages, ...localPages, ...cityPages, ...posts, ...realizacje];
+  const entries = [...staticPages, ...systemPages, ...localPages, ...cityPages, ...posts, ...realizacje];
+  return [...new Map(entries.map(entry => [entry.url, entry])).values()];
 }

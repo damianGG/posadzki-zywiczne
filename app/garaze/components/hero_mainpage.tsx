@@ -17,7 +17,7 @@ export default function HeroMainPage({ variant = "home" }: { variant?: "home" | 
         <div>
           <p className="brand-eyebrow">Rzeszów, Kraków i okolice</p>
           <h1 className="mt-2 text-3xl font-semibold leading-tight tracking-tight text-zinc-950 sm:text-5xl">{garage ? "Posadzka żywiczna do garażu" : "Posadzki żywiczne do garażu, domu i firmy"}</h1>
-          <p className="mt-3 max-w-xl text-base sm:text-lg leading-relaxed text-zinc-600">Zobacz nasze realizacje i porównaj wykończenia. Sprawdź koszt, zakres prac i to, na co uważać przed wyborem posadzki.</p>
+          <p className="mt-3 max-w-xl text-base sm:text-lg leading-relaxed text-zinc-600">{garage ? "Zobacz nasze realizacje i porównaj wykończenia. Sprawdź koszt, zakres prac i to, na co uważać przed wyborem posadzki." : "Wykonujemy posadzki epoksydowe i poliuretanowe do garaży, domów, hal, magazynów oraz obiektów usługowych. Dobieramy system do podłoża, obciążenia i warunków użytkowania."}</p>
           <div className="mt-5 flex flex-col gap-3 sm:flex-row">
             <Link href={garage ? "/garaze#wykonczenia" : "#services-heading"} className="rounded-full brand-button px-6 py-3.5 text-center font-semibold">Wybierz rodzaj posadzki</Link>
             <Link href="/kalkulator?typ=garaz" className="rounded-full border border-zinc-400 px-6 py-3.5 text-center font-semibold text-zinc-950 hover:bg-white">Sprawdź cenę garażu</Link>
