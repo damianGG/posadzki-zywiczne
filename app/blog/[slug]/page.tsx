@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { absoluteUrl } from "@/lib/site-config"
-import { notFound } from "next/navigation"
+import { notFound, permanentRedirect } from "next/navigation"
 import BlogArticleDynamic from "@/components/blog-article-dynamic"
 import { getBlogPostBySlug, getAllBlogPosts } from "@/lib/blog"
 
@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
             type: "article",
             publishedTime: post.publishedAt,
             authors: [post.author.name],
-            url: absoluteUrl(`/blog/${slug}`),
+            url: absoluteUrl(`/blog/${post.id}`),
             images: [
                 {
                     url: post.image.url,
@@ -55,7 +55,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
             images: [post.image.url],
         },
         alternates: {
-            canonical: absoluteUrl(`/blog/${slug}`),
+            canonical: absoluteUrl(`/blog/${post.id}`),
         },
     }
 }
@@ -68,6 +68,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     if (!post) {
         notFound()
     }
+
+    if (slug !== post.id) permanentRedirect(`/blog/${post.id}`)
 
     const allPosts = getAllBlogPosts()
 
