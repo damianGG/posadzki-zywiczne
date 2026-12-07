@@ -129,7 +129,7 @@ export function getBlogPostBySlug(slug: string): BlogPost | null {
 
     return {
       ...postData,
-      id: slug,
+      id: path.basename(fullPath, ".json"),
     }
   } catch (error) {
     console.error(`Error reading blog post ${slug}:`, error)
