@@ -5,7 +5,7 @@ export const SITE_URL = "https://www.posadzkizywiczne.com";
 export const SITE_NAME = "Posadzki Żywiczne";
 
 export const SITE_DESCRIPTION =
-  "Wykonujemy posadzki żywiczne do garaży, hal i na tarasy oraz specjalistyczne systemy ESD. Rzeszów, Kraków, Lublin, Warszawa, Katowice. Zapytaj o wycenę.";
+  "Wykonujemy posadzki epoksydowe i poliuretanowe do garaży, domów, hal i na balkony. Zobacz zdjęcia realizacji, porównaj systemy i sprawdź koszt garażu.";
 
 export const SITE_PHONE = "+48507384619";
 export const SITE_EMAIL = "biuro@posadzkizywiczne.com";
