@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Metadata } from 'next';
 import { SITE_URL, absoluteUrl } from '@/lib/site-config';
+import { isProjectInCity, localServicePages } from '@/lib/local-service-pages';
 import { Badge } from '@/components/ui/badge';
 import { Contact1 } from '@/blocks/contact/contact1';
 import { CTA2 } from '@/blocks/cta/cta2';
@@ -65,6 +66,8 @@ export default async function RealizacjaDetailPage({ params }: Props) {
     notFound();
   }
 
+  const localService = Object.values(localServicePages).find(page => isProjectInCity(realizacja.location, page.city));
+
   // Get related projects from the same category
   const allRealizacje = await getAllRealizacje();
   const relatedProjects = allRealizacje
@@ -82,12 +85,12 @@ export default async function RealizacjaDetailPage({ params }: Props) {
     author: {
       '@type': 'Organization',
       name: 'Posadzki Żywiczne',
-      url: 'https://posadzkizywiczne.com',
+      url: SITE_URL,
     },
     publisher: {
       '@type': 'Organization',
       name: 'Posadzki Żywiczne',
-      url: 'https://posadzkizywiczne.com',
+      url: SITE_URL,
     },
   };
 
@@ -135,6 +138,11 @@ export default async function RealizacjaDetailPage({ params }: Props) {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                   </svg>
                   <span>{realizacja.location}</span>
+                  {localService && (
+                    <Link href={`/posadzki-zywiczne/${localService.slug}`} className="font-medium text-primary underline underline-offset-4">
+                      Posadzki żywiczne {localService.cityLocative} – oferta
+                    </Link>
+                  )}
                 </div>
                 <div className="flex items-center gap-2">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
