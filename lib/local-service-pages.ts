@@ -20,9 +20,9 @@ export const localServicePages: Record<CitySlug, LocalServicePage> = {
     slug: "rzeszow",
     city: "Rzeszów",
     cityLocative: "w Rzeszowie",
-    title: "Posadzki żywiczne Rzeszów | Wykonanie i wycena",
-    description: "Posadzki żywiczne w Rzeszowie: garaże, domy, balkony i obiekty usługowe. Sprawdź lokalne realizacje, dobór systemu i zamów wycenę.",
-    lead: "Wykonujemy posadzki żywiczne do garaży, domów i obiektów użytkowych na terenie Rzeszowa oraz okolic. Wyceniamy konkretny system po analizie podłoża, przeznaczenia i zakresu prac.",
+    title: "Posadzki żywiczne Rzeszów – wykonawca i wycena",
+    description: "Wykonujemy posadzki epoksydowe i poliuretanowe w Rzeszowie: garaże, balkony, hale. Zobacz zdjęcia realizacji i oblicz koszt garażu.",
+    lead: "Wykonujemy posadzki żywiczne w Rzeszowie i okolicach: epoksydowe do garaży i hal, poliuretanowe do odpowiednich zastosowań wewnętrznych i zewnętrznych oraz specjalistyczne systemy ESD. Przygotowujemy podłoże, dobieramy układ warstw i wykańczamy nawierzchnię.",
     localContext: "W Rzeszowie trafiają do nas zarówno zapytania o nowe garaże przy domach jednorodzinnych, jak i modernizacje użytkowanych już powierzchni. W nowym betonie sprawdzamy stan i wilgotność, a podczas renowacji również stare powłoki, zabrudzenia i dylatacje.",
     sections: [
       {
@@ -47,6 +47,10 @@ export const localServicePages: Record<CitySlug, LocalServicePage> = {
     ],
     faq: [
       {
+        question: "Czy wykonujecie posadzki przemysłowe i ESD w Rzeszowie?",
+        answer: "Przyjmujemy zapytania dotyczące hal, magazynów i stref ochrony elektroniki. Potrzebujemy informacji o ruchu, obciążeniach, chemii procesowej oraz wymaganych parametrach odbiorowych, w tym rezystancji w przypadku ESD.",
+      },
+      {
         question: "Ile kosztuje wykonanie posadzki żywicznej w garażu w Rzeszowie?",
         answer: "Koszt zależy przede wszystkim od metrażu, stanu betonu, liczby warstw, cokołów i wykończenia. Prześlij zdjęcia oraz powierzchnię, a przygotujemy wstępną wycenę; ostateczną technologię potwierdzimy po ocenie podłoża.",
       },
@@ -64,9 +68,9 @@ export const localServicePages: Record<CitySlug, LocalServicePage> = {
     slug: "krakow",
     city: "Kraków",
     cityLocative: "w Krakowie",
-    title: "Posadzki żywiczne Kraków | Garaże i tarasy",
-    description: "Posadzki żywiczne w Krakowie: realizacje z dokumentacją zdjęciową, systemy garażowe i balkonowe oraz indywidualna wycena wykonania.",
-    lead: "W Krakowie wykonujemy posadzki żywiczne do garaży, lokali i na powierzchnie zewnętrzne. Zakres technologii ustalamy osobno dla każdego obiektu — zależnie od podłoża, wilgotności i sposobu użytkowania.",
+    title: "Posadzki żywiczne Kraków – garaże, hale, balkony",
+    description: "Wykonawca posadzek żywicznych w Krakowie: garaże, balkony, lokale i hale. Zobacz realizacje, porównaj systemy i zamów indywidualną wycenę.",
+    lead: "W Krakowie wykonujemy posadzki epoksydowe i poliuretanowe do garaży, hal, lokali usługowych oraz odpowiednie systemy na balkony i tarasy. Oferujemy przygotowanie podłoża i wykonanie posadzki; technologię dobieramy do wilgotności, obciążenia i sposobu użytkowania.",
     localContext: "W Krakowie różne warunki wymagają różnych rozwiązań: w garażu nowego budynku ważna jest wilgotność wylewki i połączenie przy bramie, a na remontowanym balkonie — stan warstw pod płytkami, spadek oraz odwodnienie. Takie różnice wpływają na zakres napraw i dobór produktu.",
     sections: [
       {
@@ -154,10 +158,10 @@ export const localServicePages: Record<CitySlug, LocalServicePage> = {
     slug: "warszawa",
     city: "Warszawa",
     cityLocative: "w Warszawie",
-    title: "Posadzki żywiczne Warszawa | Garaże i przemysł",
-    description: "Wykonanie posadzek żywicznych w Warszawie: garaże, lokale, hale i systemy ESD. Dobór epoksydu lub poliuretanu oraz wycena po ocenie podłoża.",
-    lead: "Realizujemy posadzki żywiczne w Warszawie i okolicy — w garażach, obiektach usługowych oraz na powierzchniach technicznych. Doradzamy technologię odpowiednią do obciążeń, estetyki i warunków prowadzenia prac.",
-    localContext: "Warszawskie realizacje często wymagają uzgodnienia dostępu do obiektu, ograniczenia przestojów oraz podziału robót na etapy. W podziemnych garażach i czynnych lokalach liczą się również odpowiednie parametry użytkowe oraz czas ponownego dopuszczenia nawierzchni do ruchu.",
+    title: "Posadzki żywiczne Warszawa – wykonanie i wycena",
+    description: "Posadzki żywiczne w Warszawie: epoksydowe i poliuretanowe do garaży, lokali, hal i systemy ESD. Sprawdź zakres prac, kalkulator i wycenę.",
+    lead: "Wykonujemy posadzki żywiczne w Warszawie i okolicach: do garaży prywatnych, parkingów, lokali oraz hal przemysłowych. Dobieramy systemy epoksydowe, poliuretanowe i ESD do wymagań obiektu, organizacji prac i przewidywanych obciążeń.",
+    localContext: "Przy planowaniu prac w Warszawie warto wcześniej uzgodnić dostęp do obiektu, ograniczenie przestojów oraz ewentualny podział robót na etapy. W podziemnych garażach i czynnych lokalach liczą się również odpowiednie parametry użytkowe oraz czas ponownego dopuszczenia nawierzchni do ruchu.",
     sections: [
       {
         title: "Garaże prywatne i powierzchnie parkingowe w Warszawie",
