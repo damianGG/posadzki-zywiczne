@@ -21,7 +21,7 @@ import {
 // Only disable the direct GA4 tag after verifying the GTM container owns GA4 and conversion events.
 const gaManagedByGtm = process.env.GA4_MANAGED_BY_GTM === "true";
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION;
-const defaultTitle = "Posadzki żywiczne | Garaże, hale i posadzki ESD";
+const defaultTitle = "Posadzki żywiczne – wykonawca, realizacje i wycena";
 const homeBannerUrl = absoluteUrl("/garaz/garaz-zywica-2.jpg");
 
 export const metadata: Metadata = {
