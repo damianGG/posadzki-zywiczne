@@ -13,6 +13,7 @@ import { RealizacjaCategory } from '@/types/realizacje';
 
 interface GalleryImage {
   url: string;
+  alt?: string;
   realizacjaTitle: string;
   realizacjaSlug: string;
   category: RealizacjaCategory;
@@ -215,7 +216,7 @@ export default function GaleriaClient({ images }: GaleriaClientProps) {
               >
                 <NextImage
                   src={image.url}
-                  alt={image.realizacjaTitle}
+                  alt={image.alt || image.realizacjaTitle}
                   fill
                   className="object-cover transition-transform duration-300 group-hover:scale-110"
                   sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, 20vw"
@@ -287,7 +288,7 @@ export default function GaleriaClient({ images }: GaleriaClientProps) {
                   >
                     <NextImage
                       src={image.url}
-                      alt={image.realizacjaTitle}
+                      alt={image.alt || image.realizacjaTitle}
                       fill
                       className="object-cover"
                       sizes="100vw"
@@ -308,7 +309,7 @@ export default function GaleriaClient({ images }: GaleriaClientProps) {
             >
               <NextImage
                 src={currentImage.url}
-                alt={currentImage.realizacjaTitle}
+                alt={currentImage.alt || currentImage.realizacjaTitle}
                 fill
                 className="object-contain"
                 sizes="100vw"
