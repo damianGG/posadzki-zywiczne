@@ -12,7 +12,9 @@ export function canonicalBlogId(id: string): string {
 
 export function blogFileIds(id: string): string[] {
   const canonical = canonicalBlogId(id);
-  const legacy = legacyBlogFileIds[canonical as keyof typeof legacyBlogFileIds];
+  const legacy = Object.prototype.hasOwnProperty.call(legacyBlogFileIds, canonical)
+    ? legacyBlogFileIds[canonical as keyof typeof legacyBlogFileIds]
+    : undefined;
   return legacy ? [canonical, legacy] : [canonical];
 }
 
@@ -43,7 +45,8 @@ const editorialDestinations: Readonly<Record<string, string>> = {
   "/blog/czy-posadzka-zywiczna-wytrzyma-ruch-samochodu": "/blog/zywotnosc-i-trwalosc-posadzek-zywicznych",
 };
 
-export function repairBlogLinks(html: string): string {
+export function repairBlogLinks(html: string, postId?: string): string {
+  if (typeof html !== "string") return "";
   // Existing trusted editorial HTML; rewrite only explicit known internal hrefs.
   return html.replace(/<a\b([^>]*?)\bhref\s*=\s*(["'])(.*?)\2([^>]*)>([\s\S]*?)<\/a>/gi,
     (original, before: string, quote: string, href: string, after: string, label: string) => {
@@ -57,6 +60,7 @@ export function repairBlogLinks(html: string): string {
       if (pathname === "/blog/related-topic" || pathname === "/blog/posadzki-zywiczne-krosno") return label;
       const destination = blogRedirect(pathname) ??
         (Object.prototype.hasOwnProperty.call(editorialDestinations, pathname) ? editorialDestinations[pathname] : undefined);
+      if (destination && destination === "/blog/" + postId) return label;
       return destination ? `<a${before}href=${quote}${destination}${quote}${after}>${label}</a>` : original;
     });
 }
