@@ -10,7 +10,7 @@ import RelatedContent from "@/components/related-content"
 import RelatedRealizations from "@/components/related-realizations"
 import { stoneCities } from "@/lib/stone-cities"
 import { localServicePages } from "@/lib/local-service-pages"
-import { categoriesForArticle } from "@/lib/realization-seo"
+import { categoriesForArticle, editorialCityForArticle } from "@/lib/realization-seo"
 import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/site-config"
 
 interface BlogArticleDynamicProps {
@@ -20,7 +20,7 @@ interface BlogArticleDynamicProps {
 
 export default function BlogArticleDynamic({ post, allPosts }: BlogArticleDynamicProps) {
   const [beforeRelated, afterRelated] = post.content.split("<!-- related-content -->")
-  const localCity = stoneCities.find(city => post.id === "posadzki-zywiczne-" + city.slug)?.name ?? Object.values(localServicePages).find(city => post.id === "posadzki-zywiczne-" + city.slug)?.city
+  const localCity = stoneCities.find(city => post.id === "posadzki-zywiczne-" + city.slug)?.name ?? Object.values(localServicePages).find(city => post.id === "posadzki-zywiczne-" + city.slug)?.city ?? editorialCityForArticle(post.id)
   const projectCategories = categoriesForArticle(post.id)
   const canonicalUrl = `${SITE_URL}/blog/${post.id}`
   const imageUrl = post.image.url.startsWith("http") ? post.image.url : absoluteUrl(post.image.url)
