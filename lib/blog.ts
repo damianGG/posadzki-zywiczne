@@ -1,5 +1,6 @@
 import fs from "fs"
 import path from "path"
+import { blogFileIds, canonicalBlogId, repairBlogLinks } from "./blog-urls"
 
 export interface BlogPost {
   id: string
@@ -60,7 +61,8 @@ export function getAllBlogPosts(): BlogPost[] {
 
           return {
             ...postData,
-            id,
+            id: canonicalBlogId(id),
+            content: repairBlogLinks(postData.content),
           }
         })
       allPostsData.push(...dataPosts)
@@ -79,14 +81,15 @@ export function getAllBlogPosts(): BlogPost[] {
 
           return {
             ...postData,
-            id,
+            id: canonicalBlogId(id),
+            content: repairBlogLinks(postData.content),
           }
         })
       allPostsData.push(...contentPosts)
     }
     
-    return allPostsData
-      .filter((post) => post.status === "published")
+    const published = allPostsData.filter((post) => post.status === "published")
+    return [...new Map(published.slice().reverse().map(post => [post.id, post])).values()]
       .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
   } catch (error) {
     console.error("Error reading blog posts:", error)
@@ -96,30 +99,28 @@ export function getAllBlogPosts(): BlogPost[] {
 
 export function getBlogPostBySlug(slug: string): BlogPost | null {
   try {
-    // Try to find in data/blog first
-    let fullPath = path.join(dataBlogDirectory, `${slug}.json`)
-    
-    if (!fs.existsSync(fullPath)) {
-      // Try to find in content/posts
-      fullPath = path.join(contentPostsDirectory, `${slug}.json`)
-      
-      // Also try with date prefix in content/posts (YYYY-MM-DD-slug.json)
-      if (!fs.existsSync(fullPath)) {
-        const contentFiles = fs.readdirSync(contentPostsDirectory)
-        const matchingFile = contentFiles.find(file => 
-          file.endsWith(`-${slug}.json`) || file === `${slug}.json`
-        )
-        
-        if (matchingFile) {
-          fullPath = path.join(contentPostsDirectory, matchingFile)
-        }
-      }
+    // Never use a path separator or traversal segment as a file name.
+    // Next normally decodes params; accept the encoded historical aliases too.
+    let requested = slug
+    try { requested = decodeURIComponent(slug) } catch { return null }
+    if (!requested || requested === "." || requested === ".." || /[/\\\\\u0000]/.test(requested)) return null
+
+    const ids = blogFileIds(requested)
+    let fullPath = [dataBlogDirectory, contentPostsDirectory]
+      .flatMap(directory => ids.map(id => path.join(directory, `${id}.json`)))
+      .find(candidate => fs.existsSync(candidate))
+
+    if (!fullPath && fs.existsSync(contentPostsDirectory)) {
+      // Preserve the established date-prefixed legacy fallback, restricted to published filenames.
+      const contentFiles = fs.readdirSync(contentPostsDirectory).sort()
+      const matchingFile = contentFiles.find(file =>
+        /^\d{4}-\d{2}-\d{2}-/.test(file) && ids.some(id => file.endsWith(`-${id}.json`))
+      )
+      if (matchingFile) fullPath = path.join(contentPostsDirectory, matchingFile)
     }
-    
-    if (!fs.existsSync(fullPath)) {
-      return null
-    }
-    
+
+    if (!fullPath) return null
+
     const fileContents = fs.readFileSync(fullPath, "utf8")
     const postData = JSON.parse(fileContents) as BlogPost
 
@@ -129,7 +130,8 @@ export function getBlogPostBySlug(slug: string): BlogPost | null {
 
     return {
       ...postData,
-      id: path.basename(fullPath, ".json"),
+      id: canonicalBlogId(path.basename(fullPath, ".json")),
+      content: repairBlogLinks(postData.content),
     }
   } catch (error) {
     console.error(`Error reading blog post ${slug}:`, error)
