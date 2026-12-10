@@ -15,7 +15,7 @@ export const dynamic = "force-dynamic";
 const getSitemapRealizacje = unstable_cache(
   () => getAllRealizacje(true),
   ["sitemap-complete-realizacje-v1"],
-  { revalidate: 3600 },
+  { revalidate: 3600, tags: ["published-realizacje"] },
 );
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -32,7 +32,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   });
 
   const realizacje = allRealizacje.map((realizacja) => {
-    const projectDate = new Date(realizacja.date);
+    const projectDate = new Date(realizacja.updatedAt || realizacja.date);
 
     return {
       url: `${SITE_URL}/realizacje/${realizacja.slug}`,
