@@ -44,37 +44,19 @@ function mapToRealizacja(data: RealizacjaData): Realizacja {
     : '';
   
   
-  const galleryImages = Array.isArray(data.images?.gallery) 
-    ? data.images.gallery
-        .map((img: any) => {
-          
-          // Fallback for string URLs (check this first)
-          if (typeof img === 'string') {
-            const url = img.trim();
-            return url;
-          }
-          
-          // Database stores images as objects: { url: string, alt?: string }
-          if (typeof img === 'object' && img !== null && 'url' in img) {
-            const url = typeof img.url === 'string' ? img.url.trim() : '';
-            return url;
-          }
-          
-          return '';
-        })
-        .filter((url: string) => url && url.trim() !== '')
-    : [];
-
-
-  // Use mainImage if available, otherwise use first gallery image, otherwise empty string
-  const finalMainImage = mainImage || (galleryImages.length > 0 ? galleryImages[0] : '');
-  
-  
-  // If mainImage is same as first gallery image, don't duplicate it
-  const finalGallery = mainImage && galleryImages[0] === mainImage 
-    ? galleryImages.slice(1) 
-    : galleryImages;
-    
+  // Preserve the approved ALT text and hidden flag. Never expose a hidden image in the public gallery.
+  const galleryImages: Array<{url:string;alt?:string;hidden?:boolean}> = [];
+  if(Array.isArray(data.images?.gallery)){
+    for(const img of data.images.gallery){
+      const url=typeof img==="string"?img.trim():typeof img?.url==="string"?img.url.trim():"";
+      if(!url || (typeof img==="object"&&img?.hidden))continue;
+      galleryImages.push({url,...(typeof img==="object"&&img.alt?{alt:img.alt}:{} )});
+    }
+  }
+  const mainIsHidden=Array.isArray(data.images?.gallery)&&data.images.gallery.some(img=>typeof img==="object"&&img?.url===mainImage&&img.hidden);
+  const finalMainImage=(!mainIsHidden&&mainImage)||galleryImages[0]?.url||"";
+  const mainAlt=galleryImages.find(img=>img.url===finalMainImage)?.alt;
+  const finalGallery=galleryImages.filter(img=>img.url!==finalMainImage);
 
   return {
     slug: data.slug,
@@ -88,6 +70,7 @@ function mapToRealizacja(data: RealizacjaData): Realizacja {
     tags: data.tags || [],
     images: {
       main: finalMainImage,
+      mainAlt,
       gallery: finalGallery,
     },
     details: {
