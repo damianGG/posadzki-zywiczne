@@ -10,6 +10,12 @@ export const runtime="nodejs";
 export const dynamic="force-dynamic";
 export const maxDuration=60;
 const reply=(body:unknown,status=200)=>NextResponse.json(body,{status,headers:{"Cache-Control":"no-store","X-Robots-Tag":"noindex, nofollow"}});
+export async function GET(request:Request) {
+  const secret=process.env.CRM_PUBLICATION_SECRET;
+  if(process.env.CRM_PUBLICATION_ENABLED!=="true"||!secret||secret.length<32)return reply({error:"Integracja wyłączona"},503);
+  if(!safeEqual(request.headers.get("authorization")??"","Bearer "+secret))return reply({error:"Brak dostępu"},401);
+  return reply({systems:catalogSystems.filter(s=>!s.isConcept).map(s=>({id:s.slug,label:s.title})),materials:catalogMaterials.map(m=>({id:m.id,label:m.name}))});
+}
 export async function POST(request:Request) {
   const secret=process.env.CRM_PUBLICATION_SECRET;
   const cloudName=process.env.CLOUDINARY_CLOUD_NAME;
