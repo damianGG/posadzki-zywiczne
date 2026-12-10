@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `${realizacja.title} | Realizacje Posadzek Żywicznych`,
+    title: realizacja.title,
     description: realizacja.description,
     keywords: realizacja.keywords.join(', '),
     openGraph: {
@@ -48,12 +48,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [
         {
           url: absoluteUrl(realizacja.images.main),
-          alt: realizacja.title,
+          alt: realizacja.images.mainAlt || realizacja.title,
         },
       ],
       type: 'article',
       publishedTime: realizacja.date,
     },
+    twitter: { card: 'summary_large_image', title: realizacja.title, description: realizacja.description, images: [absoluteUrl(realizacja.images.main)] },
     alternates: {
       canonical: `${SITE_URL}/realizacje/${slug}`,
     },
@@ -188,6 +189,7 @@ export default async function RealizacjaDetailPage({ params }: Props) {
               <ImageGallery 
                 images={realizacja.images.gallery}
                 mainImage={realizacja.images.main}
+                mainAlt={realizacja.images.mainAlt}
                 title={realizacja.title}
               />
             </div>
