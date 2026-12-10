@@ -47,7 +47,7 @@ function mapToRealizacja(data: RealizacjaData): Realizacja {
   // Preserve the approved ALT text and hidden flag. Never expose a hidden image in the public gallery.
   const galleryImages: Array<{url:string;alt?:string;hidden?:boolean}> = [];
   if(Array.isArray(data.images?.gallery)){
-    for(const img of data.images.gallery){
+    for(const img of data.images.gallery as Array<string | {url:string;alt?:string;hidden?:boolean}>){
       const url=typeof img==="string"?img.trim():typeof img?.url==="string"?img.url.trim():"";
       if(!url || (typeof img==="object"&&img?.hidden))continue;
       galleryImages.push({url,...(typeof img==="object"&&img.alt?{alt:img.alt}:{} )});
