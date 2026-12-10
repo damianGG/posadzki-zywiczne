@@ -10,7 +10,7 @@ export const publicationCategories = {
   parking: { type:"posadzka-na-parkingu", category:"parkingi", path:"/parkingi", label:"Parking" },
   esd: { type:"posadzka-esd", category:"esd", path:"/posadzki-elektrostatyczne", label:"Posadzka ESD" },
   lokal: { type:"posadzka-w-lokalu", category:"lokale-uslugowe", path:"/zamow", label:"Lokal usługowy" },
-  gastronomia: { type:"posadzka-w-gastronomii", category:"pomieszczenia-czyste", path:"/gastronomia", label:"Gastronomia" },
+  gastronomia: { type:"posadzka-w-gastronomii", category:"gastronomia", path:"/gastronomia", label:"Gastronomia" },
   inne: { type:"posadzka-inna", category:"inne", path:"/zamow", label:"Inna realizacja" },
 } as const;
 export type PublicationCategory = keyof typeof publicationCategories;
