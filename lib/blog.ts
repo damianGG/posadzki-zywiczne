@@ -62,7 +62,7 @@ export function getAllBlogPosts(): BlogPost[] {
           return {
             ...postData,
             id: canonicalBlogId(id),
-            content: repairBlogLinks(postData.content),
+            content: repairBlogLinks(postData.content, canonicalBlogId(id)),
           }
         })
       allPostsData.push(...dataPosts)
@@ -82,7 +82,7 @@ export function getAllBlogPosts(): BlogPost[] {
           return {
             ...postData,
             id: canonicalBlogId(id),
-            content: repairBlogLinks(postData.content),
+            content: repairBlogLinks(postData.content, canonicalBlogId(id)),
           }
         })
       allPostsData.push(...contentPosts)
@@ -131,7 +131,7 @@ export function getBlogPostBySlug(slug: string): BlogPost | null {
     return {
       ...postData,
       id: canonicalBlogId(path.basename(fullPath, ".json")),
-      content: repairBlogLinks(postData.content),
+      content: repairBlogLinks(postData.content, canonicalBlogId(path.basename(fullPath, ".json"))),
     }
   } catch (error) {
     console.error(`Error reading blog post ${slug}:`, error)
