@@ -60,6 +60,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     }
 }
 export const dynamic = "force-static"
+export const revalidate = 300
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
     const { slug } = await params
