@@ -1,5 +1,9 @@
 BEGIN;
-ALTER TABLE public.realizacje ADD COLUMN IF NOT EXISTS crm_source_id uuid;
-ALTER TABLE public.realizacje ADD COLUMN IF NOT EXISTS crm_payload_hash text;
-CREATE UNIQUE INDEX IF NOT EXISTS realizacje_crm_source_unique ON public.realizacje(crm_source_id);
+CREATE TABLE IF NOT EXISTS public.crm_realization_publications (
+  source_id uuid PRIMARY KEY,
+  slug text NOT NULL UNIQUE REFERENCES public.realizacje(slug) ON DELETE RESTRICT,
+  payload_hash text NOT NULL CHECK (payload_hash ~ '^[0-9a-f]{64}$'),
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+REVOKE ALL ON public.crm_realization_publications FROM PUBLIC;
 COMMIT;
