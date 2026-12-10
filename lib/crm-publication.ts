@@ -27,8 +27,8 @@ export function normalizeSlug(s:string) {
 export function publicationSlug(sourceId:string,city:string,category:PublicationCategory) {
   return "posadzka-"+category+"-"+(normalizeSlug(city).slice(0,45).replace(/-$/,"")||"realizacja")+"-"+digest(sourceId).slice(0,16);
 }
-export function publicPhotoId(jobId:string,photoId:string,bytes:Buffer) {
-  return "realizacje/crm/"+digest(jobId).slice(0,24)+"/"+digest(photoId+":"+digest(bytes)).slice(0,32);
+export function publicPhotoId(jobId:string,photoId:string,bytes:Buffer,preview=false) {
+  return (preview?"realizacje/crm-preview/":"realizacje/crm/")+digest(jobId).slice(0,24)+"/"+digest(photoId+":"+digest(bytes)).slice(0,32);
 }
 export function validImage(bytes:Buffer) {
   return bytes.length>=12&&bytes.length<=maxPhotoBytes&&(
@@ -55,7 +55,7 @@ function decimal(v:unknown,max:number) {
 }
 function id(v:unknown){const s=str(v,36,true).toLowerCase();if(!uuidPattern.test(s))throw new Error("Nieprawidłowy identyfikator");return s;}
 function stringList(v:unknown){if(!Array.isArray(v)||v.length>30)throw new Error("Nieprawidłowa lista");return [...new Set(v.map(x=>str(x,120,true)))];}
-export function parsePublication(raw:unknown,secret:string,cloudName:string) {
+export function parsePublication(raw:unknown,secret:string,cloudName:string,preview=false) {
   const r=object(raw),sourceId=id(r.sourceId),f=object(r.facts),c=object(r.content);
   const category=str(f.category,40,true) as PublicationCategory;
   if(!Object.prototype.hasOwnProperty.call(publicationCategories,category))throw new Error("Nieznana kategoria");
@@ -68,7 +68,7 @@ export function parsePublication(raw:unknown,secret:string,cloudName:string) {
     const p=object(rawPhoto),photoId=id(p.photoId),url=str(p.url,500,true),receipt=str(p.receipt,64,true);
     const parsed=new URL(url);
     const prefix="/"+cloudName+"/image/upload/";
-    const folder="realizacje/crm/"+digest(sourceId).slice(0,24)+"/";
+    const folder=(preview?"realizacje/crm-preview/":"realizacje/crm/")+digest(sourceId).slice(0,24)+"/";
     if(parsed.protocol!=="https:"||parsed.hostname!=="res.cloudinary.com"||parsed.username||parsed.password||parsed.port||parsed.search||parsed.hash||!parsed.pathname.startsWith(prefix)||!parsed.pathname.includes("/"+folder)||!safeEqual(receipt,signPhoto(secret,sourceId,photoId,url))||photoIds.has(photoId)||photoUrls.has(url))throw new Error("Nieprawidłowe potwierdzenie zdjęcia");
     photoIds.add(photoId);photoUrls.add(url);
     return {photoId,url,alt:str(p.alt,180)||content.title+" – zdjęcie "+(photoIds.size)};
