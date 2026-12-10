@@ -138,6 +138,7 @@ export async function POST(request: NextRequest) {
     // Create realizacja data for Supabase (WITHOUT images - they'll be added in Step 2)
     const realizacjaData: RealizacjaData = {
       slug: folderName,
+      publication_status: 'draft',
       title: data.title,
       h1: data.h1 || undefined,
       description: data.description,
