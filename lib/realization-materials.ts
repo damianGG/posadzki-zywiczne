@@ -20,7 +20,7 @@ export function resolveTechnologyLinks(realization: Realizacja) {
   const documentedSystems = (relation?.systemSlugs ?? []).map(getCatalogSystem).filter((system): system is NonNullable<typeof system> => Boolean(system));
   const usedMaterials = (relation?.usedMaterialIds ?? []).map(getCatalogMaterial).filter((material): material is NonNullable<typeof material> => Boolean(material));
   const suggestedCategory: Partial<Record<Realizacja["category"], SystemApplication>> = {
-    garaze: "garaze", "balkony-tarasy": "balkony", "pomieszczenia-czyste": "hale",
+    garaze: "garaze", "balkony-tarasy": "balkony", "hale-magazyny": "hale", parkingi: "parkingi", esd: "esd", gastronomia: "gastronomia",
   };
   const application = suggestedCategory[realization.category];
   const suggestedSystems = application ? systemsForApplication(application).filter(system => !system.isConcept && !documentedSystems.some(documented => documented.slug === system.slug)) : [];
