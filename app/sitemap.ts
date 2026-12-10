@@ -55,6 +55,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/systemy",
     "/kontakt",
     "/realizacje",
+    "/galeria",
     "/blog",
     "/kamienny-dywan",
   ].map((path) => ({ url: `${SITE_URL}${path}` }));
