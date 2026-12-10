@@ -5,6 +5,7 @@ import type { Realizacja, RealizacjaCategory } from "@/types/realizacje"
 
 interface RelatedRealizationsProps {
   category?: RealizacjaCategory
+  categories?: RealizacjaCategory[]
   city?: string
   title?: string
   limit?: number
@@ -33,13 +34,14 @@ function isInCity(project: Realizacja, city: string): boolean {
 }
 
 export default async function RelatedRealizations({
-  category, city, title, limit = 3, projects: suppliedProjects,
+  category, categories, city, title, limit = 3, projects: suppliedProjects,
 }: RelatedRealizationsProps) {
   const projects = suppliedProjects ?? await getAllRealizacje()
   const matching = projects
     .filter(project =>
       Boolean(project.slug && project.images.main) &&
       (!category || project.category === category) &&
+      (!categories || categories.includes(project.category)) &&
       (!city || isInCity(project, city)),
     )
     .slice(0, Math.min(Math.max(limit, 1), 6))
@@ -67,7 +69,7 @@ export default async function RelatedRealizations({
             <div className="relative aspect-[4/3] overflow-hidden">
               <Image
                 src={project.images.main}
-                alt={project.title}
+                alt={project.images.mainAlt || project.title}
                 fill
                 sizes="(max-width: 768px) 100vw, 33vw"
                 className="object-cover transition-transform group-hover:scale-105"

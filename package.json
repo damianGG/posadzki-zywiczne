@@ -7,8 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "node scripts/test-calculator-engine.mjs && node scripts/test-p0.mjs",
-    "prebuild": "node scripts/test-calculator-engine.mjs && node scripts/test-p0.mjs && node scripts/sync-chatgpt-cloudinary.mjs && node scripts/migrate-public-cloudinary.mjs"
+    "test": "node scripts/test-calculator-engine.mjs && node scripts/test-p0.mjs && node scripts/test-crm-publication.mjs",
+    "prebuild": "node scripts/test-calculator-engine.mjs && node scripts/test-p0.mjs && node scripts/test-crm-publication.mjs && node scripts/sync-chatgpt-cloudinary.mjs && node scripts/migrate-public-cloudinary.mjs"
   },
   "dependencies": {
     "@mdx-js/react": "^3.1.0",

@@ -12,7 +12,7 @@ interface Props {
 
 const categories: RealizacjaCategory[] = [
   'schody', 'garaze', 'kuchnie', 'balkony-tarasy',
-  'domy-mieszkania', 'pomieszczenia-czyste',
+  'domy-mieszkania', 'pomieszczenia-czyste', 'hale-magazyny', 'parkingi', 'esd', 'lokale-uslugowe', 'gastronomia', 'inne',
 ];
 
 /**
@@ -84,7 +84,7 @@ export default function RealizacjeClient({ realizacje, selectedCategory }: Props
                         {project.images.main ? (
                           <Image
                             src={project.images.main}
-                            alt={project.title}
+                            alt={project.images.mainAlt || project.title}
                             fill
                             className="object-cover transition-transform duration-300 group-hover:scale-105"
                             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"

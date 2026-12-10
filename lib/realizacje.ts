@@ -18,7 +18,12 @@ function mapToRealizacja(data: RealizacjaData): Realizacja {
     'posadzka-na-schodach': 'schody',
     'posadzka-w-domu': 'domy-mieszkania',
     'posadzka-w-mieszkaniu': 'domy-mieszkania',
-    'posadzka-w-gastronomii': 'pomieszczenia-czyste', // clean rooms include gastronomy/food service
+    'posadzka-w-gastronomii': 'gastronomia',
+    'posadzka-w-hali': 'hale-magazyny',
+    'posadzka-na-parkingu': 'parkingi',
+    'posadzka-esd': 'esd',
+    'posadzka-w-lokalu': 'lokale-uslugowe',
+    'posadzka-inna': 'inne',
     // Short format (old, for backward compatibility with existing records)
     'garaz': 'garaze',
     'kuchnia': 'kuchnie',
@@ -26,10 +31,10 @@ function mapToRealizacja(data: RealizacjaData): Realizacja {
     'balkon': 'balkony-tarasy',
     'schody': 'schody',
     'mieszkanie': 'domy-mieszkania',
-    'gastronomia': 'pomieszczenia-czyste',
+    'gastronomia': 'gastronomia',
   };
 
-  const category = categoryMap[data.project_type] || 'domy-mieszkania' as RealizacjaCategory;
+  const category = Object.prototype.hasOwnProperty.call(categoryMap,data.project_type) ? categoryMap[data.project_type] : 'inne';
 
   // Process images - extract URLs from database structure
   // Database structure: { main: "url", gallery: [{url: "...", alt: "..."}] }
@@ -39,37 +44,19 @@ function mapToRealizacja(data: RealizacjaData): Realizacja {
     : '';
   
   
-  const galleryImages = Array.isArray(data.images?.gallery) 
-    ? data.images.gallery
-        .map((img: any) => {
-          
-          // Fallback for string URLs (check this first)
-          if (typeof img === 'string') {
-            const url = img.trim();
-            return url;
-          }
-          
-          // Database stores images as objects: { url: string, alt?: string }
-          if (typeof img === 'object' && img !== null && 'url' in img) {
-            const url = typeof img.url === 'string' ? img.url.trim() : '';
-            return url;
-          }
-          
-          return '';
-        })
-        .filter((url: string) => url && url.trim() !== '')
-    : [];
-
-
-  // Use mainImage if available, otherwise use first gallery image, otherwise empty string
-  const finalMainImage = mainImage || (galleryImages.length > 0 ? galleryImages[0] : '');
-  
-  
-  // If mainImage is same as first gallery image, don't duplicate it
-  const finalGallery = mainImage && galleryImages[0] === mainImage 
-    ? galleryImages.slice(1) 
-    : galleryImages;
-    
+  // Preserve the approved ALT text and hidden flag. Never expose a hidden image in the public gallery.
+  const galleryImages: Array<{url:string;alt?:string;hidden?:boolean}> = [];
+  if(Array.isArray(data.images?.gallery)){
+    for(const img of data.images.gallery as Array<string | {url:string;alt?:string;hidden?:boolean}>){
+      const url=typeof img==="string"?img.trim():typeof img?.url==="string"?img.url.trim():"";
+      if(!url || (typeof img==="object"&&img?.hidden))continue;
+      galleryImages.push({url,...(typeof img==="object"&&img.alt?{alt:img.alt}:{} )});
+    }
+  }
+  const mainIsHidden=Array.isArray(data.images?.gallery)&&data.images.gallery.some(img=>typeof img==="object"&&img?.url===mainImage&&img.hidden);
+  const finalMainImage=(!mainIsHidden&&mainImage)||galleryImages[0]?.url||"";
+  const mainAlt=galleryImages.find(img=>img.url===finalMainImage)?.alt;
+  const finalGallery=galleryImages.filter(img=>img.url!==finalMainImage);
 
   return {
     slug: data.slug,
@@ -79,9 +66,11 @@ function mapToRealizacja(data: RealizacjaData): Realizacja {
     category,
     location: data.location,
     date: data.created_at || new Date().toISOString(),
+    updatedAt: data.updated_at || data.created_at,
     tags: data.tags || [],
     images: {
       main: finalMainImage,
+      mainAlt,
       gallery: finalGallery,
     },
     details: {
@@ -109,6 +98,7 @@ export const getAllRealizacje = cache(async (requireDatabase = false): Promise<R
       orderBy: 'created_at',
       orderDirection: 'desc',
       includeCount: false,
+      publicOnly: true,
     });
 
     if (result.success && result.data) {
@@ -187,7 +177,7 @@ export async function getRealizacjeByTag(tag: string): Promise<Realizacja[]> {
  */
 export async function getRealizacjaBySlug(slug: string): Promise<Realizacja | null> {
   try {
-    const result = await getRealizacjaBySlugFromDB(slug);
+    const result = await getRealizacjaBySlugFromDB(slug,true);
     
     if (!result.success || !result.data) {
       return chatgptRealizacje.find(project => project.slug === slug) || null;
@@ -213,6 +203,7 @@ export async function getRealizacjeMetadata(): Promise<RealizacjeMetadata> {
     'balkony-tarasy': 0,
     'domy-mieszkania': 0,
     'pomieszczenia-czyste': 0,
+    'hale-magazyny': 0, parkingi: 0, esd: 0, 'lokale-uslugowe': 0, gastronomia: 0, inne: 0,
   };
 
   allRealizacje.forEach((realizacja) => {

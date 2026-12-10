@@ -7,6 +7,7 @@
 
 import { NextRequest, NextResponse } from 'next/server';
 import { updateRow } from '@/lib/db';
+import { isCrmManaged } from '@/lib/neon-realizacje';
 
 // Configure route
 export const dynamic = 'force-dynamic';
@@ -35,6 +36,7 @@ export async function POST(request: NextRequest) {
 
     console.log(`Adding ${data.cloudinaryImages.length} images to realizacja: ${data.slug}`);
 
+    if(await isCrmManaged(data.slug))return NextResponse.json({error:'Realizacja zarządzana przez CRM'},{status:409});
     // Prepare images data
     const mainImage = data.cloudinaryImages[0]?.url || '';
     const gallery = data.cloudinaryImages.map((img: any) => ({
@@ -43,6 +45,7 @@ export async function POST(request: NextRequest) {
     }));
 
     const updatedRealizacja = await updateRow('realizacje', 'slug', data.slug, {
+      publication_status: 'published',
       images: {
         main: mainImage,
         gallery: gallery,

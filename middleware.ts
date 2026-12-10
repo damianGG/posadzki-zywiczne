@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server";
 import manifest from "./data/public-cloudinary-manifest.json";
 import mediaState from "./data/public-cloudinary-state.json";
+import { cookieName, isProtectedRealizationAdminPath, verifyAdminSession } from "./lib/admin-realization-session";
 
 const legacyEncodedFiles = new Map(
   manifest.assets
@@ -26,7 +27,12 @@ function decodeLegacyPath(pathname: string): string {
   return result.normalize("NFC");
 }
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
+  if(isProtectedRealizationAdminPath(request.nextUrl.pathname)){
+    const authorized=await verifyAdminSession(request.cookies.get(cookieName)?.value,process.env.ADMIN_SESSION_SECRET);
+    if(!authorized)return NextResponse.json({error:'Zaloguj się ponownie do panelu administracyjnego'},{status:401,headers:{'Cache-Control':'no-store'}});
+    return NextResponse.next();
+  }
   // The legacy kit configurator must not be publicly accessible before store launch.
   if (request.nextUrl.pathname === "/sklep" || request.nextUrl.pathname.startsWith("/sklep/")) {
     return new NextResponse("Not Found", {
@@ -60,5 +66,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/blog/:path*", "/images/:path*", "/realizacje/:path*", "/sklep/:path*"],
+  matcher: ["/api/admin/:path*", "/blog/:path*", "/images/:path*", "/realizacje/:path*", "/sklep/:path*"],
 };

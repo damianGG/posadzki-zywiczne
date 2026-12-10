@@ -9,6 +9,7 @@ import { insertRow, isDatabaseConfigured, query, queryOne, updateRow } from './d
 export interface RealizacjaData {
   id?: string;
   slug: string;
+  publication_status?: 'draft' | 'published';
   title: string;
   h1?: string;
   description: string;
@@ -45,6 +46,7 @@ export interface RealizacjaData {
     advantages?: string;
     disadvantages?: string;
     execution?: string;
+    result?: string;
     durability?: string;
     pricing?: string;
     commonMistakes?: string;
@@ -68,8 +70,10 @@ export async function createRealizacja(data: RealizacjaData): Promise<{ success:
   if (!isDatabaseConfigured()) return { success: false, error: NOT_CONFIGURED };
 
   try {
+    if(data.publication_status==='draft' && !await queryOne("SELECT 1 FROM information_schema.columns WHERE table_schema='public' AND table_name='realizacje' AND column_name='publication_status'")) return {success:false,error:'Najpierw skonfiguruj migrację statusu publikacji'};
     const result = await insertRow<RealizacjaData & Record<string, unknown>>('realizacje', {
       slug: data.slug,
+      publication_status: data.publication_status,
       title: data.title,
       h1: data.h1,
       description: data.description,
@@ -130,11 +134,11 @@ export async function deleteRealizacja(slug: string): Promise<{ success: boolean
   }
 }
 
-export async function getRealizacjaBySlug(slug: string): Promise<{ success: boolean; data?: RealizacjaData; error?: string }> {
+export async function getRealizacjaBySlug(slug: string, publicOnly = false): Promise<{ success: boolean; data?: RealizacjaData; error?: string }> {
   if (!isDatabaseConfigured()) return { success: false, error: NOT_CONFIGURED };
 
   try {
-    const row = await queryOne<RealizacjaData & Record<string, unknown>>('select * from realizacje where slug = $1', [slug]);
+    const row = await queryOne<RealizacjaData & Record<string, unknown>>("select * from realizacje where slug = $1" + (publicOnly ? " AND coalesce(to_jsonb(realizacje)->>'publication_status','published')='published'" : ""), [slug]);
     if (!row) return { success: false, error: 'Realizacja nie znaleziona' };
     return { success: true, data: row };
   } catch (err) {
@@ -147,6 +151,7 @@ export async function listRealizacje(options?: {
   limit?: number;
   offset?: number;
   includeCount?: boolean;
+  publicOnly?: boolean;
   projectType?: string;
   orderBy?: 'created_at' | 'updated_at';
   orderDirection?: 'asc' | 'desc';
@@ -158,11 +163,13 @@ export async function listRealizacje(options?: {
     const direction = options?.orderDirection === 'asc' ? 'asc' : 'desc';
 
     const params: unknown[] = [];
-    let where = '';
+    const conditions:string[]=[];
+    if(options?.publicOnly) conditions.push("coalesce(to_jsonb(realizacje)->>'publication_status','published')='published'");
     if (options?.projectType) {
       params.push(options.projectType);
-      where = `where project_type = $${params.length}`;
+      conditions.push(`project_type = ${params.length}`);
     }
+    const where=conditions.length?'where '+conditions.join(' AND '):'';
 
     const countRow = options?.includeCount === false ? null : await queryOne<{ count: number }>(`select count(*) as count from realizacje ${where}`, params);
 
@@ -193,4 +200,11 @@ export async function slugExists(slug: string): Promise<boolean> {
   } catch {
     return false;
   }
+}
+
+/** CRM publications are immutable through the old manual CMS; do not delete their photos first. */
+export async function isCrmManaged(slug:string):Promise<boolean>{
+  const relation=await queryOne<{name:string|null}>("SELECT to_regclass('public.crm_realization_publications')::text AS name");
+  if(!relation?.name)return false;
+  return !!await queryOne("SELECT 1 FROM public.crm_realization_publications WHERE slug=$1",[slug]);
 }

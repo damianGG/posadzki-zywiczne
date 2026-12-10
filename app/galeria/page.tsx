@@ -34,6 +34,7 @@ export const metadata: Metadata = {
 
 interface GalleryImage {
   url: string;
+  alt?: string;
   realizacjaTitle: string;
   realizacjaSlug: string;
   category: RealizacjaCategory;
@@ -50,6 +51,7 @@ export default async function GaleriaPage() {
     if (realizacja.images.main) {
       allImages.push({
         url: realizacja.images.main,
+        alt: realizacja.images.mainAlt,
         realizacjaTitle: realizacja.title,
         realizacjaSlug: realizacja.slug,
         category: realizacja.category,
@@ -64,6 +66,7 @@ export default async function GaleriaPage() {
       if (imageUrl && !isHidden) {
         allImages.push({
           url: imageUrl,
+          alt: typeof image === 'string' ? undefined : image.alt,
           realizacjaTitle: realizacja.title,
           realizacjaSlug: realizacja.slug,
           category: realizacja.category,

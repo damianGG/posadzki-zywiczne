@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, CircuitBoard, Factory, FlaskConical, ShieldCheck, Zap } from "lucide-react";
 import RelatedSystems from "@/components/related-systems";
+import RelatedRealizations from "@/components/related-realizations";
+export const revalidate = 300;
 import { absoluteUrl, SITE_PHONE, SITE_URL } from "@/lib/site-config";
 import { generatePageMetadata } from "@/lib/seo";
 import { getBreadcrumbSchema } from "@/lib/structured-data";
@@ -233,6 +235,7 @@ export default function PosadzkiElektrostatycznePage() {
           </Link>
         </div>
       </section>
+      <RelatedRealizations category="esd" />
     </main>
   );
 }

@@ -6,7 +6,7 @@
 
 import { NextRequest, NextResponse } from 'next/server';
 import { v2 as cloudinary } from 'cloudinary';
-import { deleteRealizacja, getRealizacjaBySlug } from '@/lib/neon-realizacje';
+import { deleteRealizacja, getRealizacjaBySlug, isCrmManaged } from '@/lib/neon-realizacje';
 
 // Configure Cloudinary
 cloudinary.config({
@@ -27,6 +27,7 @@ export async function DELETE(request: NextRequest) {
       );
     }
 
+    if(await isCrmManaged(slug))return NextResponse.json({error:'Realizacja zarządzana przez CRM; wymaga osobnego procesu wycofania'},{status:409});
     // Get realizacja data first
     const realizacjaResult = await getRealizacjaBySlug(slug);
     

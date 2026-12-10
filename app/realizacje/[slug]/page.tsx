@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { Metadata } from 'next';
 import { SITE_URL, absoluteUrl } from '@/lib/site-config';
 import { isProjectInCity, localServicePages } from '@/lib/local-service-pages';
+import { articlesForCategory, cityArticleForLocation, serviceForCategory } from '@/lib/realization-seo';
+import { getBlogPostBySlug } from '@/lib/blog';
 import { Badge } from '@/components/ui/badge';
 import { Contact1 } from '@/blocks/contact/contact1';
 import { CTA2 } from '@/blocks/cta/cta2';
@@ -36,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `${realizacja.title} | Realizacje Posadzek Żywicznych`,
+    title: realizacja.title,
     description: realizacja.description,
     keywords: realizacja.keywords.join(', '),
     openGraph: {
@@ -46,12 +48,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [
         {
           url: absoluteUrl(realizacja.images.main),
-          alt: realizacja.title,
+          alt: realizacja.images.mainAlt || realizacja.title,
         },
       ],
       type: 'article',
       publishedTime: realizacja.date,
     },
+    twitter: { card: 'summary_large_image', title: realizacja.title, description: realizacja.description, images: [absoluteUrl(realizacja.images.main)] },
     alternates: {
       canonical: `${SITE_URL}/realizacje/${slug}`,
     },
@@ -68,6 +71,9 @@ export default async function RealizacjaDetailPage({ params }: Props) {
 
   const localService = Object.values(localServicePages).find(page => isProjectInCity(realizacja.location, page.city));
 
+  const service = serviceForCategory[realizacja.category];
+  const cityArticle = cityArticleForLocation(realizacja.location);
+  const relatedArticles = [...new Set([...(cityArticle ? [cityArticle] : []), ...articlesForCategory(realizacja.category)])].map(getBlogPostBySlug).filter(article => article !== null).slice(0, 3);
   // Get related projects from the same category
   const allRealizacje = await getAllRealizacje();
   const relatedProjects = allRealizacje
@@ -82,6 +88,8 @@ export default async function RealizacjaDetailPage({ params }: Props) {
     description: realizacja.description,
     image: absoluteUrl(realizacja.images.main),
     datePublished: realizacja.date,
+    dateModified: realizacja.updatedAt || realizacja.date,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/realizacje/${slug}` },
     author: {
       '@type': 'Organization',
       name: 'Posadzki Żywiczne',
@@ -98,7 +106,7 @@ export default async function RealizacjaDetailPage({ params }: Props) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }}
       />
 
       <div className="w-full">
@@ -182,6 +190,7 @@ export default async function RealizacjaDetailPage({ params }: Props) {
               <ImageGallery 
                 images={realizacja.images.gallery}
                 mainImage={realizacja.images.main}
+                mainAlt={realizacja.images.mainAlt}
                 title={realizacja.title}
               />
             </div>
@@ -277,6 +286,9 @@ export default async function RealizacjaDetailPage({ params }: Props) {
                 </div>
               )}
 
+              {realizacja.content?.result && (
+                <div className="mb-12"><h2 className="text-2xl font-bold mb-4">Efekt wykonanych prac</h2><p className="whitespace-pre-line text-gray-700">{realizacja.content.result}</p></div>
+              )}
               {/* Durability */}
               {realizacja.content?.durability && (
                 <div className="mb-12 prose prose-lg max-w-none">
@@ -363,6 +375,14 @@ export default async function RealizacjaDetailPage({ params }: Props) {
         </section>
 
         <RealizationTechnology realization={realizacja} />
+        <section className="mx-auto max-w-6xl px-4 py-10" aria-label="Powiązana oferta i poradniki">
+          <h2 className="text-2xl font-bold">Zobacz ofertę i poradniki</h2>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Link href={service.href} className="rounded-lg border p-4 font-medium hover:border-primary">{service.label}</Link>
+            {realizacja.category === "garaze" && <Link href="/kalkulator?typ=garaz" className="rounded-lg border p-4 font-medium">Oblicz koszt garażu</Link>}
+            {relatedArticles.map(article => <Link key={article.id} href={"/blog/"+article.id} className="rounded-lg border p-4 font-medium hover:border-primary">{article.title}</Link>)}
+          </div>
+        </section>
 
         {/* Related Projects */}
         {relatedProjects.length > 0 && (

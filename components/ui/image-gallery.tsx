@@ -8,11 +8,12 @@ import cloudinaryLoader, { isCloudinaryUrl } from '@/lib/cloudinary-loader';
 interface ImageGalleryProps {
   images: Array<string | { url: string; alt?: string; hidden?: boolean }>;
   mainImage: string;
+  mainAlt?: string;
   title: string;
   filterHidden?: boolean; // If true, filter out hidden images (for main gallery). Default: false (show all)
 }
 
-export function ImageGallery({ images, mainImage, title, filterHidden = false }: ImageGalleryProps) {
+export function ImageGallery({ images, mainImage, mainAlt, title, filterHidden = false }: ImageGalleryProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   
@@ -32,6 +33,8 @@ export function ImageGallery({ images, mainImage, title, filterHidden = false }:
   }, [mainImage, images, filterHidden]);
 
   // Pre-compute which images are Cloudinary URLs to avoid repeated checks
+  const altByUrl = useMemo(() => new Map(images.filter((img): img is {url:string;alt?:string;hidden?:boolean} => typeof img !== 'string').map(img => [img.url,img.alt])), [images]);
+  const altFor = (url:string,index:number) => (url===mainImage ? mainAlt : altByUrl.get(url)) || `${title} – zdjęcie ${index+1}`;
   const imageCloudinaryStatus = useMemo(() => {
     return allImages.map(img => isCloudinaryUrl(img));
   }, [allImages]);
@@ -102,7 +105,7 @@ export function ImageGallery({ images, mainImage, title, filterHidden = false }:
       >
         <Image
           src={allImages[0]}
-          alt={title}
+          alt={altFor(allImages[0],0)}
           fill
           className="object-cover transition-transform duration-300 group-hover:scale-105"
           priority
@@ -131,7 +134,7 @@ export function ImageGallery({ images, mainImage, title, filterHidden = false }:
               >
                 <Image
                   src={image}
-                  alt={`${title} - miniatura ${index + 2}`}
+                  alt={altFor(image,index+1)}
                   fill
                   className="object-cover transition-transform duration-300 group-hover:scale-110"
                   sizes="(max-width: 768px) 50vw, (max-width: 1024px) 25vw, 20vw"
@@ -152,7 +155,7 @@ export function ImageGallery({ images, mainImage, title, filterHidden = false }:
               >
                 <Image
                   src={image}
-                  alt={`${title} - miniatura ${index + 2}`}
+                  alt={altFor(image,index+1)}
                   fill
                   className="object-cover"
                   sizes="128px"
@@ -205,7 +208,7 @@ export function ImageGallery({ images, mainImage, title, filterHidden = false }:
           >
             <Image
               src={allImages[currentIndex]}
-              alt={`${title} - zdjęcie ${currentIndex + 1}`}
+              alt={altFor(allImages[currentIndex],currentIndex)}
               fill
               className="object-contain"
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 95vw, 1200px"
@@ -245,7 +248,7 @@ export function ImageGallery({ images, mainImage, title, filterHidden = false }:
                 >
                   <Image
                     src={image}
-                    alt={`Miniatura ${index + 1}`}
+                    alt={altFor(image,index)}
                     fill
                     className="object-cover"
                     sizes="64px"
