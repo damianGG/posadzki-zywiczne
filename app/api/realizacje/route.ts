@@ -19,6 +19,7 @@ export async function GET(request: NextRequest) {
 
     const result = await listRealizacje({
       limit,
+      publicOnly: true,
       projectType,
       orderBy: 'created_at',
       orderDirection: 'desc',
