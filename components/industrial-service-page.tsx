@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { serviceGroups } from "@/lib/service-navigation";
 import RelatedSystems from "@/components/related-systems";
+import RelatedRealizations from "@/components/related-realizations";
+import { categoriesForService } from "@/lib/realization-seo";
 import { industrialServices } from "@/lib/industrial-services";
 
 export default function IndustrialServicePage({ slug }: { slug: keyof typeof industrialServices }) {
@@ -41,6 +43,7 @@ export default function IndustrialServicePage({ slug }: { slug: keyof typeof ind
           <div className="mt-4 flex flex-wrap gap-3">{page.related.map(href => <Link key={href} href={href} className="rounded-lg border px-4 py-3 hover:bg-muted">{services.find(service => service.href === href)?.title}</Link>)}</div>
         </section>
       </div>
+      <RelatedRealizations categories={categoriesForService("/"+slug)} />
     </main>
   );
 }
