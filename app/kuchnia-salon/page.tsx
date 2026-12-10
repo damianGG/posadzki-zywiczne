@@ -1,4 +1,6 @@
 import Image from "next/image";
+import RelatedRealizations from "@/components/related-realizations";
+export const revalidate = 300;
 import Link from "next/link";
 import {
   ArrowRight,
@@ -608,6 +610,7 @@ export default function KitchenLivingPage() {
           </div>
         </div>
       </section>
+      <RelatedRealizations categories={["domy-mieszkania","kuchnie"]} />
     </main>
   );
 }
