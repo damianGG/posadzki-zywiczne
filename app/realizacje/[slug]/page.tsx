@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Metadata } from 'next';
 import { SITE_URL, absoluteUrl } from '@/lib/site-config';
 import { isProjectInCity, localServicePages } from '@/lib/local-service-pages';
-import { articlesForCategory, serviceForCategory } from '@/lib/realization-seo';
+import { articlesForCategory, cityArticleForLocation, serviceForCategory } from '@/lib/realization-seo';
 import { getBlogPostBySlug } from '@/lib/blog';
 import { Badge } from '@/components/ui/badge';
 import { Contact1 } from '@/blocks/contact/contact1';
@@ -72,7 +72,8 @@ export default async function RealizacjaDetailPage({ params }: Props) {
   const localService = Object.values(localServicePages).find(page => isProjectInCity(realizacja.location, page.city));
 
   const service = serviceForCategory[realizacja.category];
-  const relatedArticles = articlesForCategory(realizacja.category).map(getBlogPostBySlug).filter(article => article !== null).slice(0, 3);
+  const cityArticle = cityArticleForLocation(realizacja.location);
+  const relatedArticles = [...new Set([...(cityArticle ? [cityArticle] : []), ...articlesForCategory(realizacja.category)])].map(getBlogPostBySlug).filter(article => article !== null).slice(0, 3);
   // Get related projects from the same category
   const allRealizacje = await getAllRealizacje();
   const relatedProjects = allRealizacje
