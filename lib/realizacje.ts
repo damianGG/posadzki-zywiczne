@@ -98,6 +98,7 @@ export const getAllRealizacje = cache(async (requireDatabase = false): Promise<R
       orderBy: 'created_at',
       orderDirection: 'desc',
       includeCount: false,
+      publicOnly: true,
     });
 
     if (result.success && result.data) {
@@ -176,7 +177,7 @@ export async function getRealizacjeByTag(tag: string): Promise<Realizacja[]> {
  */
 export async function getRealizacjaBySlug(slug: string): Promise<Realizacja | null> {
   try {
-    const result = await getRealizacjaBySlugFromDB(slug);
+    const result = await getRealizacjaBySlugFromDB(slug,true);
     
     if (!result.success || !result.data) {
       return chatgptRealizacje.find(project => project.slug === slug) || null;
