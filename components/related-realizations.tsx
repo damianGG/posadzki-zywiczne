@@ -69,7 +69,7 @@ export default async function RelatedRealizations({
             <div className="relative aspect-[4/3] overflow-hidden">
               <Image
                 src={project.images.main}
-                alt={project.title}
+                alt={project.images.mainAlt || project.title}
                 fill
                 sizes="(max-width: 768px) 100vw, 33vw"
                 className="object-cover transition-transform group-hover:scale-105"
