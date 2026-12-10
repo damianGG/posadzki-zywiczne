@@ -18,7 +18,12 @@ function mapToRealizacja(data: RealizacjaData): Realizacja {
     'posadzka-na-schodach': 'schody',
     'posadzka-w-domu': 'domy-mieszkania',
     'posadzka-w-mieszkaniu': 'domy-mieszkania',
-    'posadzka-w-gastronomii': 'pomieszczenia-czyste', // clean rooms include gastronomy/food service
+    'posadzka-w-gastronomii': 'gastronomia',
+    'posadzka-w-hali': 'hale-magazyny',
+    'posadzka-na-parkingu': 'parkingi',
+    'posadzka-esd': 'esd',
+    'posadzka-w-lokalu': 'lokale-uslugowe',
+    'posadzka-inna': 'inne',
     // Short format (old, for backward compatibility with existing records)
     'garaz': 'garaze',
     'kuchnia': 'kuchnie',
@@ -26,10 +31,10 @@ function mapToRealizacja(data: RealizacjaData): Realizacja {
     'balkon': 'balkony-tarasy',
     'schody': 'schody',
     'mieszkanie': 'domy-mieszkania',
-    'gastronomia': 'pomieszczenia-czyste',
+    'gastronomia': 'gastronomia',
   };
 
-  const category = categoryMap[data.project_type] || 'domy-mieszkania' as RealizacjaCategory;
+  const category = Object.prototype.hasOwnProperty.call(categoryMap,data.project_type) ? categoryMap[data.project_type] : 'inne';
 
   // Process images - extract URLs from database structure
   // Database structure: { main: "url", gallery: [{url: "...", alt: "..."}] }
@@ -79,6 +84,7 @@ function mapToRealizacja(data: RealizacjaData): Realizacja {
     category,
     location: data.location,
     date: data.created_at || new Date().toISOString(),
+    updatedAt: data.updated_at || data.created_at,
     tags: data.tags || [],
     images: {
       main: finalMainImage,
@@ -213,6 +219,7 @@ export async function getRealizacjeMetadata(): Promise<RealizacjeMetadata> {
     'balkony-tarasy': 0,
     'domy-mieszkania': 0,
     'pomieszczenia-czyste': 0,
+    'hale-magazyny': 0, parkingi: 0, esd: 0, 'lokale-uslugowe': 0, gastronomia: 0, inne: 0,
   };
 
   allRealizacje.forEach((realizacja) => {
