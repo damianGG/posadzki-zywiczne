@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { v2 as cloudinary } from "cloudinary";
-import { queryOne } from "@/lib/db";
+import { getPool } from "@/lib/db";
 import { SITE_URL } from "@/lib/site-config";
 import { catalogSystems, catalogMaterials } from "@/lib/floor-system-catalog";
 import { publicationCategories, parsePublication, safeEqual, uuidPattern, maxPhotoBytes, validImage, publicPhotoId, signPhoto, digest } from "@/lib/crm-publication";
@@ -48,18 +48,33 @@ export async function POST(request:Request) {
     const category=publicationCategories[p.facts.category];
     const images={main:p.photos[0].url,gallery:p.photos.map(({url,alt})=>({url,alt}))};
     const content={intro:p.content.intro,execution:p.content.execution,result:p.content.result,...(p.facts.publicPrice?{pricing:"Cena tej realizacji: "+new Intl.NumberFormat("pl-PL").format(Number(p.facts.publicPrice))+" zł netto. Nie jest to aktualny cennik."}:{})};
-    // Unique source ID: retry cannot create a duplicate or overwrite a different project.
-    const row=await queryOne<{slug:string;crm_payload_hash:string}>(`INSERT INTO public.realizacje
-      (slug,title,h1,description,short_description,location,surface_area,project_type,technology,color,duration,keywords,tags,features,benefits,meta_description,og_title,og_description,images,faq,content,technology_links,cloudinary_folder,crm_source_id,crm_payload_hash)
-      VALUES($1,$2,$2,$3,$3,$4,$5,$6,$7,$8,$9,$10,$10,$11,$11,$3,$2,$3,$12::jsonb,'[]'::jsonb,$13::jsonb,$14::jsonb,$15,$16,$17)
-      ON CONFLICT(crm_source_id) DO NOTHING RETURNING slug,crm_payload_hash`,
-      [p.slug,p.content.title,p.content.description,p.facts.city,p.facts.area?p.facts.area.replace(".",",")+" m²":"",category.type,p.facts.technology,p.facts.color,p.facts.duration,[category.label,p.facts.city,"posadzki żywiczne"],[],JSON.stringify(images),JSON.stringify(content),JSON.stringify(p.technology),"realizacje/crm/"+digest(p.sourceId).slice(0,24),p.sourceId,hash]);
-    const saved=row??await queryOne<{slug:string;crm_payload_hash:string}>("SELECT slug,crm_payload_hash FROM public.realizacje WHERE crm_source_id=$1",[p.sourceId]);
-    if(!saved||saved.crm_payload_hash!==hash)return reply({error:"Istnieje inna opublikowana wersja zlecenia"},409);
+    // Serialize the same source ID and commit the page plus receipt atomically.
+    // The private mapping table is deliberately not part of public realizacje APIs.
+    const tx=await getPool().connect();
+    let saved:{slug:string;payload_hash:string}|undefined;
+    let alreadyPublished=false;
+    try{
+      await tx.query("BEGIN");
+      await tx.query("SELECT pg_advisory_xact_lock(hashtextextended($1,0))",[p.sourceId]);
+      saved=(await tx.query<{slug:string;payload_hash:string}>("SELECT slug,payload_hash FROM public.crm_realization_publications WHERE source_id=$1",[p.sourceId])).rows[0];
+      if(saved){
+        if(saved.payload_hash!==hash){await tx.query("ROLLBACK");return reply({error:"Istnieje inna opublikowana wersja zlecenia"},409);}
+        alreadyPublished=true;
+      }else{
+        await tx.query(`INSERT INTO public.realizacje
+          (slug,title,h1,description,short_description,location,surface_area,project_type,technology,color,duration,keywords,tags,features,benefits,meta_description,og_title,og_description,images,faq,content,technology_links,cloudinary_folder)
+          VALUES($1,$2,$2,$3,$3,$4,$5,$6,$7,$8,$9,$10,$10,$11,$11,$3,$2,$3,$12::jsonb,'[]'::jsonb,$13::jsonb,$14::jsonb,$15)`,
+          [p.slug,p.content.title,p.content.description,p.facts.city,p.facts.area?p.facts.area.replace(".",",")+" m²":"",category.type,p.facts.technology,p.facts.color,p.facts.duration,[category.label,p.facts.city,"posadzki żywiczne"],[],JSON.stringify(images),JSON.stringify(content),JSON.stringify(p.technology),"realizacje/crm/"+digest(p.sourceId).slice(0,24)]);
+        await tx.query("INSERT INTO public.crm_realization_publications(source_id,slug,payload_hash) VALUES($1,$2,$3)",[p.sourceId,p.slug,hash]);
+        saved={slug:p.slug,payload_hash:hash};
+      }
+      await tx.query("COMMIT");
+    }catch(error){await tx.query("ROLLBACK");throw error;}finally{tx.release();}
+    if(!saved)throw new Error("Missing publication result");
     revalidateTag("published-realizacje");
     for(const path of ["/","/realizacje","/realizacje/"+saved.slug,"/galeria","/sitemap.xml","/garaze","/posadzki-zywiczne-na-balkony","/kuchnia-salon","/hale-magazyny","/parkingi","/posadzki-elektrostatyczne","/gastronomia","/pomieszczenia-czyste"])revalidatePath(path);
     for(const path of ["/posadzki-zywiczne/[city]","/kamienny-dywan/[city]","/blog/[slug]","/systemy/[slug]"])revalidatePath(path,"page");
-    return reply({slug:saved.slug,url:SITE_URL+"/realizacje/"+saved.slug,alreadyPublished:!row});
+    return reply({slug:saved.slug,url:SITE_URL+"/realizacje/"+saved.slug,alreadyPublished});
   }catch{
     // Do not log request content, secrets or private metadata.
     return reply({error:"Nie udało się zakończyć publikacji. Ponów tę samą zatwierdzoną wersję."},502);
