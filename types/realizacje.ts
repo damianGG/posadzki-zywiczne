@@ -1,6 +1,6 @@
 import type { TechnologyLinks } from "@/lib/realization-materials";
 
-export type RealizacjaCategory = 'schody' | 'garaze' | 'kuchnie' | 'balkony-tarasy' | 'domy-mieszkania' | 'pomieszczenia-czyste';
+export type RealizacjaCategory = 'schody' | 'garaze' | 'kuchnie' | 'balkony-tarasy' | 'domy-mieszkania' | 'pomieszczenia-czyste' | 'hale-magazyny' | 'parkingi' | 'esd' | 'lokale-uslugowe' | 'gastronomia' | 'inne';
 
 export interface Realizacja {
   slug: string;
@@ -10,6 +10,7 @@ export interface Realizacja {
   category: RealizacjaCategory;
   location: string;
   date: string;
+  updatedAt?: string;
   tags: string[]; // e.g., ["garaż", "epoksyd", "antypoślizg"]
   images: {
     main: string;
@@ -32,7 +33,8 @@ export interface Realizacja {
     whenToUse?: string; // "Kiedy rozwiązanie ma sens" - customer problems
     advantages?: string; // "Zalety rozwiązania"
     disadvantages?: string; // "Wady i ograniczenia" - honest assessment
-    execution?: string; // "Wykonanie krok po kroku"
+    execution?: string;
+    result?: string; // "Wykonanie krok po kroku"
     durability?: string; // "Trwałość i odporność" (Polish conditions)
     pricing?: string; // "Cena – widełki + czynniki wpływające"
     commonMistakes?: string; // "Najczęstsze błędy / czego unikać"
