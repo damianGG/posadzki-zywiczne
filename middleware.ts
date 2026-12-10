@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server";
 import manifest from "./data/public-cloudinary-manifest.json";
 import mediaState from "./data/public-cloudinary-state.json";
+import { blogRedirect } from "./lib/blog-urls";
 
 const legacyEncodedFiles = new Map(
   manifest.assets
@@ -50,12 +51,11 @@ export function middleware(request: NextRequest) {
     }
   }
 
-  if (normalizedPath !== LEGACY_PATH) {
-    return NextResponse.next();
-  }
+  const redirectPath = normalizedPath === LEGACY_PATH ? CANONICAL_PATH : blogRedirect(normalizedPath);
+  if (!redirectPath) return NextResponse.next();
 
   const destination = request.nextUrl.clone();
-  destination.pathname = CANONICAL_PATH;
+  destination.pathname = redirectPath;
   return NextResponse.redirect(destination, 308);
 }
 
