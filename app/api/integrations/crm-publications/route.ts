@@ -9,18 +9,26 @@ import { publicationCategories, parsePublication, safeEqual, uuidPattern, maxPho
 export const runtime="nodejs";
 export const dynamic="force-dynamic";
 export const maxDuration=60;
+const preview=process.env.VERCEL_ENV!=="production";
+async function isolatedPreview(){
+  if(!preview)return process.env.CRM_PUBLICATION_TEST_MODE!=="true";
+  if(process.env.CRM_PUBLICATION_TEST_MODE!=="true")return false;
+  try { const r=await getPool().query("SELECT id FROM public.crm_publication_test_environment WHERE id='e2e-20261210'");return r.rowCount===1; } catch{return false;}
+}
 const reply=(body:unknown,status=200)=>NextResponse.json(body,{status,headers:{"Cache-Control":"no-store","X-Robots-Tag":"noindex, nofollow"}});
 export async function GET(request:Request) {
   const secret=process.env.CRM_PUBLICATION_SECRET;
   if(process.env.CRM_PUBLICATION_ENABLED!=="true"||!secret||secret.length<32)return reply({error:"Integracja wyłączona"},503);
   if(!safeEqual(request.headers.get("authorization")??"","Bearer "+secret))return reply({error:"Brak dostępu"},401);
-  return reply({systems:catalogSystems.filter(s=>!s.isConcept).map(s=>({id:s.slug,label:s.title})),materials:catalogMaterials.map(m=>({id:m.id,label:m.name}))});
+  if(!await isolatedPreview())return reply({error:"Brak izolowanej bazy testowej"},503);
+  return reply({environment:preview?"preview":"production",testDatabaseVerified:preview,systems:catalogSystems.filter(s=>!s.isConcept).map(s=>({id:s.slug,label:s.title})),materials:catalogMaterials.map(m=>({id:m.id,label:m.name}))});
 }
 export async function POST(request:Request) {
   const secret=process.env.CRM_PUBLICATION_SECRET;
   const cloudName=process.env.CLOUDINARY_CLOUD_NAME;
   if(process.env.CRM_PUBLICATION_ENABLED!=="true"||!secret||secret.length<32||!cloudName)return reply({error:"Integracja wyłączona"},503);
   if(!safeEqual(request.headers.get("authorization")??"","Bearer "+secret))return reply({error:"Brak dostępu"},401);
+  if(!await isolatedPreview())return reply({error:"Brak izolowanej bazy testowej"},503);
   try{
     if(request.headers.get("content-type")==="application/octet-stream"){
       const jobId=(request.headers.get("x-job-id")??"").toLowerCase(),photoId=(request.headers.get("x-photo-id")??"").toLowerCase();
@@ -30,7 +38,7 @@ export async function POST(request:Request) {
       if(!validImage(bytes))return reply({error:"Dozwolone JPG, PNG i WebP do 3 MiB"},400);
       if(!process.env.CLOUDINARY_API_KEY||!process.env.CLOUDINARY_API_SECRET)return reply({error:"Cloudinary niedostępne"},503);
       cloudinary.config({cloud_name:cloudName,api_key:process.env.CLOUDINARY_API_KEY,api_secret:process.env.CLOUDINARY_API_SECRET,secure:true});
-      const publicId=publicPhotoId(jobId,photoId,bytes);
+      const publicId=publicPhotoId(jobId,photoId,bytes,preview);
       // Explicitly selected, approved photos only. Incoming transformation strips EXIF/GPS before storage.
       const result=await new Promise<{secure_url:string;public_id:string}>((resolve,reject)=>{
         cloudinary.uploader.upload_stream({public_id:publicId,resource_type:"image",overwrite:false,unique_filename:false,format:"jpg",transformation:"c_limit,w_2000,h_2000,q_auto,fl_force_strip"},(error,result)=>{
@@ -42,7 +50,7 @@ export async function POST(request:Request) {
       return reply({photoId,url:result.secure_url,receipt:signPhoto(secret,jobId,photoId,result.secure_url)});
     }
     let p:ReturnType<typeof parsePublication>;
-    try{p=parsePublication(await request.json(),secret,cloudName)}catch{return reply({error:"Nieprawidłowe dane publikacji lub zdjęcia"},400);}
+    try{p=parsePublication(await request.json(),secret,cloudName,preview)}catch{return reply({error:"Nieprawidłowe dane publikacji lub zdjęcia"},400);}
     if(p.technology.systemSlugs.some(s=>!catalogSystems.some(x=>x.slug===s&&!x.isConcept))||p.technology.usedMaterialIds.some(s=>!catalogMaterials.some(x=>x.id===s)))return reply({error:"Nieznany identyfikator technologii"},400);
     const hash=digest(JSON.stringify(p));
     const category=publicationCategories[p.facts.category];
@@ -64,7 +72,7 @@ export async function POST(request:Request) {
         await tx.query(`INSERT INTO public.realizacje
           (slug,title,h1,description,short_description,location,surface_area,project_type,technology,color,duration,keywords,tags,features,benefits,meta_description,og_title,og_description,images,faq,content,technology_links,cloudinary_folder)
           VALUES($1,$2,$2,$3,$3,$4,$5,$6,$7,$8,$9,$10,$10,$11,$11,$3,$2,$3,$12::jsonb,'[]'::jsonb,$13::jsonb,$14::jsonb,$15)`,
-          [p.slug,p.content.title,p.content.description,p.facts.city,p.facts.area?p.facts.area.replace(".",",")+" m²":"",category.type,p.facts.technology,p.facts.color,p.facts.duration,[category.label,p.facts.city,"posadzki żywiczne"],[],JSON.stringify(images),JSON.stringify(content),JSON.stringify(p.technology),"realizacje/crm/"+digest(p.sourceId).slice(0,24)]);
+          [p.slug,p.content.title,p.content.description,p.facts.city,p.facts.area?p.facts.area.replace(".",",")+" m²":"",category.type,p.facts.technology,p.facts.color,p.facts.duration,[category.label,p.facts.city,"posadzki żywiczne"],[],JSON.stringify(images),JSON.stringify(content),JSON.stringify(p.technology),(preview?"realizacje/crm-preview/":"realizacje/crm/")+digest(p.sourceId).slice(0,24)]);
         await tx.query("INSERT INTO public.crm_realization_publications(source_id,slug,payload_hash) VALUES($1,$2,$3)",[p.sourceId,p.slug,hash]);
         saved={slug:p.slug,payload_hash:hash};
       }
