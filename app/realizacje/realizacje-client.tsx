@@ -12,7 +12,7 @@ interface Props {
 
 const categories: RealizacjaCategory[] = [
   'schody', 'garaze', 'kuchnie', 'balkony-tarasy',
-  'domy-mieszkania', 'pomieszczenia-czyste',
+  'domy-mieszkania', 'pomieszczenia-czyste', 'hale-magazyny', 'parkingi', 'esd', 'lokale-uslugowe', 'gastronomia', 'inne',
 ];
 
 /**
