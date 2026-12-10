@@ -45,6 +45,7 @@ export interface RealizacjaData {
     advantages?: string;
     disadvantages?: string;
     execution?: string;
+    result?: string;
     durability?: string;
     pricing?: string;
     commonMistakes?: string;
