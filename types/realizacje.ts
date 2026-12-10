@@ -14,6 +14,7 @@ export interface Realizacja {
   tags: string[]; // e.g., ["garaż", "epoksyd", "antypoślizg"]
   images: {
     main: string;
+    mainAlt?: string;
     gallery: Array<string | { url: string; alt?: string; hidden?: boolean }>;
   };
   details: {
