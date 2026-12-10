@@ -5,7 +5,7 @@
 
 import { NextRequest, NextResponse } from 'next/server';
 import { v2 as cloudinary } from 'cloudinary';
-import { updateRealizacja, getRealizacjaBySlug } from '@/lib/neon-realizacje';
+import { updateRealizacja, getRealizacjaBySlug , isCrmManaged } from '@/lib/neon-realizacje';
 import { getProjectTypeFromCategory } from '@/lib/realizacje-category-mapping';
 
 // Configure Cloudinary
@@ -47,6 +47,8 @@ export async function PUT(request: NextRequest) {
     const existingImages = existingImagesJson ? JSON.parse(existingImagesJson) : [];
     const cloudinaryImages = cloudinaryImagesJson ? JSON.parse(cloudinaryImagesJson) : [];
 
+    if(await isCrmManaged(slug))return NextResponse.json({error:'Realizacja zarządzana przez CRM; wymaga osobnej aktualizacji'},{status:409});
+    if(Array.isArray(deleteImageIds)&&deleteImageIds.some((id:unknown)=>typeof id==='string'&&id.startsWith('realizacje/crm/')))return NextResponse.json({error:'Nie można usunąć zdjęć zarządzanych przez CRM'},{status:409});
     // Get existing realizacja from Supabase
     const existingResult = await getRealizacjaBySlug(slug);
     if (!existingResult.success || !existingResult.data) {
