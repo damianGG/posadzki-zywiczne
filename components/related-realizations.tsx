@@ -5,6 +5,7 @@ import type { Realizacja, RealizacjaCategory } from "@/types/realizacje"
 
 interface RelatedRealizationsProps {
   category?: RealizacjaCategory
+  categories?: RealizacjaCategory[]
   city?: string
   title?: string
   limit?: number
@@ -33,13 +34,14 @@ function isInCity(project: Realizacja, city: string): boolean {
 }
 
 export default async function RelatedRealizations({
-  category, city, title, limit = 3, projects: suppliedProjects,
+  category, categories, city, title, limit = 3, projects: suppliedProjects,
 }: RelatedRealizationsProps) {
   const projects = suppliedProjects ?? await getAllRealizacje()
   const matching = projects
     .filter(project =>
       Boolean(project.slug && project.images.main) &&
       (!category || project.category === category) &&
+      (!categories || categories.includes(project.category)) &&
       (!city || isInCity(project, city)),
     )
     .slice(0, Math.min(Math.max(limit, 1), 6))
