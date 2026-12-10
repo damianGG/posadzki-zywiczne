@@ -84,7 +84,8 @@ export default function RealizacjeListPage() {
     }
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    await fetch('/api/admin/auth',{method:'DELETE'});
     sessionStorage.removeItem('admin_token');
     router.push('/admin/realizacje/dodaj');
   };
