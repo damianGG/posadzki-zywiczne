@@ -35,3 +35,22 @@ export function articlesForCategory(category:RealizacjaCategory):string[]{
 export function categoriesForService(path:string):RealizacjaCategory[]{
   return (Object.keys(serviceForCategory) as RealizacjaCategory[]).filter(category=>serviceForCategory[category].href===path);
 }
+
+const editorialCities: Record<string,string> = {
+  rzeszow:"Rzeszów",krakow:"Kraków",warszawa:"Warszawa",katowice:"Katowice",lublin:"Lublin",
+  poznan:"Poznań",wroclaw:"Wrocław",tarnow:"Tarnów",kielce:"Kielce",szczecin:"Szczecin",
+  lodz:"Łódź",olsztyn:"Olsztyn","nowy-sacz":"Nowy Sącz",ostroleka:"Ostrołęka",plock:"Płock",
+  pruszkow:"Pruszków",siedlce:"Siedlce","stalowa-wola":"Stalowa Wola",zamosc:"Zamość",
+  bydgoszcz:"Bydgoszcz",sanok:"Sanok",
+};
+export function editorialCityForArticle(id:string):string|undefined {
+  const prefix="posadzki-zywiczne-";
+  const slug=id.startsWith(prefix)?id.slice(prefix.length):"";
+  return Object.prototype.hasOwnProperty.call(editorialCities,slug)?editorialCities[slug]:undefined;
+}
+const cityKey=(name:string)=>name.toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+export function cityArticleForLocation(location:string):string|undefined {
+  const key=cityKey(location.split(",")[0]);
+  const match=Object.entries(editorialCities).find(([,name])=>cityKey(name)===key);
+  return match?"posadzki-zywiczne-"+match[0]:undefined;
+}
