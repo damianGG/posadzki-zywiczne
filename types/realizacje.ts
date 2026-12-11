@@ -34,6 +34,7 @@ export interface Realizacja {
     disadvantages?: string; // "Wady i ograniczenia" - honest assessment
     execution?: string; // "Wykonanie krok po kroku"
     durability?: string; // "Trwałość i odporność" (Polish conditions)
+    projectPrice?: { amount: number; basis: "netto" | "brutto"; approximate?: boolean };
     pricing?: string; // "Cena – widełki + czynniki wpływające"
     commonMistakes?: string; // "Najczęstsze błędy / czego unikać"
     forWho?: string; // "Dla kogo to rozwiązanie, a dla kogo nie"

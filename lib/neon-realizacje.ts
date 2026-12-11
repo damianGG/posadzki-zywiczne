@@ -46,6 +46,7 @@ export interface RealizacjaData {
     disadvantages?: string;
     execution?: string;
     durability?: string;
+    projectPrice?: { amount: number; basis: "netto" | "brutto"; approximate?: boolean };
     pricing?: string;
     commonMistakes?: string;
     forWho?: string;

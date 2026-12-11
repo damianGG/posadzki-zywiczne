@@ -57,6 +57,19 @@ export async function PUT(request: NextRequest) {
     }
 
     const existingRealizacja = existingResult.data;
+    const content = { ...existingRealizacja.content };
+    if (typeof data.projectPriceAmount === 'string') {
+      const raw = data.projectPriceAmount.trim();
+      if (!raw) {
+        delete content.projectPrice;
+      } else {
+        const amount = Number(raw);
+        if (!Number.isFinite(amount) || amount <= 0 || !['netto', 'brutto'].includes(data.projectPriceBasis)) {
+          return NextResponse.json({ error: 'Podaj dodatnią kwotę i wybierz netto lub brutto.' }, { status: 400 });
+        }
+        content.projectPrice = { amount, basis: data.projectPriceBasis, approximate: data.projectPriceApproximate === 'yes' };
+      }
+    }
     
     // Build gallery from existingImages with hidden flags preserved
     let existingGallery = existingImages.map((img: ExistingImageData) => ({
@@ -147,6 +160,7 @@ export async function PUT(request: NextRequest) {
       technology: data.technology || existingRealizacja.technology,
       color: data.color || existingRealizacja.color,
       duration: data.duration || existingRealizacja.duration,
+      ...(typeof data.projectPriceAmount === 'string' ? { content } : {}),
       tags,
       features,
       keywords,

@@ -24,6 +24,9 @@ interface FormData {
   type: string;
   color: string;
   duration: string;
+  projectPriceAmount: string;
+  projectPriceBasis: string;
+  projectPriceApproximate: string;
   tags: string;
   features: string;
   keywords: string;
@@ -65,6 +68,9 @@ export default function EdytujRealizacjePage() {
     type: 'indywidualna',
     color: '',
     duration: '',
+    projectPriceAmount: '',
+    projectPriceBasis: '',
+    projectPriceApproximate: '',
     tags: '',
     features: '',
     keywords: '',
@@ -113,6 +119,9 @@ export default function EdytujRealizacjePage() {
           type: r.type || 'indywidualna',
           color: r.color || '',
           duration: r.duration || '',
+          projectPriceAmount: r.content?.projectPrice?.amount?.toString() || '',
+          projectPriceBasis: r.content?.projectPrice?.basis || '',
+          projectPriceApproximate: r.content?.projectPrice?.approximate ? 'yes' : '',
           tags: r.tags?.join(', ') || '',
           features: r.features?.join('\n') || '',
           keywords: r.keywords?.join('\n') || '',
@@ -478,6 +487,28 @@ export default function EdytujRealizacjePage() {
                       placeholder="np. 3 dni"
                     />
                   </div>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                <h3 className="font-semibold text-lg">Cena realizacji (opcjonalnie)</h3>
+                <p className="text-sm text-muted-foreground">Puste pole oznacza brak ceny na publicznej stronie realizacji.</p>
+                <div className="grid gap-4 md:grid-cols-3">
+                  <div>
+                    <Label htmlFor="projectPriceAmount">Kwota w PLN</Label>
+                    <Input id="projectPriceAmount" type="number" min="0.01" step="0.01" value={formData.projectPriceAmount} onChange={e => handleInputChange('projectPriceAmount', e.target.value)} placeholder="np. 4500" />
+                  </div>
+                  <div>
+                    <Label htmlFor="projectPriceBasis">Podstawa ceny</Label>
+                    <select id="projectPriceBasis" className="block h-10 w-full rounded-md border bg-background px-3" value={formData.projectPriceBasis} onChange={e => handleInputChange('projectPriceBasis', e.target.value)} required={Boolean(formData.projectPriceAmount)}>
+                      <option value="">Wybierz</option>
+                      <option value="netto">Netto</option>
+                      <option value="brutto">Brutto</option>
+                    </select>
+                  </div>
+                  <label className="flex items-center gap-2 self-end min-h-10">
+                    <input type="checkbox" checked={formData.projectPriceApproximate === 'yes'} onChange={e => handleInputChange('projectPriceApproximate', e.target.checked ? 'yes' : '')} /> Cena przybliżona
+                  </label>
                 </div>
               </div>
 
