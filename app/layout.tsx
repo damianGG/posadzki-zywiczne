@@ -1,3 +1,4 @@
+import { LeadEntry } from "@/components/lead-entry";
 import "./globals.css";
 import { Footer1 } from "@/blocks/footer/footer1";
 import { Analytics } from "@vercel/analytics/react";
@@ -140,6 +141,7 @@ export default function RootLayout({
 
       <body className="font-sans">
         <a href="#page-content" className="skip-link">Przejdź do treści</a>
+        <LeadEntry />
         <Header2 />
         <div id="page-content" tabIndex={-1} className="outline-none scroll-mt-24">{children}</div>
         <SpeedInsights />

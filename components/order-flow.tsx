@@ -7,6 +7,8 @@ import { useSearchParams } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check, Phone } from "lucide-react";
 import { findLook, findPlace, floorPlaces, type PlaceId } from "@/lib/visual-offers";
 
+import { entry } from "@/lib/lead-source";
+
 const steps = ["Miejsce", "Wykończenie", "Wycena"];
 const fieldLabels = { name: "Imię", phone: "Telefon", city: "Miejscowość", area: "Metraż", email: "E-mail" } as const;
 type Field = keyof typeof fieldLabels;
@@ -31,7 +33,10 @@ export default function OrderFlow({ heading = "h2" }: { heading?: "h1" | "h2" })
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [city, setCity] = useState("");
+  const [city, setCity] = useState(() => {
+    const hint = params.get("miasto") || "";
+    return ["Rzeszów", "Kraków", "Lublin", "Katowice", "Warszawa"].includes(hint) ? hint : "";
+  });
   const [area, setArea] = useState(params.get("metraz") ?? "");
   const [photos, setPhotos] = useState<File[]>([]);
   const [note, setNote] = useState("");
@@ -147,6 +152,7 @@ export default function OrderFlow({ heading = "h2" }: { heading?: "h1" | "h2" })
     if (focusError.current) return;
 
     const payload = {
+      entry: entry(),
       placeId: place.id,
       lookId: look.id,
       name: name.trim(),
@@ -182,6 +188,10 @@ export default function OrderFlow({ heading = "h2" }: { heading?: "h1" | "h2" })
         return;
       }
       setSent(true);
+      try {
+        const w = window as Window & { dataLayer?: Record<string, unknown>[] };
+        w.dataLayer?.push({ event: "quote_confirmed", service: place.id });
+      } catch { /* Analytics must never interrupt the confirmation. */ }
     } catch {
       focusError.current = true;
       setError("Brak połączenia. Zadzwoń: 507 384 619.");

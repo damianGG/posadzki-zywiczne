@@ -44,11 +44,33 @@ export default async function LocalServicePage({ params }: Props) {
   if (!page) notFound();
 
   const url = absoluteUrl(`/posadzki-zywiczne/${page.slug}`);
-  const projects = (await getAllRealizacje())
+  const quote = "/zamow?miasto=" + encodeURIComponent(page.city);
+  const all = await getAllRealizacje();
+  const projects = all
     .filter(project =>
       Boolean(project.slug && project.images.main) &&
       isProjectInCity(project.location, page.city),
     ).slice(0, 6);
+
+  const examples = {
+    katowice: ["Gliwice", "Chorzów", "Siemianowice Śląskie"],
+    krakow: ["Olkusz"],
+    rzeszow: ["Mielec", "Przemyśl", "Sędziszów Małopolski"],
+    lublin: ["Dębica", "Głogów Małopolski"],
+    warszawa: ["Gliwice", "Mielec"],
+  }[page.slug];
+  const featured = examples.flatMap(town =>
+    all.filter(item => item.slug && item.images.main && isProjectInCity(item.location, town))
+      .filter(item => page.slug !== "warszawa" || item.slug.includes("garaz"))
+      .slice(0, 1)
+  );
+  const intro = {
+    katowice: "Realizacje na Górnym Śląsku",
+    krakow: "Zobacz też posadzkę w pomieszczeniu czystym w Olkuszu",
+    rzeszow: "Garaże na Podkarpaciu",
+    lublin: "Jak wyglądają wykończenia balkonów? Przykłady z Podkarpacia",
+    warszawa: "Porównaj garaże z Gliwic i Mielca",
+  }[page.slug];
 
   const breadcrumbs = getBreadcrumbSchema([
     { name: "Strona główna", url: SITE_URL },
@@ -115,8 +137,8 @@ export default async function LocalServicePage({ params }: Props) {
             {page.lead}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link className="inline-flex items-center rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground hover:opacity-90" href="/kontakt">
-              Poproś o wycenę
+            <Link className="inline-flex items-center rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground hover:opacity-90" href={quote}>
+              Poproś o wycenę ze zdjęciami
             </Link>
             <a className="inline-flex items-center rounded-lg border px-6 py-3 font-semibold hover:bg-muted" href={`tel:${SITE_PHONE}`}>
               Zadzwoń: 507 384 619
@@ -186,6 +208,31 @@ export default async function LocalServicePage({ params }: Props) {
         </section>
       )}
 
+      {featured.length > 0 && (
+        <section className="container mx-auto max-w-6xl py-10" aria-labelledby="regional-heading">
+          <h2 id="regional-heading" className="text-2xl font-bold">{intro}</h2>
+          <p className="mt-3 text-muted-foreground">
+            {page.slug === "warszawa" ? "Przy wycenie garażu w Warszawie podaj metraż, stan betonu i dostęp do prądu. Możesz dołączyć zdjęcia rys oraz wjazdu."
+              : page.slug === "lublin" ? "Do wyceny balkonu w Lublinie dołącz zdjęcia całej powierzchni, progu i krawędzi. Opisz, gdzie zbiera się woda."
+              : "Wybierz realizację, aby zobaczyć zdjęcia i opis wykonanych prac."}
+          </p>
+          <div className="mt-6 grid gap-5 md:grid-cols-3">
+            {featured.map(item => (
+              <Link key={item.slug} href={"/realizacje/" + item.slug} className="overflow-hidden rounded-xl border">
+                <div className="relative aspect-[4/3]">
+                  <Image fill src={item.images.main} alt={item.title} sizes="(max-width: 768px) 100vw, 360px" className="object-cover" />
+                </div>
+                <div className="p-4">
+                  <strong>{item.location}{item.details.surface && " · " + formatSurface(item.details.surface)}</strong>
+                  <p className="mt-1 text-sm">{item.title}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+          <Link className="mt-5 inline-block font-semibold text-primary underline" href={quote}>Wyceń podobną posadzkę {page.cityLocative}</Link>
+        </section>
+      )}
+
       <section className="container mx-auto max-w-6xl px-4 py-12" aria-labelledby="local-cost-heading">
         <div className="grid gap-6 rounded-2xl border bg-muted/30 p-6 md:grid-cols-2 md:items-center md:p-8">
           <div>
@@ -193,7 +240,7 @@ export default async function LocalServicePage({ params }: Props) {
             <p className="mt-3 leading-relaxed text-muted-foreground">Cena zależy od metrażu, stanu betonu, systemu, cokołów i zakresu napraw. Do wstępnej kalkulacji garażu możesz użyć naszego kalkulatora bez podawania danych kontaktowych.</p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link href="/kalkulator?typ=garaz" className="rounded-lg bg-primary px-5 py-3 font-semibold text-primary-foreground">Oblicz koszt garażu</Link>
-              <Link href="/zamow" className="rounded-lg border bg-background px-5 py-3 font-semibold">Wyceń inny obiekt</Link>
+              <Link href={quote} className="rounded-lg border bg-background px-5 py-3 font-semibold">Wyceń inny obiekt</Link>
             </div>
           </div>
           <div className="rounded-xl border bg-background p-5">
@@ -221,7 +268,7 @@ export default async function LocalServicePage({ params }: Props) {
             Bez oceny podłoża nie podajemy niezweryfikowanej ceny za m².
           </p>
           <div className="mt-4 flex flex-wrap gap-4">
-            <Link href="/kontakt" className="font-semibold text-primary underline-offset-4 hover:underline">Wyślij zapytanie</Link>
+            <Link href={quote} className="font-semibold text-primary underline-offset-4 hover:underline">Wyślij zapytanie</Link>
             <a href={`mailto:${SITE_EMAIL}`} className="font-semibold text-primary underline-offset-4 hover:underline">{SITE_EMAIL}</a>
           </div>
         </div>
@@ -256,7 +303,7 @@ export default async function LocalServicePage({ params }: Props) {
         </div>
         <p className="mt-8 text-muted-foreground">
           Prace wyceniamy indywidualnie po ustaleniu zakresu.{" "}
-          <Link href="/kontakt" className="font-semibold text-primary hover:underline">Skontaktuj się w sprawie realizacji {page.cityLocative}.</Link>
+          <Link href={quote} className="font-semibold text-primary hover:underline">Skontaktuj się w sprawie realizacji {page.cityLocative}.</Link>
         </p>
       </section>
     </main>

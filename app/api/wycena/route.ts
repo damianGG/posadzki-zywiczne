@@ -1,3 +1,4 @@
+import { createHmac, randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { findLook, findPlace } from "@/lib/visual-offers";
@@ -90,7 +91,13 @@ export async function POST(request: NextRequest) {
     auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS },
   });
 
+  const meta = body.entry as { path?: unknown; channel?: unknown } | undefined;
+  const landing = typeof meta?.path === "string" && /^\/[a-z0-9/-]{0,180}$/.test(meta.path) ? meta.path : "/";
+  const channel = typeof meta?.channel === "string" && ["search", "profile", "paid", "campaign", "referral"].includes(meta.channel) ? meta.channel : "unknown";
+  const requestId = randomUUID();
   const lines = [
+    "Identyfikator zgłoszenia: " + requestId,
+    "Kanał orientacyjny: " + channel + " | Wejście: " + landing,
     "Nowe zapytanie ze strony — ścieżka ze zdjęciami",
     `Miejsce: ${place.title}`,
     `Wygląd: ${look.title}`,
@@ -116,5 +123,29 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ message: "Nie udało się wysłać. Zadzwoń: 507 384 619." }, { status: 502 });
   }
 
+  // Deliver only confirmed enquiries. The email remains the recovery copy.
+  const key = process.env.QUOTE_CRM_SECRET;
+  const endpoint = process.env.QUOTE_CRM_ENDPOINT;
+  if (key && key.length >= 32 && endpoint) {
+    try {
+      const target = new URL(endpoint);
+      if (target.protocol !== "https:" || target.pathname !== "/api/website-inquiries") throw new Error();
+      const raw = JSON.stringify({ requestId, landing, channel, name, phone, email, city, area,
+        message: [place.title, look.title, note].filter(Boolean).join("\n") });
+      const time = String(Date.now());
+      const signature = createHmac("sha256", key).update(time + "." + raw).digest("hex");
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const response = await fetch(target, {
+          method: "POST", redirect: "error", signal: AbortSignal.timeout(3000),
+          headers: { "content-type": "application/json", "x-quote-time": time, "x-quote-signature": signature },
+          body: raw,
+        }).catch(() => null);
+        if (response?.ok && (await response.json()).received === requestId) break;
+        if (attempt === 1 || (response && response.status < 500)) throw new Error();
+      }
+    } catch {
+      console.error("CRM delivery failed. Reconcile from quote email", requestId);
+    }
+  }
   return NextResponse.json({ success: true });
 }
