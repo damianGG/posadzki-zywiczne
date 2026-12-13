@@ -7,6 +7,7 @@ import { useSearchParams } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check, Phone } from "lucide-react";
 import { findLook, findPlace, floorPlaces, type PlaceId } from "@/lib/visual-offers";
 
+import { sendGTMEvent } from "@next/third-parties/google";
 import { entry } from "@/lib/lead-source";
 
 const steps = ["Miejsce", "Wykończenie", "Wycena"];
@@ -189,8 +190,7 @@ export default function OrderFlow({ heading = "h2" }: { heading?: "h1" | "h2" })
       }
       setSent(true);
       try {
-        const w = window as Window & { dataLayer?: Record<string, unknown>[] };
-        w.dataLayer?.push({ event: "quote_confirmed", service: place.id });
+        sendGTMEvent({ event: "quote_confirmed", service: place.id });
       } catch { /* Analytics must never interrupt the confirmation. */ }
     } catch {
       focusError.current = true;
