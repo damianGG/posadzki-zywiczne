@@ -138,7 +138,7 @@ export default async function LocalServicePage({ params }: Props) {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link className="inline-flex items-center rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground hover:opacity-90" href={quote}>
-              Poproś o wycenę ze zdjęciami
+              Wyceń posadzkę
             </Link>
             <a className="inline-flex items-center rounded-lg border px-6 py-3 font-semibold hover:bg-muted" href={`tel:${SITE_PHONE}`}>
               Zadzwoń: 507 384 619

@@ -343,7 +343,7 @@ export default function BalconyPage() {
       <section className="brand-surface px-4 py-14 text-center">
         <h2 className="text-3xl font-semibold tracking-tight">Pokaż nam swój balkon lub taras</h2>
         <p className="mx-auto mt-3 max-w-xl text-zinc-600">Podaj metraż, miejscowość i dołącz zdjęcia całej powierzchni oraz uszkodzeń. Pomożemy Ci dobrać rozwiązanie.</p>
-        <Link href="/zamow?miejsce=taras" className="brand-button mt-6 inline-block rounded-full px-7 py-3.5 font-semibold">Poproś o indywidualną wycenę</Link>
+        <Link href="/zamow?miejsce=taras" className="brand-button mt-6 inline-block rounded-full px-7 py-3.5 font-semibold">Wyceń posadzkę</Link>
       </section>
     </main>
   );

@@ -16,7 +16,7 @@ export const revalidate = 300;
 export const metadata: Metadata = generatePageMetadata({
   title: "Kamienny dywan – taras, balkon i schody | Wykonanie",
   description:
-    "Kamienny dywan z naturalnego kruszywa i żywicy: zalety, wady, pielęgnacja, hydroizolacja i cena. Wykonanie tarasów, balkonów i schodów. Poproś o wycenę.",
+    "Kamienny dywan z naturalnego kruszywa i żywicy: zalety, wady, pielęgnacja, hydroizolacja i cena. Wykonanie tarasów, balkonów i schodów. Wyceń posadzkę.",
   path: "/kamienny-dywan",
 });
 
@@ -166,7 +166,7 @@ export default function StoneCarpetPage() {
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <Link href="/zamow?miejsce=taras&wyglad=dywan" className="inline-flex items-center gap-2 rounded-full brand-button px-7 py-3.5 text-sm font-bold">
-                Poproś o wycenę <ArrowUpRight className="h-4 w-4" />
+                Wyceń posadzkę <ArrowUpRight className="h-4 w-4" />
               </Link>
               <a href={"tel:" + SITE_PHONE} className="inline-flex items-center gap-2 rounded-full border border-[#D7DEDA] px-6 py-3.5 text-sm font-semibold transition hover:bg-white">
                 <PhoneCall className="h-4 w-4" /> 507 384 619
@@ -514,7 +514,7 @@ export default function StoneCarpetPage() {
           </p>
           <div className="relative mt-8 flex flex-wrap gap-3">
             <Link href="/zamow?miejsce=taras&wyglad=dywan" className="inline-flex items-center gap-2 rounded-full brand-button px-7 py-3.5 font-bold">
-              Poproś o wycenę <ArrowUpRight className="h-4 w-4" />
+              Wyceń posadzkę <ArrowUpRight className="h-4 w-4" />
             </Link>
             <a href={"tel:" + SITE_PHONE} className="inline-flex items-center gap-2 rounded-full border border-[#D7DEDA] px-7 py-3.5 font-semibold hover:bg-white">
               <PhoneCall className="h-4 w-4" /> Zadzwoń

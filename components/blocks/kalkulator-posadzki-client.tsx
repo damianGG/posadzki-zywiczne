@@ -2468,7 +2468,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
 
                         {/* Przyciski akcji - ukryte na mobile (przeniesione do sticky bottom bar) */}
                         <div className="hidden lg:block space-y-3">
-                            {presetGarage && <Link href={`/zamow?miejsce=garaz&wyglad=${encodeURIComponent(presetLook || "doradztwo")}&metraz=${encodeURIComponent(powierzchnia.toFixed(2))}`} className="block rounded-lg bg-zinc-950 px-4 py-3 text-center text-sm font-semibold text-white">Poproś o indywidualną wycenę</Link>}
+                            {presetGarage && <Link href={`/zamow?miejsce=garaz&wyglad=${encodeURIComponent(presetLook || "doradztwo")}&metraz=${encodeURIComponent(powierzchnia.toFixed(2))}`} className="block rounded-lg bg-zinc-950 px-4 py-3 text-center text-sm font-semibold text-white">Wyceń posadzkę</Link>}
                             <div className="space-y-2">
                                 <Label htmlFor="discountCode" className="font-medium">
                                     Kod rabatowy
@@ -2729,7 +2729,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                             )}
                         </div>
                         
-                        {presetGarage && <Link href={`/zamow?miejsce=garaz&wyglad=${encodeURIComponent(presetLook || "doradztwo")}&metraz=${encodeURIComponent(powierzchnia.toFixed(2))}`} className="block rounded-lg bg-zinc-950 px-4 py-3 text-center text-sm font-semibold text-white">Poproś o indywidualną wycenę</Link>}
+                        {presetGarage && <Link href={`/zamow?miejsce=garaz&wyglad=${encodeURIComponent(presetLook || "doradztwo")}&metraz=${encodeURIComponent(powierzchnia.toFixed(2))}`} className="block rounded-lg bg-zinc-950 px-4 py-3 text-center text-sm font-semibold text-white">Wyceń posadzkę</Link>}
                         {/* Email input for mobile */}
                         {showEmailInput ? (
                             <div className="space-y-2 mb-3">

@@ -23,13 +23,13 @@ export const Footer1 = () => {
   ];
 
   return (
-    <div className="w-full py-20 lg:py-40 bg-foreground text-background">
-      <div className="container mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+    <footer className="w-full py-14 lg:py-20 bg-[#12231e] text-white">
+      <div className="site-shell">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
           <div className="flex gap-8 flex-col items-start">
             <div className="flex gap-2 flex-col">
-              <h2 className="text-2xl sm:text-3xl md:text-5xl tracking-tighter max-w-xl font-regular text-left">
-                PosadzkiZywiczne.Com
+              <h2 className="text-2xl sm:text-3xl md:text-4xl tracking-tighter max-w-xl font-bold text-left">
+                PosadzkiŻywiczne.com
               </h2>
               <p className="text-lg max-w-lg leading-relaxed tracking-tight text-background/75 text-left">
                 Trwałe posadzki żywiczne dopasowane do obiektu
@@ -39,11 +39,11 @@ export const Footer1 = () => {
               <div className="flex flex-col text-sm max-w-lg leading-relaxed tracking-tight text-background/75 text-left">
                 <p>Rzeszów</p>
                 <p>Adres: Podwisłocze 27, 35-309 Rzeszów</p>
-                <p>Telefon: 507 384 619</p>
-                <p></p>
-                <p className="mt-10">Kraków</p>
+                <a className="inline-flex min-h-11 items-center font-bold" href="tel:+48507384619">507 384 619</a>
+
+                <p className="mt-5">Kraków</p>
                 <p>Adres: Czyżówka 14, 30-526 Kraków</p>
-                <p>Telefon: 507 384 619</p>
+                <a className="inline-flex min-h-11 items-center font-bold" href="tel:+48507384619">507 384 619</a>
               </div>
             </div>
           </div>
@@ -74,6 +74,6 @@ export const Footer1 = () => {
           </div>
         </div>
       </div>
-    </div>
+    </footer>
   );
 };
