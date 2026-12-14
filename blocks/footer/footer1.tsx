@@ -61,7 +61,7 @@ export const Footer1 = () => {
                         key={subItem.title}
                         prefetch={false}
                         href={subItem.href}
-                        className="flex justify-between items-center"
+                        className="flex min-h-11 justify-between items-center sm:min-h-8"
                       >
                         <span className="text-background/75">
                           {subItem.title}

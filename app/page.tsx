@@ -52,7 +52,8 @@ function ReviewGrid({ reviews }: { reviews: typeof googleReviews }) {
 
 export default async function Home() {
   const posts = getLatestBlogPosts(3);
-  const projects = (await getAllRealizacje()).filter(p => p.images.main && p.slug);
+  const portfolio = await getAllRealizacje();
+  const projects = portfolio.filter(p => p.images.main && p.slug);
   const picks = [...new Set([
     projects.find(p => p.category === "garaze"), projects.find(p => p.slug === productionHall),
     projects.find(p => p.category === "balkony-tarasy"), ...projects,
@@ -65,7 +66,7 @@ export default async function Home() {
     <main className="home">
       <HeroMainPage />
       <section className="home-numbers site-shell" aria-label="Nasze doświadczenie">
-        <Link href="/realizacje"><strong>{projects.length}</strong><span>Realizacje w portfolio</span></Link>
+        <Link href="/realizacje"><strong>{portfolio.length}</strong><span>Realizacje w portfolio</span></Link>
         <a href="#opinie-google"><strong>{rating}<Star fill="currentColor" size={19} aria-hidden="true" /></strong><span>Średnia z {googleReviews.length} wybranych opinii Google</span></a>
         <a href="#producenci"><strong>4</strong><span>Producenci systemów żywicznych</span></a>
       </section>
