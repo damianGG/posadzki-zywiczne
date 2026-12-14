@@ -40,7 +40,11 @@ export default function OrderFlow({ heading = "h2" }: { heading?: "h1" | "h2" })
   });
   const [area, setArea] = useState(params.get("metraz") ?? "");
   const [photos, setPhotos] = useState<File[]>([]);
-  const [note, setNote] = useState("");
+  const [note, setNote] = useState(() => {
+    if (startingPlace !== "garaz") return "";
+    const base = params.get("podloze");
+    return base === "plytki" ? "Podłoże — płytki ceramiczne." : base === "nowa-wylewka" ? "Podłoże — nowa wylewka betonowa." : "";
+  });
   const [honey, setHoney] = useState("");
   const [error, setError] = useState("");
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
@@ -201,14 +205,14 @@ export default function OrderFlow({ heading = "h2" }: { heading?: "h1" | "h2" })
   }
 
   return (
-    <section id="zamow" aria-labelledby="order-flow-heading" className="bg-zinc-50 py-14 sm:py-20">
-      <div className="mx-auto max-w-6xl px-4">
+    <section id="zamow" aria-labelledby="order-flow-heading" className="quote-panel scroll-mt-20 py-12 sm:py-20">
+      <div className="site-shell">
         <p className="brand-eyebrow">Wycena w 3 krokach</p>
-        <Title id="order-flow-heading" className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight text-zinc-950 sm:text-4xl">
-          Przygotuj zapytanie o wycenę posadzki.
+        <Title id="order-flow-heading" className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight text-zinc-950 sm:text-5xl">
+          Wyceń posadzkę
         </Title>
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600">
-          Wybierz miejsce i wykończenie albo poproś o doradztwo. Na końcu podaj metraż i telefon. Nie musisz znać technologii; to zapytanie, a nie zamówienie.
+          Wybierz miejsce i podaj przybliżony metraż. Jeśli nie wiesz, jakie wykończenie wybrać, doradzimy Ci podczas rozmowy.
         </p>
 
         {!sent && <ol className="mt-8 grid grid-cols-3 gap-1.5 sm:gap-2" aria-label="Postęp wyceny">
@@ -233,7 +237,7 @@ export default function OrderFlow({ heading = "h2" }: { heading?: "h1" | "h2" })
                   <span className={"flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs " + (active ? "bg-[#00D664] text-[#102419]" : "bg-zinc-100 text-zinc-700")}>
                     {done ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : number}
                   </span>
-                  <span>{label}</span>
+                  <span>{number === 2 && placeId === "firma" ? "Obiekt" : label}</span>
                 </button>
               </li>
             );
@@ -242,29 +246,16 @@ export default function OrderFlow({ heading = "h2" }: { heading?: "h1" | "h2" })
         {!sent && <h2 ref={stepTitleRef} tabIndex={-1} className="mt-7 scroll-mt-32 text-2xl font-semibold outline-none">{step === 1 ? "Gdzie potrzebujesz posadzki?" : step === 2 ? (place?.id === "firma" ? "Jaki obiekt chcesz wycenić?" : "Jak ma wyglądać posadzka?") : "Podaj dane do wyceny"}</h2>}
 
         {step === 1 && (
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            {floorPlaces.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => choosePlace(item.id)}
-                className={
-                  "group overflow-hidden rounded-2xl border bg-white text-left shadow-sm transition hover:border-zinc-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950 " +
-                  (item.id === "garaz" ? "sm:col-span-2 sm:grid sm:grid-cols-[1.3fr_1fr]" : "")
-                }
-              >
-                {item.image && (
-                  <span className={"relative block bg-zinc-100 " + (item.id === "garaz" ? "aspect-[16/10] sm:aspect-auto sm:min-h-[240px]" : "aspect-[16/10]")}>
-                    <Image src={item.image} alt={item.alt} fill sizes={item.id === "garaz" ? "(min-width: 640px) 60vw, 100vw" : "(min-width: 640px) 50vw, 100vw"} className="object-cover motion-safe:group-hover:scale-[1.03] transition" />
-                  </span>
-                )}
-                <span className="flex flex-col justify-end p-5">
-                  <span className="text-xs font-semibold uppercase tracking-widest text-zinc-500">{item.eyebrow}</span>
-                  <span className="mt-2 text-2xl font-semibold tracking-tight text-zinc-950">{item.title}</span>
-                  <span className="mt-2 text-sm leading-relaxed text-zinc-600">{item.summary}</span>
-                  <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-zinc-950">
-                    Wybieram <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </span>
+          <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {floorPlaces.map(item => (
+              <button key={item.id} type="button" onClick={() => choosePlace(item.id)}
+                className="choice-tile group overflow-hidden rounded-2xl border bg-white text-left">
+                <span className="relative block aspect-[3/2] overflow-hidden bg-zinc-100">
+                  <Image src={item.image || (item.id === "firma" ? "/hala-wegrzce.webp" : "/realizacje/katowice-wisniowa-mieszkanie/IMG_1474.jpg")}
+                    alt="" fill unoptimized={item.id === "firma"} sizes="(min-width:1024px) 300px, 46vw" className="object-cover" />
+                </span>
+                <span className="flex min-h-16 items-center justify-between gap-1 p-3 text-sm font-bold sm:p-5 sm:text-lg">
+                  {item.title}<ArrowRight size={17} className="shrink-0" aria-hidden="true" />
                 </span>
               </button>
             ))}
@@ -282,7 +273,7 @@ export default function OrderFlow({ heading = "h2" }: { heading?: "h1" | "h2" })
                   <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Zmień miejsce
                 </button>
                 <Link href={place.href} className="text-sm font-semibold text-zinc-950 underline underline-offset-4">
-                  Więcej o: {place.title}
+                  Zobacz ofertę
                 </Link>
               </div>
             </div>
@@ -313,10 +304,10 @@ export default function OrderFlow({ heading = "h2" }: { heading?: "h1" | "h2" })
 
         {step === 3 && place && look && (
           <div className="mt-6 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-            {place.id === "garaz" && !sent && (
+            {place.id === "garaz" && !sent && !params.has("podloze") && heading === "h1" && (
               <aside className="rounded-2xl border bg-white p-5 lg:col-span-2">
                 <h3 className="text-xl font-semibold">Najpierw sprawdź koszt, bez telefonu</h3>
-                <p className="mt-2 text-sm text-zinc-600">Przykładowy wykonany garaż 45 m² kosztował 7 500 zł netto. To historyczna cena odrębnego zlecenia; skorzystaj z kalkulatora, aby sprawdzić aktualny orientacyjny koszt.</p>
+                <p className="mt-2 text-sm text-zinc-600">Przykładowy wykonany garaż 45 m² kosztował 7 500 zł netto. To historyczna cena odrębnego zlecenia. Skorzystaj z kalkulatora, aby sprawdzić aktualny orientacyjny koszt.</p>
                 <Link href={`/kalkulator?typ=garaz&wyglad=${encodeURIComponent(look.id)}&metraz=${encodeURIComponent(area)}`} className="mt-3 inline-block rounded-full border border-zinc-900 px-5 py-3 font-semibold">Oblicz koszt mojego garażu</Link>
                 <Link href="/garaze#cena" className="ml-3 inline-block py-3 text-sm underline">Co zawierała cena?</Link>
               </aside>
@@ -331,7 +322,7 @@ export default function OrderFlow({ heading = "h2" }: { heading?: "h1" | "h2" })
                 <p className="text-xs font-semibold uppercase tracking-widest text-zinc-500">{place.title}</p>
                 <h3 className="mt-1 text-xl font-semibold text-zinc-950">{look.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-zinc-600">{look.detail}</p>
-                {!sent && <button type="button" disabled={sending} onClick={() => goTo(2)} className="mt-3 min-h-11 text-sm font-semibold underline underline-offset-4">Zmień wykończenie</button>}
+                {!sent && <button type="button" disabled={sending} onClick={() => goTo(2)} className="mt-3 min-h-11 text-sm font-semibold underline underline-offset-4">{placeId === "firma" ? "Zmień obiekt" : "Zmień wykończenie"}</button>}
               </div>
             </div>
 
@@ -409,7 +400,7 @@ export default function OrderFlow({ heading = "h2" }: { heading?: "h1" | "h2" })
                   </a>
                 )}
                 <button type="submit" disabled={sending} className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full brand-button px-6 py-3.5 text-sm font-semibold disabled:opacity-60 sm:w-auto">
-                  {sending ? "Wysyłam…" : "Poproś o wycenę"} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  {sending ? "Wysyłam…" : "Wyceń posadzkę"} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
                 {place.id === "garaz" && (
                   <p className="mt-4 text-sm text-zinc-600">
