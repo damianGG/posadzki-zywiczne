@@ -39,21 +39,6 @@ export default async function RealizacjePage({ searchParams }: Props) {
 
   return (
     <div className="w-full">
-      {/* Hero Section */}
-      <section className="w-full py-20 lg:py-32 bg-gradient-to-b from-gray-50 to-white">
-        <div className="container mx-auto px-4">
-          <div className="text-center max-w-3xl mx-auto">
-            <h1 className="text-4xl lg:text-5xl font-bold tracking-tight mb-6">
-              Nasze kilka ostatnich realizacji
-            </h1>
-            <p className="text-xl text-gray-600 mb-8">
-              Zobacz ostatnio zrealizowane projekty posadzek żywicznych. 
-              Każda realizacja to unikalne rozwiązanie dostosowane do potrzeb klienta.
-            </p>
-          </div>
-        </div>
-      </section>
-
       {/* Filters and cards are rendered on the server, also for search crawlers. */}
       <RealizacjeClient realizacje={allRealizacje} selectedCategory={selectedCategory} />
 

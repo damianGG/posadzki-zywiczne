@@ -1,3 +1,4 @@
+import { MobileContact } from "@/components/mobile-contact";
 import { LeadEntry } from "@/components/lead-entry";
 import "./globals.css";
 import { Footer1 } from "@/blocks/footer/footer1";
@@ -147,6 +148,7 @@ export default function RootLayout({
         <SpeedInsights />
         <Analytics />
         <Footer1 />
+        <MobileContact />
       </body>
     </html>
   );

@@ -20,7 +20,7 @@ export default async function Home() {
 
   return (
     <main>
-      <HeroMainPage variant="home" />
+      <HeroMainPage projects={serviceProjects} />
       <Feature5 projects={serviceProjects} />
       <section className="mx-auto grid max-w-7xl gap-6 scroll-mt-28 px-4 py-10 sm:px-6 md:grid-cols-[1fr_1fr] md:items-center" id="home-price-section" aria-labelledby="home-price">
         <div>
