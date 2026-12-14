@@ -1,33 +1,21 @@
 import Image from "next/image";
 import Link from "next/link";
-import { productionHall } from "@/lib/featured-projects";
-import type { Realizacja } from "@/types/realizacje";
 
-export default function HeroMainPage({ projects }: { projects: Realizacja[] }) {
-  const hall = projects.find(project => project.slug === productionHall);
-  const photo = hall?.images.gallery.find(image =>
-    typeof image === "string" && image.endsWith("/qzhyzn64xz7z7qenve4e.jpg")
-  );
-  const industrial = typeof photo === "string";
-  const garage = "posadzka-zywiczna-garaz-100m2-przemysl-ral7035";
-
+export default function HeroMainPage() {
   return (
     <section className="brand-surface">
       <div className="mx-auto grid max-w-7xl items-center gap-5 px-4 py-5 sm:px-6 sm:py-10 lg:grid-cols-2 lg:gap-12 lg:py-14">
         <figure className="order-first min-w-0 lg:order-last">
           <div className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-zinc-200 sm:aspect-[16/10] lg:aspect-[4/3]">
             <Image
-              src={industrial ? photo : `/chatgpt-realizacje/${garage}/przemysl-garaz-100m2-ujecie-glowne.jpg`}
-              alt={industrial ? "Posadzka z barwionym kwarcem w hali produkcyjnej w Rzeszowie" : "Jasnoszara posadzka z płatkami w garażu w Przemyślu"}
-              fill priority fetchPriority="high" quality={75}
-              sizes="(min-width: 1280px) 592px, (min-width: 1024px) calc((100vw - 96px) / 2), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
+              src="/hala-wegrzce.webp"
+              alt="Jasnoszara posadzka żywiczna w hali w Węgrzcach koło Krakowa"
+              fill priority unoptimized fetchPriority="high"
               className="object-cover"
             />
           </div>
           <figcaption className="mt-2 text-sm text-zinc-600">
-            <Link href={`/realizacje/${industrial ? productionHall : garage}`} className="underline underline-offset-4">
-              {industrial ? "Nasza realizacja · Hala produkcyjna w Rzeszowie" : "Nasza realizacja · Garaż w Przemyślu · 100 m²"}
-            </Link>
+            Nasza realizacja · Hala w Węgrzcach koło Krakowa
           </figcaption>
         </figure>
         <div>
