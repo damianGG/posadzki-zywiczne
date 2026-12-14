@@ -25,17 +25,17 @@ export const Footer1 = () => {
   return (
     <div className="w-full py-20 lg:py-40 bg-foreground text-background">
       <div className="container mx-auto">
-        <div className="grid lg:grid-cols-2 gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
           <div className="flex gap-8 flex-col items-start">
             <div className="flex gap-2 flex-col">
-              <h2 className="text-3xl md:text-5xl tracking-tighter max-w-xl font-regular text-left">
+              <h2 className="text-2xl sm:text-3xl md:text-5xl tracking-tighter max-w-xl font-regular text-left">
                 PosadzkiZywiczne.Com
               </h2>
               <p className="text-lg max-w-lg leading-relaxed tracking-tight text-background/75 text-left">
                 Trwałe posadzki żywiczne dopasowane do obiektu
               </p>
             </div>
-            <div className="flex gap-20 flex-row">
+            <div className="flex flex-wrap">
               <div className="flex flex-col text-sm max-w-lg leading-relaxed tracking-tight text-background/75 text-left">
                 <p>Rzeszów</p>
                 <p>Adres: Podwisłocze 27, 35-309 Rzeszów</p>
@@ -45,13 +45,9 @@ export const Footer1 = () => {
                 <p>Adres: Czyżówka 14, 30-526 Kraków</p>
                 <p>Telefon: 507 384 619</p>
               </div>
-              <div className="flex flex-col text-sm max-w-lg leading-relaxed tracking-tight text-background/75 text-left">
-                {/* <Link href="/">Terms of service</Link>
-                <Link href="/">Privacy Policy</Link> */}
-              </div>
             </div>
           </div>
-          <div className="grid sm:grid-cols-2 gap-8 items-start">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 items-start">
             {navigationItems.map((item) => (
               <div
                 key={item.title}

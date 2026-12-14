@@ -143,3 +143,12 @@
   :where(a, button, input, select, textarea, summary):focus-visible { outline: 2px solid #007A3D; outline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto !important; } }
 }
+
+@media screen and (max-width: 767px) {
+  .mobile-contact { height: calc(4rem + env(safe-area-inset-bottom)); }
+  .mobile-contact nav { padding-bottom: calc(.5rem + env(safe-area-inset-bottom)); }
+  html:has(.mobile-contact) { scroll-padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
+  body:has([aria-controls="mobile-navigation"][aria-expanded="true"], [role="dialog"], dialog[open], input:focus, textarea:focus, select:focus) .mobile-contact nav {
+    display: none;
+  }
+}
