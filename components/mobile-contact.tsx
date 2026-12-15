@@ -1,4 +1,5 @@
 "use client";
+import { quoteFor } from "@/lib/quote-links";
 
 import { Phone } from "lucide-react";
 import Link from "next/link";
@@ -37,7 +38,7 @@ export function MobileContact() {
           <a href="tel:+48507384619" className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full border border-zinc-400">
             <Phone size={16} aria-hidden="true" /> Zadzwoń
           </a>
-          <Link href={path === "/" ? "#zamow" : "/zamow"} className="brand-accent-button inline-flex min-h-11 flex-[1.4] items-center justify-center rounded-full">
+          <Link href={quoteFor(path)} className="brand-accent-button inline-flex min-h-11 flex-[1.4] items-center justify-center rounded-full">
             Wyceń posadzkę
           </Link>
         </nav>

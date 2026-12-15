@@ -1,3 +1,4 @@
+import ServiceHero from "@/components/service-hero";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -136,71 +137,18 @@ function SectionEyebrow({ children }: { children: React.ReactNode }) {
 
 export default function StoneCarpetPage() {
   return (
-    <main className="overflow-hidden bg-background text-foreground">
+    <main className="service-page min-w-0">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData(crumbs) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData(serviceSchema) }} />
 
-      <div className="border-b border-border bg-background">
-        <nav aria-label="Ścieżka nawigacji" className="mx-auto flex max-w-7xl items-center gap-2 px-5 py-4 text-xs text-muted-foreground md:px-8">
-          <Link href="/" className="hover:text-foreground hover:underline">Strona główna</Link>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">Kamienny dywan</span>
-        </nav>
-      </div>
-
-      <section className="relative isolate overflow-hidden brand-surface">
-        <div className="relative mx-auto grid max-w-7xl items-center gap-7 px-5 py-8 md:px-8 md:py-16 lg:grid-cols-[1.12fr_0.88fr] lg:gap-20">
-          <div>
-            <span className="inline-flex rounded-full border border-[#D7DEDA] px-4 py-2 text-xs font-semibold uppercase tracking-[0.17em] text-[#007A3D]">
-              Naturalne kruszywo · Żywica · Precyzja
-            </span>
-            <h1 className="mt-5 max-w-3xl text-4xl font-semibold leading-[1.06] tracking-[-0.045em] sm:text-6xl lg:text-7xl">
-              Kamienny dywan.{" "}
-              <span className="mt-2 block font-normal italic text-zinc-600">Piękno natury</span>{" "}
-              <span className="block">pod stopami.</span>
-            </h1>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-zinc-600">
-              Efektowna nawierzchnia na tarasy, balkony i schody.
-              Naturalny kamień połączony żywicą tworzy charakterystyczną, szlachetną strukturę —
-              ale trwałość zaczyna się od tego, czego nie widać: podłoża i prawidłowych warstw.
-            </p>
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <Link href="/zamow?miejsce=taras&wyglad=dywan" className="inline-flex items-center gap-2 rounded-full brand-button px-7 py-3.5 text-sm font-bold">
-                Wyceń posadzkę <ArrowUpRight className="h-4 w-4" />
-              </Link>
-              <a href={"tel:" + SITE_PHONE} className="inline-flex items-center gap-2 rounded-full border border-[#D7DEDA] px-6 py-3.5 text-sm font-semibold transition hover:bg-white">
-                <PhoneCall className="h-4 w-4" /> 507 384 619
-              </a>
-            </div>
-            <div className="mt-12 flex flex-wrap gap-5 border-t border-[#DDE4E0] pt-6 text-sm text-zinc-600">
-              <span className="inline-flex items-center gap-2"><Check className="h-4 w-4 text-[#007A3D]" /> Bez klasycznych fug</span>
-              <span className="inline-flex items-center gap-2"><Check className="h-4 w-4 text-[#007A3D]" /> Naturalna struktura</span>
-              <span className="inline-flex items-center gap-2"><Check className="h-4 w-4 text-[#007A3D]" /> Indywidualny dobór systemu</span>
-            </div>
-          </div>
-
-
-          <div className="relative order-first mx-auto w-full max-w-[530px] lg:order-none lg:max-w-none">
-            <div className="relative aspect-[16/10] lg:aspect-[4/5] overflow-hidden rounded-[2rem] border border-[#DDE4E0] bg-zinc-100 shadow-xl shadow-zinc-900/10">
-              <Image
-                src="/kamienny-dywan/realizacje/kamienny-dywan-schody-realizacja-hq.webp"
-                alt="Schody wejściowe wykończone ciemnoszarą dekoracyjną nawierzchnią z kruszywa i żywicy"
-                fill
-                priority
-                fetchPriority="high"
-                quality={80}
-                sizes="(min-width: 1280px) 500px, (min-width: 1024px) 40vw, (min-width: 570px) 530px, calc(100vw - 40px)"
-                className="object-cover object-center"
-              />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-zinc-950/85 via-zinc-950/35 to-transparent p-6 pt-28 text-white sm:p-8 sm:pt-32">
-                <p className="text-xs font-semibold uppercase tracking-[0.17em] text-zinc-200">Zdjęcie realizacji</p>
-                <p className="mt-2 text-2xl font-semibold">Schody wejściowe</p>
-                <p className="mt-2 max-w-sm text-sm text-zinc-200">Ciemnoszara nawierzchnia z kruszywa i żywicy</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ServiceHero
+        path="/kamienny-dywan" eyebrow="Schody, tarasy i balkony"
+        title="Kamienny dywan na schody i taras"
+        description="Od pierwszego stopnia aż po próg domu możesz mieć ten sam odcień naturalnego kamienia. Pomożemy dobrać kruszywo i pokażemy, jak dbać o jego otwartą strukturę."
+        image="/kamienny-dywan/realizacje/kamienny-dywan-schody-realizacja-hq.webp"
+        alt="Kamienny dywan na schodach przed wejściem do domu"
+        location="Nasza realizacja · Schody wejściowe" more={["#galeria", "Zobacz zdjęcia"]}
+      />
 
       <section className="border-b border-border bg-muted/60">
         <div className="mx-auto grid max-w-7xl gap-6 px-5 py-6 text-sm text-muted-foreground md:grid-cols-3 md:px-8">
@@ -412,7 +360,7 @@ export default function StoneCarpetPage() {
               hydroizolacja oraz detale przy schodach i balustradach.
             </p>
             <Link href="/zamow?miejsce=taras&wyglad=dywan" className="mt-8 inline-flex items-center gap-2 rounded-full brand-button px-7 py-3.5 font-semibold">
-              Wyślij zdjęcia do wyceny <ArrowRight className="h-4 w-4" />
+              Wyceń posadzkę <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
           <div className="rounded-3xl bg-white p-7 shadow-sm sm:p-9">

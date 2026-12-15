@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { Contact1 } from "@/blocks/contact/contact1";
+import { Suspense } from "react";
+import OrderFlow from "@/components/order-flow";
+import { SITE_EMAIL, SITE_PHONE } from "@/lib/site-config";
 import { absoluteUrl } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -10,18 +12,19 @@ export const metadata: Metadata = {
 
 export default function KontaktPage() {
   return (
-    <main>
-      <header className="container mx-auto px-4 pt-12 pb-6 text-center">
-        <h1 className="text-3xl font-bold tracking-tight md:text-5xl">
-          Kontakt i wycena posadzki żywicznej
-        </h1>
-        <p className="mx-auto mt-4 max-w-3xl text-lg text-muted-foreground">
-          Podaj miejscowość, orientacyjny metraż, przeznaczenie posadzki i stan podłoża.
-          Zdjęcia garażu lub tarasu pomogą nam przygotować wstępną propozycję.
-          Ostateczny dobór systemu wymaga sprawdzenia warunków na miejscu.
-        </p>
+    <main className="guide-page">
+      <header id="kontakt" className="site-shell home-section">
+        <p className="brand-eyebrow mb-4">Kontakt i wycena</p>
+        <h1 className="max-w-3xl">Porozmawiajmy o Twojej posadzce</h1>
+        <p className="guide-intro">Zadzwoń lub wyślij zdjęcia. Wystarczy, że powiesz nam, gdzie ma powstać posadzka i jak chcesz z niej korzystać. Pomożemy dobrać wykończenie.</p>
+        <div className="mt-7 flex flex-wrap items-center gap-5">
+          <a className="action brand-accent-button" href={"tel:" + SITE_PHONE}>Zadzwoń 507 384 619</a>
+          <a className="text-link" href={"mailto:" + SITE_EMAIL}>{SITE_EMAIL}</a>
+        </div>
       </header>
-      <Contact1 />
+      <Suspense fallback={<a id="zamow" className="action brand-button" href="/zamow">Wyceń posadzkę</a>}>
+        <OrderFlow />
+      </Suspense>
     </main>
   );
 }

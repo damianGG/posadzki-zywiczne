@@ -1,9 +1,10 @@
+import ServiceHero from "@/components/service-hero";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllRealizacje } from "@/lib/realizacje";
-import { absoluteUrl, SITE_EMAIL, SITE_PHONE, SITE_URL } from "@/lib/site-config";
+import { absoluteUrl, SITE_EMAIL, SITE_URL } from "@/lib/site-config";
 import { generatePageMetadata } from "@/lib/seo";
 import { getBreadcrumbSchema } from "@/lib/structured-data";
 import { getLocalServicePage, isProjectInCity, localServicePages } from "@/lib/local-service-pages";
@@ -99,7 +100,7 @@ export default async function LocalServicePage({ params }: Props) {
   }));
 
   return (
-    <main>
+    <main className="service-page min-w-0">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbs) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(service) }} />
       {gallery.length > 0 && (
@@ -117,43 +118,19 @@ export default async function LocalServicePage({ params }: Props) {
         />
       )}
 
-      <div className="border-b bg-muted/30">
-        <div className="container mx-auto max-w-6xl px-4 py-4">
-          <nav aria-label="Ścieżka nawigacji" className="text-sm text-muted-foreground">
-            <Link href="/" className="hover:underline">Strona główna</Link>
-            <span className="mx-2" aria-hidden="true">/</span>
-            <span aria-current="page">Posadzki żywiczne {page.city}</span>
-          </nav>
-        </div>
-      </div>
-
-      <header className="bg-gradient-to-b from-zinc-50 to-background py-14 md:py-20">
-        <div className="container mx-auto max-w-6xl px-4">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-primary">Wykonawca posadzek żywicznych</p>
-          <h1 className="max-w-4xl text-4xl font-bold leading-tight tracking-tight md:text-6xl">
-            Posadzki żywiczne {page.city}
-          </h1>
-          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground md:text-xl">
-            {page.lead}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link className="inline-flex items-center rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground hover:opacity-90" href={quote}>
-              Wyceń posadzkę
-            </Link>
-            <a className="inline-flex items-center rounded-lg border px-6 py-3 font-semibold hover:bg-muted" href={`tel:${SITE_PHONE}`}>
-              Zadzwoń: 507 384 619
-            </a>
-          </div>
-          <p className="mt-4 text-sm text-muted-foreground">
-            {projects.length > 0
-              ? `Poniżej prezentujemy ${projects.length} projektów z dokumentacją zdjęciową i lokalizacją: ${page.city}.`
-              : "Zdjęcia ukończonych projektów publikujemy w portfolio wraz z informacją o ich lokalizacji."}
-          </p>
-        </div>
-      </header>
+      <ServiceHero
+        path={"/posadzki-zywiczne/" + page.slug} eyebrow="Wykonanie i renowacja"
+        title={"Posadzki żywiczne " + page.city}
+        description="Powiedz, co najtrudniej Ci dziś domyć i jak korzystasz z podłogi. Dobierzemy fakturę, zaplanujemy prace i ustalimy termin powrotu do codziennych zajęć."
+        image={projects[0]?.images.main || "/hala-wegrzce.webp"}
+        alt={projects[0]?.title || "Posadzka w hali w Węgrzcach koło Krakowa"}
+        location={projects[0]?.location || "Hala · Węgrzce koło Krakowa"} project={projects[0]?.slug}
+        more={["#local-cost-heading", "Sprawdź koszt"]}
+      />
 
       <section className="container mx-auto max-w-6xl px-4 py-12">
         <h2 className="text-2xl font-bold md:text-3xl">Jak dobieramy posadzkę {page.cityLocative}?</h2>
+        <p className="mt-4 max-w-4xl leading-relaxed text-muted-foreground">{page.lead}</p>
         <p className="mt-4 max-w-4xl leading-relaxed text-muted-foreground">{page.localContext}</p>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {[

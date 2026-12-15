@@ -87,14 +87,11 @@ export default function AllBlogPosts({ posts, initialPage }: AllBlogPostsProps) 
 
   return (
     <div className="container mx-auto px-4 py-8">
-      {/* Header */}
-      <div className="text-center mb-12">
-        <h1 className="text-3xl md:text-4xl font-bold mb-4">Wszystkie Artykuły o Posadzkach</h1>
-        <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-          Przeglądaj naszą kompletną bibliotekę artykułów o posadzkach żywicznych. Znajdź odpowiedzi na wszystkie
-          pytania dotyczące nowoczesnych rozwiązań podłogowych.
-        </p>
-      </div>
+      <header className="mb-9">
+        <p className="brand-eyebrow mb-4">Poradnik wykonawcy</p>
+        <h1>Posadzki żywiczne w praktyce</h1>
+        <p className="guide-intro">Jak wybrać wykończenie, przygotować się do prac i dbać o podłogę po odbiorze? Skorzystaj z naszych doświadczeń z budowy.</p>
+      </header>
 
       {/* Search */}
       <div className="mb-6">

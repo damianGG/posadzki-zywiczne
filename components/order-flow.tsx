@@ -1,4 +1,5 @@
 "use client";
+import { quoteCities } from "@/lib/quote-links";
 
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
@@ -36,7 +37,7 @@ export default function OrderFlow({ heading = "h2" }: { heading?: "h1" | "h2" })
   const [email, setEmail] = useState("");
   const [city, setCity] = useState(() => {
     const hint = params.get("miasto") || "";
-    return ["Rzeszów", "Kraków", "Lublin", "Katowice", "Warszawa"].includes(hint) ? hint : "";
+    return Array.from(quoteCities.values()).includes(hint) ? hint : "";
   });
   const [area, setArea] = useState(params.get("metraz") ?? "");
   const [photos, setPhotos] = useState<File[]>([]);

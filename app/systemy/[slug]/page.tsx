@@ -30,7 +30,7 @@ export default async function SystemDetailsPage({ params }: Props) {
   const exampleMaterials = system.exampleMaterialIds.map(getCatalogMaterial).filter((material): material is NonNullable<typeof material> => Boolean(material));
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-12">
+    <main className="guide-page mx-auto max-w-6xl px-4 py-12">
       <nav aria-label="Ścieżka nawigacji" className="mb-7 text-sm text-muted-foreground">
         <Link href="/" className="hover:underline">Strona główna</Link> / <Link href="/systemy" className="hover:underline">Systemy</Link> / {system.title}
       </nav>

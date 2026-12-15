@@ -1,8 +1,9 @@
+import ServiceHero from "@/components/service-hero";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, CircuitBoard, Factory, FlaskConical, ShieldCheck, Zap } from "lucide-react";
+import { ArrowRight, CheckCircle2, CircuitBoard, Factory, FlaskConical, ShieldCheck } from "lucide-react";
 import RelatedSystems from "@/components/related-systems";
-import { absoluteUrl, SITE_PHONE, SITE_URL } from "@/lib/site-config";
+import { absoluteUrl, SITE_URL } from "@/lib/site-config";
 import { generatePageMetadata } from "@/lib/seo";
 import { getBreadcrumbSchema } from "@/lib/structured-data";
 
@@ -76,49 +77,19 @@ export default function PosadzkiElektrostatycznePage() {
   ]);
 
   return (
-    <main>
+    <main className="service-page min-w-0">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
 
-      <div className="border-b bg-muted/30">
-        <div className="container mx-auto max-w-6xl px-4 py-4 text-sm">
-          <nav aria-label="Ścieżka nawigacji" className="text-muted-foreground">
-            <Link href="/" className="hover:underline">Strona główna</Link>
-            <span aria-hidden="true" className="mx-2">/</span>
-            <span aria-current="page">Posadzki elektrostatyczne</span>
-          </nav>
-        </div>
-      </div>
+      <ServiceHero
+        path="/posadzki-elektrostatyczne" eyebrow="Przemysł i elektronika"
+        title="Posadzki elektrostatyczne ESD"
+        description="Przed rozpoczęciem prac uzgadniamy wymagania elektryczne, sposób pomiarów i kryteria odbioru. Możesz zaplanować uruchomienie strefy i późniejsze mycie posadzki."
+        image="/produkcja.jpg" alt="Hala produkcyjna z posadzką żywiczną"
+        more={["#zastosowania", "Zastosowania"]}
+      />
 
-      <header className="bg-gradient-to-br from-zinc-950 via-zinc-900 to-slate-800 py-16 text-white md:py-24">
-        <div className="container mx-auto max-w-6xl px-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-sm text-slate-200">
-            <Zap className="h-4 w-4" aria-hidden="true" />
-            Specjalistyczne systemy ESD
-          </div>
-          <h1 className="mt-7 max-w-4xl text-4xl font-bold leading-tight md:text-6xl">
-            Posadzki elektrostatyczne ESD
-          </h1>
-          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-slate-200 md:text-xl">
-            Posadzki żywiczne przewodzące i rozpraszające ładunki elektrostatyczne
-            dla przemysłu, elektroniki i pomieszczeń o szczególnych wymaganiach.
-            Dobieramy rozwiązanie do parametrów projektu, warunków pracy i sposobu odbioru.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/kontakt" className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 font-semibold text-zinc-950 hover:bg-slate-200">
-              Zapytaj o wycenę ESD <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <a href={"tel:" + SITE_PHONE} className="inline-flex items-center rounded-lg border border-white/50 px-6 py-3 font-semibold hover:bg-white/10">
-              Porozmawiaj z wykonawcą
-            </a>
-          </div>
-          <p className="mt-6 text-sm text-slate-300">
-            Zakres rezystancji i wymagania dotyczące badań potwierdzamy indywidualnie dla każdego projektu.
-          </p>
-        </div>
-      </header>
-
-      <section className="container mx-auto max-w-6xl px-4 py-16">
+      <section id="zastosowania" className="container mx-auto max-w-6xl px-4 py-16">
         <p className="text-sm font-semibold uppercase tracking-wide text-primary">Zastosowania</p>
         <h2 className="mt-3 max-w-3xl text-3xl font-bold">Gdzie stosuje się posadzki antyelektrostatyczne?</h2>
         <div className="mt-8 grid gap-6 md:grid-cols-3">
@@ -216,7 +187,7 @@ export default function PosadzkiElektrostatycznePage() {
               lokalizację oraz informacje o podłożu. Przeanalizujemy możliwy system
               i przygotujemy indywidualną ofertę.
             </p>
-            <Link href="/kontakt" className="mt-7 inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 font-semibold text-zinc-900 hover:bg-slate-200">
+            <Link href="/zamow?miejsce=firma&wyglad=esd" className="mt-7 inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 font-semibold text-zinc-900 hover:bg-slate-200">
               Wyślij zapytanie techniczne <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

@@ -1,6 +1,6 @@
-import Image from "next/image";
+import ServiceHero from "@/components/service-hero";
 import Link from "next/link";
-import { ArrowRight, Check, ChevronRight, Droplets, Sun, Layers3 } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import ProjectPhoto from "@/components/project-photo";
 import ServiceSectionNav from "@/components/service-section-nav";
 import RelatedSystems from "@/components/related-systems";
@@ -34,40 +34,27 @@ const steps = [
 
 export default function BalconyPage() {
   return (
-    <main className="min-w-0">
-      <section className="brand-surface">
-        <div className="mx-auto grid max-w-7xl items-center gap-6 px-4 py-6 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:py-14">
-          <div>
-            <nav aria-label="Ścieżka nawigacji" className="mb-4 flex items-center gap-2 text-xs text-zinc-600"><Link href="/">Strona główna</Link><ChevronRight className="h-3 w-3" aria-hidden="true"/><span aria-current="page">Balkony i tarasy</span></nav>
-            <p className="brand-eyebrow">Nawierzchnie zewnętrzne</p>
-            <h1 className="mt-3 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">Posadzki żywiczne na balkony i tarasy</h1>
-            <p className="mt-4 max-w-xl text-lg leading-relaxed text-zinc-600">Chroń beton przed wodą i ciesz się estetyczną nawierzchnią bez klasycznych fug. Wykonujemy żywicę na balkonach żelbetowych, prefabrykowanych i z łącznikami Isokorb. Dobieramy system do konstrukcji, podłoża i warunków użytkowania.</p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <Link href="#wykonczenia" className="brand-button rounded-full px-6 py-3.5 text-center font-semibold">Porównaj wykończenia</Link>
-              <Link href="#cena" className="rounded-full border border-zinc-400 px-6 py-3.5 text-center font-semibold hover:bg-white">Sprawdź koszt</Link>
-            </div>
-            <div className="mt-6 flex flex-wrap gap-4 text-sm text-zinc-600">
-              <span className="flex items-center gap-2"><Droplets className="h-4 w-4 text-[#007A3D]"/> Hydroizolacja</span>
-              <span className="flex items-center gap-2"><Sun className="h-4 w-4 text-[#007A3D]"/> Dobór do UV</span>
-              <span className="flex items-center gap-2"><Layers3 className="h-4 w-4 text-[#007A3D]"/> Ocena podłoża</span>
-              <span className="flex items-center gap-2 font-semibold text-zinc-900"><Check className="h-4 w-4 text-[#007A3D]"/> 10 lat gwarancji na systemy balkonowe</span>
-            </div>
-          </div>
-          <figure className="order-first lg:order-none">
-            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-zinc-200 lg:aspect-[4/3]">
-              <Image src={looks[1].src} alt={looks[1].alt} fill priority fetchPriority="high" quality={75} sizes="(min-width: 1280px) 588px, (min-width: 1024px) calc((100vw - 104px) / 2), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)" className="object-cover object-bottom"/>
-            </div>
-            <figcaption className="mt-3 text-sm text-zinc-600">Nasza realizacja · taras w Głogowie Małopolskim</figcaption>
-          </figure>
-        </div>
-      </section>
-      <ServiceSectionNav items={[{"href":"#cena","label":"Cena"},{"href":"#wykonczenia","label":"Wykończenia"},{"href":"#realizacje","label":"Zdjęcia"},{"href":"#problemy","label":"Problemy"},{"href":"#przebieg","label":"Przebieg"},{"href":"#faq","label":"Pytania"},{"href":"#opinie","label":"Opinie"}]} quoteHref="/zamow?miejsce=taras" />
+    <main className="service-page min-w-0">
+      <ServiceHero
+        path="/posadzki-zywiczne-na-balkony" eyebrow="Posadzki żywiczne na balkony i tarasy"
+        title="Więcej czasu na kawę na tarasie"
+        description="Po deszczu chcesz po prostu wystawić krzesła. Sprawdzamy, którędy spływa woda, i dobieramy wykończenie, z którego łatwo zmyjesz pył i ślady po donicach."
+        image={looks[1].src} alt={looks[1].alt} location="Taras · Głogów Małopolski"
+        more={["#wykonczenia", "Wykończenia"]}
+        benefits={[
+          ["Po deszczu", "Sprawdzamy spadek, odpływ i połączenie z progiem drzwi."],
+          ["W pełnym słońcu", "Dobieramy warstwę wierzchnią do nasłonecznienia balkonu."],
+          ["Przed kolejną zimą", "Oceniamy stan izolacji i ustalamy, które miejsca wymagają naprawy."],
+        ]}
+      />
+
+      <ServiceSectionNav items={[{"href":"#cena","label":"Cena"},{"href":"#wykonczenia","label":"Wykończenia"},{"href":"#realizacje","label":"Zdjęcia"},{"href":"#problemy","label":"Problemy"},{"href":"#przebieg","label":"Przebieg"},{"href":"#faq","label":"Pytania"},{"href":"#opinie","label":"Opinie"}]} />
       <section id="cena" className="mx-auto grid max-w-7xl scroll-mt-44 gap-8 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:py-16">
         <div>
           <p className="brand-eyebrow">Cena i zakres</p>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Ile kosztuje posadzka na balkonie lub tarasie?</h2>
           <p className="mt-4 leading-relaxed text-zinc-600">Odnowienie stabilnego betonu i generalny remont z usunięciem płytek oraz naprawą izolacji to różne zakresy prac. Dlatego koszt ustalamy na podstawie stanu powierzchni i potrzebnych warstw, a nie samego metrażu.</p>
-          <Link href="/zamow?miejsce=taras" className="brand-button mt-6 inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold">Wyślij zdjęcia do wyceny <ArrowRight className="h-4 w-4"/></Link>
+          <Link href="/zamow?miejsce=taras" className="brand-button mt-6 inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold">Wyceń posadzkę <ArrowRight className="h-4 w-4"/></Link>
         </div>
         <div className="brand-surface rounded-2xl p-6 sm:p-8">
           <h3 className="text-xl font-semibold">Co wpływa na koszt?</h3>

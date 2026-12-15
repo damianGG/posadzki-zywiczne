@@ -77,7 +77,7 @@ export default function GarageEstimate() {
         <p className="text-sm leading-relaxed text-zinc-600">Jasnoszary RAL 7035, cokół w cenie. VAT i kwotę brutto potwierdzimy w ofercie.</p>
         <Link className="action brand-accent-button mt-5 w-full" href={"/zamow?" + quote}>Wyceń posadzkę <ArrowUpRight /></Link>
       </>}
-      <Link href="/kalkulator?typ=garaz" className="text-link mt-3">Pełny kalkulator garażu <ArrowUpRight /></Link>
+      <Link href={catalog && valid ? "/kalkulator?typ=garaz&metraz=" + encodeURIComponent(area) + "&wyglad=" + look : "/kalkulator?typ=garaz"} className="text-link mt-3">Pełny kalkulator garażu <ArrowUpRight /></Link>
     </section>
   );
 }
