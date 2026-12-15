@@ -1,3 +1,4 @@
+import ServiceHero from "@/components/service-hero";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -21,54 +22,35 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-const highlights = [
-  "Bez fug — jedno przetarcie mopem zastępuje szorowanie szczoteczką każdego tygodnia.",
-  "Wykończenie premium: mat, półmat lub wariant antypoślizgowy — dobieramy do Twojego wnętrza i trybu życia.",
-  "Spójna powierzchnia przez cały dom: kuchnia, salon, łazienka, hol i garaż bez progów i wizualnych podziałów.",
-  "Transparentna wycena: najczęściej około 300 zł/m² za profesjonalny system dopasowany do domu lub mieszkania.",
-];
-
-const stats = [
-  { value: "~300", label: "zł/m² — najczęstszy koszt systemu do domu lub mieszkania" },
-  { value: "0", label: "fug, szczelin i miejsc, w których zbiera się brud" },
-  { value: "1", label: "spójna powierzchnia od salonu, przez kuchnię, po garaż" },
-];
-
 const benefits = [
   {
-    title: "Koniec z szorowania fug — jedną ścierką i gotowe",
-    description:
-      "Brak fug to argument numer jeden, który klienci wymieniają po realizacji. Okruchy z kuchni, włosy, kurz — sprzątasz jednym ruchem mopa, bez klęczenia i szczoteczki. Szczególnie doceniają to rodziny z dziećmi, alergicy i właściciele zwierząt.",
+    title: "Wygodne mycie",
+    description: "Na jednolitej podłodze łatwo zebrać okruchy. Tłuste ślady przy blacie umyjesz środkiem dobranym do wykończenia.",
     icon: Sparkles,
   },
   {
-    title: "Design, który robi wrażenie — od pierwszego wejrzenia",
-    description:
-      "Podłoga nadaje ton całej przestrzeni. Dobieramy kolor, poziom połysku i charakter powierzchni tak, aby idealnie wpisywały się w wnętrza nowoczesne, minimalistyczne, loftowe, japandi i premium — i żeby efekt wyglądał dokładnie tak, jak w projekcie.",
+    title: "Kolor w Twoim świetle",
+    description: "Porównaj próbkę przy oknie i pod wieczorną lampą. Odcień i połysk dobierzemy do mebli oraz światła w pokoju.",
     icon: Home,
   },
   {
-    title: "Inwestujesz raz — i przez lata nie myślisz o wymianie",
-    description:
-      "Dobrze dobrany system żywiczny wytrzymuje codzienne użytkowanie: kuchnię, dzieci, zwierzęta i przesuwane meble. W razie potrzeby powierzchnię można po latach odświeżyć lub zrenowować — bez kucia, hałasu i tygodniowego remontu.",
+    title: "Możliwość odświeżenia",
+    description: "Po latach użytkowania często wystarczy odnowić warstwę wierzchnią. Przed renowacją sprawdzamy stan posadzki.",
     icon: ShieldCheck,
   },
   {
-    title: "Jeden materiał od kuchni po łazienkę — bez progów i podziałów",
-    description:
-      "Koniec z kompromisem: płytki w kuchni, panele w salonie, coś innego w holu. Posadzka żywiczna tworzy jedną spójną, estetyczną przestrzeń w całym domu lub mieszkaniu — i właśnie to klienci opisują jako największą wizualną zmianę.",
+    title: "Spójne wnętrze",
+    description: "Ten sam odcień może połączyć kuchnię, salon i hol. Wcześniej ustalamy przebieg dylatacji i wykończenie przejść.",
     icon: Layers3,
   },
   {
-    title: "Nie ślizga się — wykończenie dobieramy do każdego pomieszczenia",
-    description:
-      "To jedno z pierwszych pytań, które zadają klienci — i słusznie. Do salonu rekomendujemy mat lub półmat, a w łazience i strefie wejściowej stosujemy wariant antypoślizgowy. Bezpieczeństwo użytkowania jest dla nas tak samo ważne jak estetyka.",
+    title: "Faktura na mokre dni",
+    description: "Przy wejściu liczy się przyczepność mokrych butów. W kuchni warto też sprawdzić, jak łatwo zmywa się plamy z wybranej faktury.",
     icon: HeartHandshake,
   },
   {
-    title: "Doskonale współpracuje z ogrzewaniem podłogowym",
-    description:
-      "Jeśli planujesz ogrzewanie podłogowe lub już je masz, posadzka żywiczna jest jednym z najlepszych rozwiązań. Dobieramy system z myślą o konkretnym układzie grzewczym, parametrach technicznych i wymaganiach architekta lub inwestora.",
+    title: "Ciepło pod stopami",
+    description: "Przy ogrzewaniu podłogowym sprawdzamy rodzaj jastrychu i sposób wygrzewania. Do tych warunków dobieramy system żywiczny.",
     icon: TimerReset,
   },
 ];
@@ -196,120 +178,26 @@ const serviceAreas = [
 
 export default function KitchenLivingPage() {
   return (
-    <main className="bg-background text-foreground">
-      <section className="relative overflow-hidden border-b">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(59,130,246,0.16),_transparent_35%),radial-gradient(circle_at_bottom_left,_rgba(15,23,42,0.08),_transparent_35%)]" />
-        <div className="container relative grid gap-12 px-4 py-16 md:px-6 md:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:py-28">
-          <div className="space-y-8">
-            <Badge variant="outline" className="rounded-full px-4 py-1 text-sm">
-              Podłoga żywiczna, kuchnia, salon, cały dom i mieszkanie
-            </Badge>
-            <div className="space-y-5">
-              <h1 className="max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
-                Podłoga żywiczna, która zmienia kuchnię i salon
-                <span className="text-primary"> w przestrzeń, gdzie naprawdę chce się żyć</span>
-              </h1>
-              <p className="max-w-2xl text-lg leading-8 text-muted-foreground">
-                Bez fug, bez kompromisów i bez wybierania między pięknym
-                designem a wygodą w codziennym użytkowaniu. Pokazujemy,
-                dlaczego właściciele domów i mieszkań coraz częściej wybierają
-                posadzkę żywiczną — i jak to wygląda w praktyce, od pierwszej
-                rozmowy po odbiór gotowej realizacji.
-              </p>
-            </div>
+    <main className="service-page min-w-0">
+      <ServiceHero
+        path="/kuchnia-salon" eyebrow="Posadzki żywiczne do domu"
+        title="Jedna podłoga od kuchni po salon"
+        description="Okruchy pod stołem, rozlana kawa, ślady łap przy drzwiach. Bez fug łatwiej po nich posprzątać i wrócić do wspólnego śniadania."
+        image="/mieszkanie.jpg" alt="Jasne wnętrze z jednolitą szarą posadzką"
+        more={["#codziennosc", "Jak się sprawdza"]}
+      />
 
-            <div className="grid gap-3 sm:grid-cols-3">
-              {stats.map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-2xl border bg-background/80 p-4 shadow-sm backdrop-blur"
-                >
-                  <p className="text-2xl font-semibold">{item.value}</p>
-                  <p className="mt-1 text-sm text-muted-foreground">{item.label}</p>
-                </div>
-              ))}
-            </div>
-
-            <ul className="grid gap-3 text-sm text-muted-foreground sm:grid-cols-1">
-              {highlights.map((item) => (
-                <li key={item} className="flex items-start gap-3">
-                  <span className="mt-0.5 rounded-full bg-primary/10 p-1 text-primary">
-                    <Check className="h-4 w-4" />
-                  </span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Button asChild size="lg" className="gap-2">
-                <Link href="/kontakt">
-                  Zapytaj o wycenę
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </Button>
-              <Button asChild variant="outline" size="lg">
-                <Link href="tel:+48507384619">Zadzwoń: +48 507 384 619</Link>
-              </Button>
-            </div>
-          </div>
-
-          <div className="grid gap-4 lg:pl-8">
-            <div className="relative overflow-hidden rounded-[28px] border bg-slate-100 shadow-2xl">
-              <Image
-                src="/mieszkanie.jpg"
-                alt="Posadzka żywiczna w domu i mieszkaniu"
-                width={1200}
-                height={900}
-                className="h-full w-full object-cover"
-                priority
-              />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent p-6 text-white">
-                <p className="text-sm uppercase tracking-[0.2em] text-white/80">
-                  Realizacja
-                </p>
-                <p className="mt-2 max-w-md text-2xl font-medium">
-                  Jedna spójna posadzka — kuchnia, salon, łazienka, bez jednej fugi
-                </p>
-              </div>
-            </div>
-            <div className="grid gap-4 md:grid-cols-2">
-              <div className="rounded-[24px] border bg-card p-6 shadow-sm">
-                <p className="text-sm font-medium text-primary">Co interesuje klientów?</p>
-                <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
-                  <li>Czy posadzka żywiczna naprawdę wytrzyma codzienne użytkowanie przez lata?</li>
-                  <li>Czy w kuchni i salonie nie będzie śliska — szczególnie przy dzieciach?</li>
-                  <li>Czy warto wydać więcej i co dokładnie zyskuję w zamian za tę cenę?</li>
-                </ul>
-              </div>
-              <div className="rounded-[24px] border bg-card p-6 shadow-sm">
-                <p className="text-sm font-medium text-primary">Jak odpowiadamy?</p>
-                <p className="mt-4 text-sm leading-7 text-muted-foreground">
-                  Dobieramy system stworzony pod użytkowanie domowe i wyjaśniamy,
-                  kiedy żywica jest po prostu lepszym wyborem niż płytki, panele
-                  czy mikrocement — a kiedy warto rozważyć inne rozwiązanie.
-                  Żadnego nacisku, tylko rzetelna informacja.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="container px-4 py-16 md:px-6 lg:py-24">
+      <section id="codziennosc" className="container px-4 py-16 md:px-6 lg:py-24">
         <div className="mx-auto max-w-3xl text-center">
           <Badge variant="outline" className="rounded-full px-4 py-1 text-sm">
             Dlaczego to działa we wnętrzach
           </Badge>
           <h2 className="mt-5 text-3xl font-semibold tracking-tight sm:text-4xl">
-            Najpierw kupujesz oczami. Potem odkrywasz, że ta podłoga
-            naprawdę ułatwia codzienne życie.
+            Jak ta podłoga sprawdzi się u Ciebie?
           </h2>
           <p className="mt-4 text-lg leading-8 text-muted-foreground">
-            Klienci mówią to samo: brak fug zmienił ich podejście do
-            sprzątania, efekt premium sprawia, że goście pytają o podłogę, a
-            trwałość daje spokój na lata. To trzy argumenty, które decydują
-            o wyborze żywicy zamiast klasycznych rozwiązań.
+            Kiedy kuchnia łączy się z salonem, podłogę widać i spod stołu, i z kanapy.
+            Warto sprawdzić, jak odbija światło i czy łatwo zmyć z niej ślady po gotowaniu.
           </p>
         </div>
 
@@ -560,8 +448,7 @@ export default function KitchenLivingPage() {
                 Ostatni krok
               </Badge>
               <h2 className="mt-5 text-3xl font-semibold tracking-tight sm:text-4xl">
-                Zrób pierwszy krok — dowiedz się, ile kosztuje posadzka
-                żywiczna w Twoim domu lub mieszkaniu.
+                Ile kosztuje posadzka żywiczna w domu?
               </h2>
               <p className="mt-4 max-w-2xl text-lg leading-8 text-muted-foreground">
                 Najczęściej to około 300 zł/m² — dobry punkt wyjścia, żeby
@@ -593,8 +480,8 @@ export default function KitchenLivingPage() {
               </ul>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 <Button asChild className="gap-2">
-                  <Link href="/kontakt">
-                    Zapytaj o wycenę
+                  <Link href="/zamow?miejsce=dom">
+                    Wyceń posadzkę
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </Button>

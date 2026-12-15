@@ -1,3 +1,4 @@
+import GoogleReviewsSection from "@/components/google-reviews-section";
 import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,7 +9,7 @@ import { getAllRealizacje } from "@/lib/realizacje";
 import { localServicePages } from "@/lib/local-service-pages";
 import { productionHall } from "@/lib/featured-projects";
 import { serviceGroups } from "@/lib/service-navigation";
-import { GOOGLE_MAPS_PROFILE_URL, displayedReviewsAverage, googleReviews } from "@/lib/google-reviews";
+import { displayedReviewsAverage, googleReviews } from "@/lib/google-reviews";
 import { SITE_PHONE } from "@/lib/site-config";
 import { brands } from "@/lib/floor-system-catalog";
 import { getCategoryDisplayName } from "@/lib/realizacje-helpers";
@@ -36,20 +37,6 @@ function Heading({ label, children }: { label: string; children: React.ReactNode
   return <div><p className="brand-eyebrow">{label}</p><h2 className="home-title">{children}</h2></div>;
 }
 
-function ReviewGrid({ reviews }: { reviews: typeof googleReviews }) {
-  return <div className="review-grid">
-    {reviews.map(review => (
-      <figure key={review.id}>
-        <span className="flex gap-1" role="img" aria-label={review.rating + " na 5"}>
-          {Array.from({ length: review.rating }, (_,i) => <Star key={i} size={16} fill="currentColor" aria-hidden="true" />)}
-        </span>
-        {review.content ? <blockquote>{review.content}</blockquote> : <p className="my-6 flex-1">Ocena bez komentarza</p>}
-        <figcaption>{review.author}{review.excerpt ? " · fragment opinii" : ""}</figcaption>
-      </figure>
-    ))}
-  </div>;
-}
-
 export default async function Home() {
   const posts = getLatestBlogPosts(3);
   const portfolio = await getAllRealizacje();
@@ -59,8 +46,6 @@ export default async function Home() {
     projects.find(p => p.category === "balkony-tarasy"), ...projects,
   ].filter(p => p !== undefined))].slice(0, 3);
   const cities = Object.values(localServicePages);
-  const featured = googleReviews.filter(r => r.content && !r.excerpt).slice(0,3);
-  const remaining = googleReviews.filter(r => !featured.includes(r));
   const rating = displayedReviewsAverage.toFixed(1).replace(".", ",");
   return (
     <main className="home">
@@ -126,17 +111,7 @@ export default async function Home() {
         </ol>
       </section>
 
-      <section id="opinie-google" className="home-section site-shell">
-        <div className="home-split">
-          <Heading label="Opinie z Google">Co mówią klienci?</Heading>
-          <a className="text-link" href={GOOGLE_MAPS_PROFILE_URL} target="_blank" rel="noopener noreferrer">Opinie w Google <ArrowUpRight /></a>
-        </div>
-        <ReviewGrid reviews={featured} />
-        {remaining.length > 0 && <details className="review-more">
-          <summary className="text-link">Pozostałe opinie ({remaining.length}) <ChevronDown /></summary>
-          <ReviewGrid reviews={remaining} />
-        </details>}
-      </section>
+      <GoogleReviewsSection />
 
       <section id="producenci" className="home-section site-shell">
         <Heading label="Producenci">Na jakich systemach pracujemy?</Heading>

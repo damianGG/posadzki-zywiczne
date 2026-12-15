@@ -33,10 +33,12 @@ export default function RealizacjeClient({ realizacje, selectedCategory }: Props
   const hasIndustry = realizacje.some(project => industrialProjects.has(project.slug));
 
   return (
-    <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 sm:pt-10">
+    <div className="site-shell pt-10 md:pt-16">
+      <p className="brand-eyebrow mb-4">Posadzki z bliska</p>
       <h1 className="text-3xl font-semibold tracking-tight sm:text-5xl">
         Nasze realizacje <span className="text-zinc-500">({filtered.length})</span>
       </h1>
+      <p className="guide-intro">Wybierz pomieszczenie i zajrzyj do środka. Porównaj wykończenia oraz zobacz, jak przygotowaliśmy podłoże.</p>
       <nav className="mt-5 flex flex-wrap gap-2" aria-label="Filtrowanie realizacji">
         <Button asChild variant={!active ? 'default' : 'outline'} className="h-11 rounded-full px-3">
           <Link href="/realizacje" aria-current={!active ? 'page' : undefined}>Wszystkie</Link>

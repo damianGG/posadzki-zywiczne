@@ -9,7 +9,7 @@ const finishes = [
     src: "/garaz/IMG_1253.JPG",
     alt: "Jasnoszara posadzka z kontrastującymi płatkami w garażu z białą bramą",
     caption: "Płatki i cokoły · zdjęcie z naszej galerii garaży",
-    advantage: "Drobny wzór rozbija jednolity kolor. Gęstość i wielkość płatków możesz dobrać na próbce.",
+    advantage: "Rozsypany piasek i drobny kurz mniej rzucają się w oczy. Gęstość i wielkość płatków możesz dobrać na próbce.",
     limitation: "Same płatki nie określają antypoślizgowości. Fakturę i warstwę zamykającą dobieramy do sposobu użytkowania i mycia.",
   },
   {
@@ -18,7 +18,7 @@ const finishes = [
     src: "/garaz/IMG_0910.JPG",
     alt: "Garaż z jednolitą jasnoszarą posadzką i widocznymi odbiciami światła",
     caption: "Jednolite wykończenie · zdjęcie z naszej galerii garaży",
-    advantage: "Spokojny wygląd bez dekoracyjnego wzoru. Na zdjęciu możesz ocenić odbicia światła i efekt na dużej powierzchni.",
+    advantage: "Gładką powierzchnię łatwo przetrzesz mopem. Jasny, jednolity kolor rozjaśnia garaż.",
     limitation: "Na jednolitej powierzchni łatwiej zauważyć smugi i ślady użytkowania. Gładka posadzka może być śliska na mokro.",
   },
 ];

@@ -13,7 +13,6 @@ import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
 import { Switch } from "@/components/ui/switch"
 import {
-    Calculator,
     Home,
     Palette,
     Wrench,
@@ -438,7 +437,7 @@ function ProgressBar({ currentStep, steps }: ProgressBarProps) {
                     ${currentStep > stepNumber
                                             ? "bg-green-500 border-green-500 text-white"
                                             : currentStep === stepNumber
-                                                ? "bg-blue-500 border-blue-500 text-white"
+                                                ? "bg-emerald-800 border-emerald-800 text-white"
                                                 : "bg-gray-100 border-gray-300 text-gray-500"
                                         }
                   `}
@@ -489,7 +488,7 @@ function ProgressBar({ currentStep, steps }: ProgressBarProps) {
                   flex items-center justify-center w-8 h-8 rounded-full border-2 transition-all duration-500 ease-in-out
                   ${currentStep === totalSteps
                                         ? "bg-green-500 border-green-500 text-white"
-                                        : "bg-blue-500 border-blue-500 text-white"
+                                        : "bg-emerald-800 border-emerald-800 text-white"
                                     }
                 `}
                             >
@@ -508,7 +507,7 @@ function ProgressBar({ currentStep, steps }: ProgressBarProps) {
                 <div className="mt-4">
                     <div className="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
                         <div
-                            className="bg-gradient-to-r from-blue-500 to-green-500 h-2 rounded-full transition-all duration-700 ease-out"
+                            className="bg-gradient-to-r from-emerald-500 to-green-500 h-2 rounded-full transition-all duration-700 ease-out"
                             style={{ width: `${(currentStep / totalSteps) * 100}%` }}
                         />
                     </div>
@@ -530,7 +529,7 @@ function HelpTooltip({ content, children }: HelpTooltipProps) {
                 <TooltipTrigger asChild>
                     <div className="flex items-center gap-2">
                         {children}
-                        <HelpCircle className="h-4 w-4 text-gray-400 hover:text-blue-500 transition-colors cursor-help" />
+                        <HelpCircle className="h-4 w-4 text-gray-400 hover:text-emerald-500 transition-colors cursor-help" />
                     </div>
                 </TooltipTrigger>
                 <TooltipContent side="top" className="max-w-xs">
@@ -1628,35 +1627,24 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
     }
 
     return (
-        <div className="min-h-screen bg-gray-50">
-            {/* Nagłówek */}
-            <div className="bg-white shadow-sm">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4">
-                    <div className="text-center">
-                        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 flex items-center justify-center gap-2 sm:gap-3">
-                            <Calculator className="h-6 w-6 sm:h-8 sm:w-8 text-blue-600" />
-                            <span className="hidden sm:inline">Kalkulator Posadzki Żywicznej</span>
-                            <span className="sm:hidden">Kalkulator Posadzki</span>
-                        </h1>
-                        <p className="text-sm sm:text-base text-gray-600 mt-2">
-                            Oblicz koszt posadzki żywicznej dla swojego pomieszczenia
-                        </p>
-                        <p className="text-sm font-medium text-gray-800 mt-2">{CALCULATOR_PRICE_NOTE}</p>
-                        <p className="text-xs text-gray-600 mt-2">Stawkę VAT i cenę brutto potwierdzamy w indywidualnej ofercie.</p>
-                        <p className="text-xs text-gray-600 mt-2 max-w-3xl mx-auto">{CALCULATOR_WARRANTY_NOTE}</p>
-                    </div>
-                </div>
-            </div>
+        <div className="guide-page min-h-screen bg-[var(--mist)]">
+            <header className="site-shell py-8 md:py-12">
+                <p className="brand-eyebrow mb-3">Orientacyjny koszt wykonania</p>
+                <h1>{presetGarage ? "Kalkulator garażu" : "Kalkulator posadzki żywicznej"}</h1>
+                <p className="guide-intro">{CALCULATOR_PRICE_NOTE}</p>
+                <p className="text-sm text-gray-600 mt-2">Stawkę VAT i cenę brutto potwierdzamy w indywidualnej ofercie.</p>
+                {!presetGarage && <p className="text-sm text-gray-600 mt-2 max-w-3xl">{CALCULATOR_WARRANTY_NOTE}</p>}
+            </header>
 
             {/* Pasek postępu */}
             <ProgressBar currentStep={currentStep} steps={steps} />
 
             {/* Info message if using fallback data */}
             {usingFallbackData && (
-                <div className="bg-blue-50 border-b border-blue-200">
+                <div className="bg-emerald-50 border-b border-emerald-200">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3">
-                        <Alert className="bg-blue-100 border-blue-300">
-                            <AlertDescription className="text-blue-800 text-sm">
+                        <Alert className="bg-emerald-100 border-emerald-300">
+                            <AlertDescription className="text-emerald-800 text-sm">
                                 <strong>Informacja:</strong> Kalkulator korzysta z domyślnych danych. 
                                 Wszystkie funkcje działają poprawnie.
                             </AlertDescription>
@@ -1670,18 +1658,18 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                 <div className="flex flex-col lg:grid lg:grid-cols-12 gap-4 lg:gap-8 min-h-[600px]">
                     {/* Panel opcji - pełna szerokość */}
                     <div className="lg:col-span-12 space-y-4 lg:space-y-6">
-                        {/* Krok 1: Typ pomieszczenia */}
-                        <div
-                            className={`
-                transition-all duration-500 ease-in-out transform
-                ${!rodzajPomieszczeniaJestWybrany ? "scale-105" : "scale-100"}
-              `}
-                        >
+                        {/* Wybrany garaż pozostaje pierwszym, ukończonym krokiem. */}
+                        {presetGarage && rodzajPomieszczenia === "garaz-piwnica" ? (
+                            <div className="flex flex-wrap justify-between gap-3 rounded-2xl bg-white px-5 py-4">
+                                <span className="font-semibold">1. Garaż lub piwnica</span>
+                                <Link className="font-semibold text-emerald-800 underline underline-offset-4" href="/kalkulator">Zmień pomieszczenie</Link>
+                            </div>
+                        ) : (
                             <Card
                                 className={`
                   transition-all duration-500 ease-in-out
                   ${!rodzajPomieszczeniaJestWybrany
-                                        ? "ring-2 ring-blue-500 shadow-lg bg-blue-50/50 border-blue-200"
+                                        ? "ring-2 ring-emerald-500 shadow-lg bg-emerald-50/50 border-emerald-200"
                                         : "bg-white shadow-md border-green-200"
                                     }
                 `}
@@ -1691,17 +1679,17 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                         <div
                                             className={`
                         transition-all duration-300 ease-in-out
-                        ${rodzajPomieszczeniaJestWybrany ? "text-green-500 scale-110" : "text-blue-600"}
+                        ${rodzajPomieszczeniaJestWybrany ? "text-green-500 scale-110" : "text-emerald-800"}
                       `}
                                         >
                                             {rodzajPomieszczeniaJestWybrany ? <CheckCircle className="h-6 w-6" /> : <Home className="h-6 w-6" />}
                                         </div>
-                                        <span className={rodzajPomieszczeniaJestWybrany ? "text-green-700" : "text-blue-700"}>
+                                        <span className={rodzajPomieszczeniaJestWybrany ? "text-green-700" : "text-emerald-700"}>
                                             Krok {stepNumberById.get("room") ?? 1}: Typ pomieszczenia
                                         </span>
                                     </CardTitle>
                                     {!rodzajPomieszczeniaJestWybrany && (
-                                        <CardDescription className="text-blue-600 font-medium animate-pulse">
+                                        <CardDescription className="text-emerald-800 font-medium">
                                             Rozpocznij od wyboru typu pomieszczenia
                                         </CardDescription>
                                     )}
@@ -1714,7 +1702,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                 border rounded-lg p-3 sm:p-4 cursor-pointer transition-all duration-300 ease-in-out
                                 animate-in slide-in-from-left-2
                                 ${rodzajPomieszczenia === pomieszczenie.id
-                                                    ? "border-blue-500 bg-blue-50 ring-2 ring-blue-200 scale-105"
+                                                    ? "border-emerald-500 bg-emerald-50 ring-2 ring-emerald-200"
                                                     : pomieszczenie.dostepny
                                                         ? "border-gray-200 hover:border-gray-300 hover:bg-gray-50 hover:scale-102"
                                                         : "border-gray-200 bg-gray-100 opacity-50 cursor-not-allowed"
@@ -1732,7 +1720,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                                             className={`
                                         w-4 h-4 rounded-full border-2 transition-all duration-300
                                         ${rodzajPomieszczenia === pomieszczenie.id
-                                                                    ? "border-blue-500 bg-blue-500 scale-125"
+                                                                    ? "border-emerald-500 bg-emerald-500 scale-125"
                                                                     : "border-gray-300"
                                                                 }
                                       `}
@@ -1752,14 +1740,14 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                     ))}
                                 </CardContent>
                             </Card>
-                        </div>
+                        )}
 
                         {/* Krok 2: Stan betonu (tylko dla garaż/piwnica) */}
                         {shouldShowConcreteStep && (
                             <div
                                 className={`
                     transition-all duration-700 ease-in-out transform
-                    ${!moznaWybracStanBetonu ? "opacity-50 scale-95" : stanBetonuJestWybrany ? "scale-100" : "scale-105"}
+                    ${!moznaWybracStanBetonu ? "opacity-50 scale-95" : "scale-100"}
                   `}
                             >
                                 <Card
@@ -1769,7 +1757,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                             ? "pointer-events-none bg-gray-50 border-gray-200"
                                             : stanBetonuJestWybrany
                                                 ? "bg-white shadow-md border-green-200"
-                                                : "ring-2 ring-blue-500 shadow-lg bg-blue-50/50 border-blue-200"
+                                                : "ring-2 ring-emerald-500 shadow-lg bg-emerald-50/50 border-emerald-200"
                                         }
                     `}
                                 >
@@ -1781,7 +1769,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                             ${stanBetonuJestWybrany
                                                         ? "text-green-500 scale-110"
                                                         : moznaWybracStanBetonu
-                                                            ? "text-blue-600"
+                                                            ? "text-emerald-800"
                                                             : "text-gray-400"
                                                     }
                           `}
@@ -1793,7 +1781,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                                     stanBetonuJestWybrany
                                                         ? "text-green-700"
                                                         : moznaWybracStanBetonu
-                                                            ? "text-blue-700"
+                                                            ? "text-emerald-700"
                                                             : "text-gray-400"
                                                 }
                                             >
@@ -1801,7 +1789,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                             </span>
                                         </CardTitle>
                                         {moznaWybracStanBetonu && !stanBetonuJestWybrany && (
-                                            <CardDescription className="text-blue-600 font-medium animate-pulse">
+                                            <CardDescription className="text-emerald-800 font-medium">
                                                 Wybierz obecny stan betonu
                                             </CardDescription>
                                         )}
@@ -1814,7 +1802,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                     border rounded-lg p-3 sm:p-4 cursor-pointer transition-all duration-300 ease-in-out
                                     animate-in slide-in-from-left-2
                                     ${stanBetonu === stan.id
-                                                        ? "border-blue-500 bg-blue-50 ring-2 ring-blue-200 scale-105"
+                                                        ? "border-emerald-500 bg-emerald-50 ring-2 ring-emerald-200"
                                                         : "border-gray-200 hover:border-gray-300 hover:bg-gray-50 hover:scale-102"
                                                     }
                                     ${!moznaWybracStanBetonu ? "cursor-not-allowed opacity-50" : ""}
@@ -1836,7 +1824,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                                         className={`
                                         w-4 h-4 rounded-full border-2 transition-all duration-300 flex-shrink-0 ml-3
                                         ${stanBetonu === stan.id
-                                                            ? "border-blue-500 bg-blue-500 scale-125"
+                                                            ? "border-emerald-500 bg-emerald-500 scale-125"
                                                             : "border-gray-300"
                                                         }
                                       `}
@@ -1857,7 +1845,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                         <div
                             className={`
                 transition-all duration-500 ease-in-out transform
-                ${!moznaWybracWymiary ? "opacity-50 scale-95" : !wymiarySaWypelnione ? "scale-105" : "scale-100"}
+                ${!moznaWybracWymiary ? "opacity-50 scale-95" : "scale-100"}
               `}
                         >
                             <Card
@@ -1866,7 +1854,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                   ${!moznaWybracWymiary
                                         ? "pointer-events-none bg-gray-50 border-gray-200"
                                         : !wymiarySaWypelnione
-                                            ? "ring-2 ring-blue-500 shadow-lg bg-blue-50/50 border-blue-200"
+                                            ? "ring-2 ring-emerald-500 shadow-lg bg-emerald-50/50 border-emerald-200"
                                             : "bg-white shadow-md border-green-200"
                                     }
                 `}
@@ -1876,12 +1864,12 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                         <div
                                             className={`
                         transition-all duration-300 ease-in-out
-                        ${wymiarySaWypelnione ? "text-green-500 scale-110" : moznaWybracWymiary ? "text-blue-600" : "text-gray-400"}
+                        ${wymiarySaWypelnione ? "text-green-500 scale-110" : moznaWybracWymiary ? "text-emerald-800" : "text-gray-400"}
                       `}
                                         >
                                             {wymiarySaWypelnione ? <CheckCircle className="h-6 w-6" /> : <Home className="h-6 w-6" />}
                                         </div>
-                                        <span className={wymiarySaWypelnione ? "text-green-700" : moznaWybracWymiary ? "text-blue-700" : "text-gray-400"}>
+                                        <span className={wymiarySaWypelnione ? "text-green-700" : moznaWybracWymiary ? "text-emerald-700" : "text-gray-400"}>
                                             Krok {stepNumberById.get("dimensions") ?? 2}: Wymiary pomieszczenia
                                         </span>
                                     </CardTitle>
@@ -1891,7 +1879,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                         </CardDescription>
                                     )}
                                     {moznaWybracWymiary && !wymiarySaWypelnione && (
-                                        <CardDescription className="text-blue-600 font-medium animate-pulse">
+                                        <CardDescription className="text-emerald-800 font-medium">
                                             Wprowadź wymiary pomieszczenia
                                         </CardDescription>
                                     )}
@@ -1901,13 +1889,13 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between p-3 bg-gray-50 rounded-lg gap-2">
                                         <div className="flex items-center gap-2">
                                             <ToggleLeft
-                                                className={`h-5 w-5 ${trybWymiarow === "wymiary" ? "text-blue-600" : "text-gray-400"}`}
+                                                className={`h-5 w-5 ${trybWymiarow === "wymiary" ? "text-emerald-800" : "text-gray-400"}`}
                                             />
                                             <span className="text-sm font-medium">Sposób wprowadzania:</span>
                                         </div>
                                         <div className="flex items-center gap-3">
                                             <span
-                                                className={`text-sm ${trybWymiarow === "wymiary" ? "font-medium text-blue-600" : "text-gray-500"}`}
+                                                className={`text-sm ${trybWymiarow === "wymiary" ? "font-medium text-emerald-800" : "text-gray-500"}`}
                                             >
                                                 Wymiary
                                             </span>
@@ -1919,12 +1907,12 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                                 }}
                                             />
                                             <span
-                                                className={`text-sm ${trybWymiarow === "powierzchnia" ? "font-medium text-blue-600" : "text-gray-500"}`}
+                                                className={`text-sm ${trybWymiarow === "powierzchnia" ? "font-medium text-emerald-800" : "text-gray-500"}`}
                                             >
                                                 m²
                                             </span>
                                             <ToggleRight
-                                                className={`h-5 w-5 ${trybWymiarow === "powierzchnia" ? "text-blue-600" : "text-gray-400"}`}
+                                                className={`h-5 w-5 ${trybWymiarow === "powierzchnia" ? "text-emerald-800" : "text-gray-400"}`}
                                             />
                                         </div>
                                     </div>
@@ -2046,7 +2034,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                         <div
                             className={`
                 transition-all duration-700 ease-in-out transform
-                ${!moznaWybracRodzajPowierzchni ? "opacity-50 scale-95" : rodzajPowierzchniJestWybrany ? "scale-100" : "scale-105"}
+                ${!moznaWybracRodzajPowierzchni ? "opacity-50 scale-95" : "scale-100"}
               `}
                         >
                             <Card
@@ -2056,7 +2044,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                         ? "pointer-events-none bg-gray-50 border-gray-200"
                                         : rodzajPowierzchniJestWybrany
                                             ? "bg-white shadow-md border-green-200"
-                                            : "ring-2 ring-blue-500 shadow-lg bg-blue-50/50 border-blue-200"
+                                            : "ring-2 ring-emerald-500 shadow-lg bg-emerald-50/50 border-emerald-200"
                                     }
                 `}
                             >
@@ -2068,7 +2056,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                         ${rodzajPowierzchniJestWybrany
                                                     ? "text-green-500 scale-110"
                                                     : moznaWybracRodzajPowierzchni
-                                                        ? "text-blue-600"
+                                                        ? "text-emerald-800"
                                                         : "text-gray-400"
                                                 }
                       `}
@@ -2084,7 +2072,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                                 rodzajPowierzchniJestWybrany
                                                     ? "text-green-700"
                                                     : moznaWybracRodzajPowierzchni
-                                                        ? "text-blue-700"
+                                                        ? "text-emerald-700"
                                                         : "text-gray-400"
                                             }
                                         >
@@ -2097,7 +2085,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                         </CardDescription>
                                     )}
                                     {moznaWybracRodzajPowierzchni && !rodzajPowierzchniJestWybrany && (
-                                        <CardDescription className="text-blue-600 font-medium animate-pulse">
+                                        <CardDescription className="text-emerald-800 font-medium">
                                             Wybierz rodzaj powierzchni posadzki
                                         </CardDescription>
                                     )}
@@ -2113,7 +2101,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                 border rounded-lg p-3 sm:p-4 cursor-pointer transition-all duration-300 ease-in-out
                                 animate-in slide-in-from-left-2
                                 ${wybranyRodzajPowierzchni === rodzaj.id
-                                                                    ? "border-blue-500 bg-blue-50 ring-2 ring-blue-200 scale-105"
+                                                                    ? "border-emerald-500 bg-emerald-50 ring-2 ring-emerald-200"
                                                                     : "border-gray-200 hover:border-gray-300 hover:bg-gray-50 hover:scale-102"
                                                                 }
                                 ${!moznaWybracRodzajPowierzchni ? "cursor-not-allowed opacity-50" : ""}
@@ -2138,7 +2126,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                                                             className={`
                                         w-4 h-4 rounded-full border-2 transition-all duration-300
                                         ${wybranyRodzajPowierzchni === rodzaj.id
-                                                                                    ? "border-blue-500 bg-blue-500 scale-125"
+                                                                                    ? "border-emerald-500 bg-emerald-500 scale-125"
                                                                                     : "border-gray-300"
                                                                                 }
                                       `}
@@ -2160,7 +2148,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                                             <ul className="text-xs text-gray-600 space-y-1">
                                                                 {(rodzaj.wlasciwosci || []).map((wlasciwosc, idx) => (
                                                                     <li key={idx} className="flex items-center gap-1">
-                                                                        <span className="w-1 h-1 bg-blue-500 rounded-full"></span>
+                                                                        <span className="w-1 h-1 bg-emerald-500 rounded-full"></span>
                                                                         {wlasciwosc}
                                                                     </li>
                                                                 ))}
@@ -2180,7 +2168,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                             <div
                                 className={`
                 transition-all duration-700 ease-in-out transform
-                ${!moznaWybracKolor ? "opacity-50 scale-95" : kolorJestWybrany ? "scale-100" : "scale-105"}
+                ${!moznaWybracKolor ? "opacity-50 scale-95" : "scale-100"}
               `}
                             >
                                 <Card
@@ -2190,7 +2178,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                             ? "pointer-events-none bg-gray-50 border-gray-200"
                                             : kolorJestWybrany
                                                 ? "bg-white shadow-md border-green-200"
-                                                : "ring-2 ring-blue-500 shadow-lg bg-blue-50/50 border-blue-200"
+                                                : "ring-2 ring-emerald-500 shadow-lg bg-emerald-50/50 border-emerald-200"
                                         }
                 `}
                                 >
@@ -2202,7 +2190,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                         ${kolorJestWybrany
                                                         ? "text-green-500 scale-110"
                                                         : moznaWybracKolor
-                                                            ? "text-blue-600"
+                                                            ? "text-emerald-800"
                                                             : "text-gray-400"
                                                     }
                       `}
@@ -2211,7 +2199,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                             </div>
                                             <span
                                                 className={
-                                                    kolorJestWybrany ? "text-green-700" : moznaWybracKolor ? "text-blue-700" : "text-gray-400"
+                                                    kolorJestWybrany ? "text-green-700" : moznaWybracKolor ? "text-emerald-700" : "text-gray-400"
                                                 }
                                             >
                                                 Krok {stepNumberById.get("color") ?? 4}: Wybór koloru RAL
@@ -2223,7 +2211,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                             </CardDescription>
                                         )}
                                         {moznaWybracKolor && !kolorJestWybrany && (
-                                            <CardDescription className="text-blue-600 font-medium animate-pulse">
+                                            <CardDescription className="text-emerald-800 font-medium">
                                                 Wybierz kolor posadzki żywicznej
                                             </CardDescription>
                                         )}
@@ -2239,7 +2227,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                 border rounded-lg p-3 cursor-pointer transition-all duration-300 ease-in-out
                                 animate-in slide-in-from-left-2
                                 ${wybranyKolor === kolor.id
-                                                                        ? "border-blue-500 bg-blue-50 ring-2 ring-blue-200 scale-105"
+                                                                        ? "border-emerald-500 bg-emerald-50 ring-2 ring-emerald-200"
                                                                         : "border-gray-200 hover:border-gray-300 hover:bg-gray-50 hover:scale-102"
                                                                     }
                                 ${!moznaWybracKolor ? "cursor-not-allowed opacity-50" : ""}
@@ -2268,7 +2256,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                                                             className={`
                                       w-4 h-4 rounded-full border-2 transition-all duration-300
                                       ${wybranyKolor === kolor.id
-                                                                                    ? "border-blue-500 bg-blue-500 scale-125"
+                                                                                    ? "border-emerald-500 bg-emerald-500 scale-125"
                                                                                     : "border-gray-300"
                                                                                 }
                                     `}
@@ -2315,10 +2303,10 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                     <CardHeader className="pb-3 sm:pb-4">
                                         <CardTitle className="flex items-center gap-2 sm:gap-3 text-base sm:text-lg">
                                             <Wrench
-                                                className={`h-6 w-6 transition-colors duration-300 ${moznaWybracDodatki ? "text-blue-600" : "text-gray-400"
+                                                className={`h-6 w-6 transition-colors duration-300 ${moznaWybracDodatki ? "text-emerald-800" : "text-gray-400"
                                                     }`}
                                             />
-                                            <span className={moznaWybracDodatki ? "text-blue-700" : "text-gray-400"}>
+                                            <span className={moznaWybracDodatki ? "text-emerald-700" : "text-gray-400"}>
                                                 Krok {stepNumberById.get("services") ?? 5}: Dodatkowe usługi
                                             </span>
                                         </CardTitle>
@@ -2329,7 +2317,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                             </CardDescription>
                                         )}
                                         {moznaWybracDodatki && (
-                                            <CardDescription className="text-blue-600 font-medium">
+                                            <CardDescription className="text-emerald-800 font-medium">
                                                 Wybierz dodatkowe usługi (opcjonalne)
                                             </CardDescription>
                                         )}
@@ -2349,7 +2337,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                                                         className={`
                                     flex flex-col sm:flex-row sm:items-start gap-3 p-3 rounded-lg border transition-all duration-300
                                     animate-in slide-in-from-right-2
-                                    ${dodatek.obowiazkowy ? "bg-blue-50 border-blue-200" : "border-gray-200"}
+                                    ${dodatek.obowiazkowy ? "bg-emerald-50 border-emerald-200" : "border-gray-200"}
                                     ${moznaWybracDodatki ? "hover:bg-gray-50" : ""}
                                   `}
                                                                         style={{ animationDelay: `${index * 50}ms` }}
@@ -2376,16 +2364,16 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                                                                     />
                                                                                     <Label
                                                                                         htmlFor={dodatek.id}
-                                                                                        className={`text-sm font-medium transition-colors duration-300 ${!moznaWybracDodatki ? "text-gray-400" : dodatek.obowiazkowy ? "text-blue-700" : "cursor-pointer"
+                                                                                        className={`text-sm font-medium transition-colors duration-300 ${!moznaWybracDodatki ? "text-gray-400" : dodatek.obowiazkowy ? "text-emerald-700" : "cursor-pointer"
                                                                                             }`}
                                                                                     >
                                                                                         {dodatek.nazwa}
                                                                                         {dodatek.obowiazkowy && (
-                                                                                            <span className="ml-2 text-xs text-blue-600 font-semibold">(Obowiązkowe)</span>
+                                                                                            <span className="ml-2 text-xs text-emerald-800 font-semibold">(Obowiązkowe)</span>
                                                                                         )}
                                                                                     </Label>
                                                                                 </div>
-                                                                                <HelpCircle className="h-4 w-4 text-gray-400 hover:text-blue-500 transition-colors flex-shrink-0" />
+                                                                                <HelpCircle className="h-4 w-4 text-gray-400 hover:text-emerald-500 transition-colors flex-shrink-0" />
                                                                             </div>
                                                                             <p className="text-xs text-gray-600 mt-1 sm:ml-6">{dodatek.opis}</p>
                                                                             <span
@@ -2393,7 +2381,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                                                                     }`}
                                                                             >
                                                                                 {dodatek.wCeniePosadzki ? (
-                                                                                    <span className="text-blue-600 italic">w cenie posadzki</span>
+                                                                                    <span className="text-emerald-800 italic">w cenie posadzki</span>
                                                                                 ) : (
                                                                                     <>
                                                                                         {dodatek.cenaZaM2 && `${dodatek.cenaZaM2} zł netto/m²`}
@@ -2409,7 +2397,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                                                     <p className="text-sm font-medium">{dodatek.nazwa}</p>
                                                                     <p className="text-xs text-gray-600 mt-1">{dodatek.opis}</p>
                                                                     {dodatek.obowiazkowy && (
-                                                                        <p className="text-xs text-blue-600 mt-1 font-semibold">Ta usługa jest obowiązkowa</p>
+                                                                        <p className="text-xs text-emerald-800 mt-1 font-semibold">Ta usługa jest obowiązkowa</p>
                                                                     )}
                                                                 </TooltipContent>
                                                             </Tooltip>
@@ -2528,11 +2516,11 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                         <Button
                                             onClick={() => generujPDF(true)}
                                             disabled={isSendingEmail || !userEmail}
-                                            className="flex-1 bg-blue-600 hover:bg-blue-700 transition-all duration-300 hover:scale-105 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base py-2 sm:py-3"
+                                            className="flex-1 bg-emerald-600 hover:bg-emerald-700 transition-all duration-300 hover:scale-105 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base py-2 sm:py-3"
                                         >
                                             {isSendingEmail ? (
                                                 <>
-                                                    <Mail className="h-4 w-4 mr-2 animate-pulse" />
+                                                    <Mail className="h-4 w-4 mr-2" />
                                                     Wysyłanie...
                                                 </>
                                             ) : (
@@ -2598,7 +2586,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                             <Card className="transition-all duration-500 ease-in-out">
                                 <CardHeader className="pb-3 sm:pb-4">
                                     <CardTitle className="text-lg sm:text-xl">Podgląd wybranej posadzki</CardTitle>
-                                    <CardDescription className="text-base sm:text-lg font-medium text-blue-600 animate-in fade-in duration-500">
+                                    <CardDescription className="text-base sm:text-lg font-medium text-emerald-800 animate-in fade-in duration-500">
                                         {wybranyRodzajPowierzchniObj.nazwa} - {wybranyKolorObj.nazwa}
                                     </CardDescription>
                                 </CardHeader>
@@ -2618,7 +2606,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                                 <div>
                                                     <span className="font-medium text-gray-700">Rodzaj powierzchni:</span>
                                                     <p className="text-sm font-bold text-gray-900">{wybranyRodzajPowierzchniObj.nazwa}</p>
-                                                    <p className="text-base sm:text-lg font-bold text-blue-600">
+                                                    <p className="text-base sm:text-lg font-bold text-emerald-800">
                                                         {wybranyRodzajPowierzchniObj.cenaZaM2} zł netto/m²
                                                     </p>
                                                 </div>
@@ -2652,7 +2640,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                                     <span className="font-medium text-gray-700 text-sm">Właściwości powierzchni:</span>
                                                     <div className="flex flex-wrap gap-1 sm:gap-2 mt-2">
                                                         {(wybranyRodzajPowierzchniObj.wlasciwosci || []).map((wlasciwosc, idx) => (
-                                                            <span key={idx} className="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">
+                                                            <span key={idx} className="px-2 py-1 bg-emerald-100 text-emerald-800 text-xs rounded-full">
                                                                 {wlasciwosc}
                                                             </span>
                                                         ))}
@@ -2746,7 +2734,7 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                                         onClick={() => generujPDF(true)}
                                         disabled={isSendingEmail || !userEmail}
                                         size="sm"
-                                        className="flex-1 bg-blue-600 hover:bg-blue-700 disabled:opacity-50"
+                                        className="flex-1 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50"
                                     >
                                         {isSendingEmail ? (
                                             <>

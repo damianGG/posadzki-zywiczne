@@ -47,7 +47,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
   if (!Number.isFinite(page) || page > totalPages) notFound()
 
   return (
-    <main>
+    <main className="guide-page">
       <AllBlogPosts posts={posts} initialPage={page} />
     </main>
   )

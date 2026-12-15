@@ -6,7 +6,6 @@ import { Metadata } from 'next';
 import { SITE_URL, absoluteUrl } from '@/lib/site-config';
 import { isProjectInCity, localServicePages } from '@/lib/local-service-pages';
 import { Badge } from '@/components/ui/badge';
-import { Contact1 } from '@/blocks/contact/contact1';
 import { CTA2 } from '@/blocks/cta/cta2';
 import RealizationTechnology from "@/components/realization-technology";
 import { ImageGallery } from '@/components/ui/image-gallery';
@@ -101,16 +100,16 @@ export default async function RealizacjaDetailPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
 
-      <div className="w-full">
+      <div className="guide-page w-full">
         {/* Breadcrumbs */}
         <div className="w-full bg-gray-50 py-4">
           <div className="container mx-auto px-4">
             <nav className="flex items-center gap-2 text-sm text-gray-600">
-              <Link href="/" className="hover:text-blue-600">
+              <Link href="/" className="hover:text-emerald-600">
                 Strona główna
               </Link>
               <span>/</span>
-              <Link href="/realizacje" className="hover:text-blue-600">
+              <Link href="/realizacje" className="hover:text-emerald-600">
                 Realizacje
               </Link>
               <span>/</span>
@@ -348,7 +347,7 @@ export default async function RealizacjaDetailPage({ params }: Props) {
 
               {/* Client Testimonial */}
               {realizacja.clientTestimonial && (
-                <div className="bg-blue-50 p-8 rounded-lg border-l-4 border-blue-600 mb-12">
+                <div className="bg-emerald-50 p-8 rounded-lg border-l-4 border-emerald-600 mb-12">
                   <h2 className="text-2xl font-bold mb-4">Opinia klienta</h2>
                   <p className="text-lg text-gray-700 italic mb-4">
                     &ldquo;{realizacja.clientTestimonial.content}&rdquo;
@@ -390,7 +389,7 @@ export default async function RealizacjaDetailPage({ params }: Props) {
                           />
                         </div>
                         <div className="p-4">
-                          <h3 className="font-semibold mb-2 group-hover:text-blue-600 transition-colors line-clamp-2">
+                          <h3 className="font-semibold mb-2 group-hover:text-emerald-600 transition-colors line-clamp-2">
                             {related.title}
                           </h3>
                           <p className="text-sm text-gray-600">
@@ -405,7 +404,7 @@ export default async function RealizacjaDetailPage({ params }: Props) {
                 <div className="text-center mt-8">
                   <Link
                     href="/realizacje"
-                    className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-700 font-semibold"
+                    className="inline-flex items-center gap-2 text-emerald-600 hover:text-emerald-700 font-semibold"
                   >
                     Zobacz wszystkie realizacje
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -420,9 +419,6 @@ export default async function RealizacjaDetailPage({ params }: Props) {
 
         {/* CTA */}
         <CTA2 />
-        
-        {/* Contact */}
-        <Contact1 />
       </div>
     </>
   );

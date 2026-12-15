@@ -1,5 +1,4 @@
 import { getAllRealizacje } from '@/lib/realizacje';
-import { Contact1 } from '@/blocks/contact/contact1';
 import { CTA2 } from '@/blocks/cta/cta2';
 import { Metadata } from 'next';
 import { absoluteUrl } from '@/lib/site-config';
@@ -73,24 +72,13 @@ export default async function GaleriaPage() {
   });
 
   return (
-    <div className="w-full">
-      {/* Hero Section */}
-      <section className="w-full py-20 lg:py-32 bg-gradient-to-b from-gray-50 to-white">
-        <div className="container mx-auto px-4">
-          <div className="text-center max-w-3xl mx-auto">
-            <h1 className="text-4xl lg:text-5xl font-bold tracking-tight mb-6">
-              Galeria Zdjęć Posadzek Żywicznych
-            </h1>
-            <p className="text-xl text-gray-600 mb-8">
-              Kompletna kolekcja zdjęć z naszych realizacji. 
-              Zobacz wszystkie projekty posadzek żywicznych w jednym miejscu.
-            </p>
-            <p className="text-lg text-gray-500">
-              {allImages.length} zdjęć z {allRealizacje.length} realizacji
-            </p>
-          </div>
-        </div>
-      </section>
+    <div className="guide-page w-full">
+      <header className="site-shell py-10 md:py-16">
+        <p className="brand-eyebrow mb-4">Nasze realizacje</p>
+        <h1>Galeria posadzek żywicznych</h1>
+        <p className="guide-intro">Zobacz, jak kolor i faktura zmieniają się w świetle. Przyjrzyj się narożnikom, progom i połączeniom ze ścianą.</p>
+        <p className="mt-5 font-semibold">{allImages.length} zdjęć · {allRealizacje.length} realizacji</p>
+      </header>
 
       {/* Client-side gallery component */}
       <Suspense fallback={<div className="w-full py-8 text-center">Ładowanie galerii...</div>}>
@@ -99,9 +87,6 @@ export default async function GaleriaPage() {
 
       {/* CTA Section */}
       <CTA2 />
-      
-      {/* Contact Section */}
-      <Contact1 />
     </div>
   );
 }

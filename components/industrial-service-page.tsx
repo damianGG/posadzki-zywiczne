@@ -1,28 +1,42 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import ServiceHero from "@/components/service-hero";
+import { quoteFor } from "@/lib/quote-links";
+import { SITE_EMAIL, SITE_PHONE } from "@/lib/site-config";
 import { serviceGroups } from "@/lib/service-navigation";
 import RelatedSystems from "@/components/related-systems";
 import { industrialServices } from "@/lib/industrial-services";
+
+const applications = {
+  "hale-magazyny": {
+    image: "/hala-wegrzce.webp", alt: "Jasnoszara posadzka w hali w Węgrzcach",
+    location: "Hala · Węgrzce koło Krakowa",
+    description: "Chcesz wiedzieć, kiedy znów wjadą wózki. Ustalamy etapy prac i czas utwardzania, a fakturę posadzki dobieramy do ruchu i sposobu mycia hali.",
+  },
+  parkingi: {
+    image: "/garaz/garaz-hala.png", alt: "Samochód na jasnej posadzce w hali",
+    description: "Zimą na parking trafia sól i błoto. Dobieramy fakturę do mycia maszynowego i ruchu na rampach. Wspólnie planujemy, kiedy można otwierać kolejne strefy.",
+  },
+  gastronomia: {
+    image: "/gastronomia.jpg", alt: "Jasna podłoga w kuchni przemysłowej",
+    description: "Pod koniec zmiany liczy się każda minuta. Planujemy cokoły, spadki i okolice wpustów tak, żeby ekipie łatwiej było domyć również trudno dostępne miejsca.",
+  },
+  "pomieszczenia-czyste": {
+    image: "/produkcja.jpg", alt: "Przykładowa przestrzeń produkcyjna",
+    description: "Zaczynamy od procedur mycia i listy używanych preparatów. Uzgadniamy detale przy ścianach i przejściach, żeby ułatwić zespołowi codzienną dezynfekcję.",
+  },
+};
 
 export default function IndustrialServicePage({ slug }: { slug: keyof typeof industrialServices }) {
   const page = industrialServices[slug];
   const services = serviceGroups.flatMap(group => [...group.items]);
   return (
-    <main>
-      <section className="border-b bg-muted/30">
-        <div className="container mx-auto max-w-5xl py-12 md:py-20">
-          <nav aria-label="Okruszki" className="mb-8 text-sm text-muted-foreground"><Link href="/" className="hover:underline">Strona główna</Link><span aria-hidden="true"> / </span><span aria-current="page">{page.title}</span></nav>
-          <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted-foreground">Firma i przemysł</p>
-          <h1 className="max-w-4xl text-4xl font-semibold tracking-tight md:text-5xl">{page.title}</h1>
-          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">{page.intro}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild><Link href="/kontakt">Prześlij dane do wyceny</Link></Button>
-            <Button asChild variant="outline"><a href="tel:+48507384619">Zadzwoń: 507 384 619</a></Button>
-          </div>
-          <p className="mt-4 text-sm text-muted-foreground">Masz wskazany system? Prześlij jego nazwę i specyfikację projektu na <a className="underline" href="mailto:biuro@posadzkizywiczne.com">biuro@posadzkizywiczne.com</a>.</p>
-        </div>
-      </section>
-      <div className="container mx-auto max-w-5xl py-12">
+    <main className="service-page">
+      <ServiceHero path={"/" + slug} eyebrow="Firma i przemysł" title={page.title}
+        {...applications[slug]} more={["#zakres", "Zakres prac"]} />
+      <div id="zakres" className="site-shell home-section">
+        <p className="brand-eyebrow">Przed rozpoczęciem prac</p>
+        <h2 className="home-title">Co ustalimy wspólnie?</h2>
+        <p className="guide-intro mb-10">{page.intro}</p>
         <div className="grid gap-8 md:grid-cols-2">{page.sections.map(([title, text]) => (
           <section key={title} className="rounded-xl border p-6"><h2 className="text-2xl font-semibold">{title}</h2><p className="mt-4 leading-relaxed text-muted-foreground">{text}</p></section>
         ))}</div>
@@ -41,6 +55,17 @@ export default function IndustrialServicePage({ slug }: { slug: keyof typeof ind
           <div className="mt-4 flex flex-wrap gap-3">{page.related.map(href => <Link key={href} href={href} className="rounded-lg border px-4 py-3 hover:bg-muted">{services.find(service => service.href === href)?.title}</Link>)}</div>
         </section>
       </div>
+      <section className="cost-band">
+        <div className="site-shell home-section">
+          <p className="brand-eyebrow">Plan realizacji</p>
+          <h2 className="home-title">Kiedy obiekt ma wrócić do pracy?</h2>
+          <p className="max-w-2xl leading-relaxed">Podaj termin, metraż i lokalizację. Specyfikację projektu możesz przesłać na <a className="underline" href={"mailto:" + SITE_EMAIL}>{SITE_EMAIL}</a>.</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link className="action brand-accent-button" href={quoteFor("/" + slug)}>Wyceń posadzkę</Link>
+            <a className="action hero-secondary" href={"tel:" + SITE_PHONE}>Zadzwoń 507 384 619</a>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

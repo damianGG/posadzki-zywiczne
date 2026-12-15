@@ -26,7 +26,7 @@ export default async function MaterialPage({ params }: Props) {
   if (!material) notFound();
   const related = catalogSystems.filter(system => system.exampleMaterialIds.includes(material.id));
   return (
-    <main className="mx-auto max-w-4xl px-4 py-12">
+    <main className="guide-page mx-auto max-w-4xl px-4 py-12">
       <nav aria-label="Ścieżka nawigacji" className="mb-7 text-sm text-muted-foreground">
         <Link href="/" className="hover:underline">Strona główna</Link> / <Link href="/systemy" className="hover:underline">Systemy</Link> / {material.name}
       </nav>

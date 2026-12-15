@@ -13,7 +13,7 @@ const brandIds: BrandId[] = ["sika", "flowcrete", "sto", "sicon"];
 export default function SystemsIndexPage() {
   const epovio = getCatalogSystem("epovio-garaz");
   return (
-    <main className="mx-auto max-w-6xl px-4 py-12 md:py-16">
+    <main className="guide-page mx-auto max-w-6xl px-4 py-12 md:py-16">
       <nav aria-label="Ścieżka nawigacji" className="mb-7 text-sm text-muted-foreground">
         <Link href="/" className="hover:underline">Strona główna</Link> / Systemy
       </nav>

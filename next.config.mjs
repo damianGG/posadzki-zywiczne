@@ -27,6 +27,7 @@ const nextConfig = {
             permanent: true,
         })) : [];
         return [
+            { source: '/garze', destination: '/garaze', permanent: true },
             {
                 source: '/blog/posadzki-zywiczne-sokolow-glogów-rzeszow-okolice',
                 destination: '/blog/posadzki-zywiczne-sokolow-glogow-rzeszow-okolice',

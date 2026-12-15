@@ -74,7 +74,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     const allPosts = getAllBlogPosts()
 
     return (
-        <main>
+        <main className="guide-page">
             <BlogArticleDynamic post={post} allPosts={allPosts} />
         </main>
     )

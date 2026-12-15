@@ -1,7 +1,9 @@
 import Image from "next/image";
+import ServiceHero from "@/components/service-hero";
+import GarageEstimate from "@/components/garage-estimate";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, Check, ChevronRight, Images, Ruler, ShieldCheck } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { absoluteUrl } from "@/lib/site-config";
 import { getRealizacjeByCategory } from "@/lib/realizacje";
 import GarageFinishPicker from "./components/garage-finish-picker";
@@ -27,6 +29,14 @@ export const metadata: Metadata = {
 export const revalidate = 300;
 
 const faqs = [
+  {
+    q: "Jak umyć garaż po zimie?",
+    a: "Najpierw odkurz lub zamieć piasek, żeby nie rysował powierzchni. Zmyj sól wilgotnym mopem i zbierz brudną wodę. Do trudniejszych zabrudzeń dobierz preparat zgodny z zaleceniami dla Twojej warstwy wykończeniowej.",
+  },
+  {
+    q: "Czy trzeba wymieniać całą posadzkę, gdy z czasem się zmatowi?",
+    a: "Jeśli pozostałe warstwy są w dobrym stanie, często można odnowić samo wykończenie. Przy pęknięciach lub odspojeniach trzeba najpierw sprawdzić podłoże. Zakres i czas gwarancji znajdziesz w ofercie.",
+  },
   {
     q: "Czy zdjęcie potwierdza odporność i antypoślizgowość?",
     a: "Zdjęcie pokazuje wygląd i widoczne detale. Nie potwierdza wilgotności betonu, przyczepności, grubości warstw ani klasy antypoślizgowości. Te wymagania ustalamy na podstawie oceny podłoża, doboru systemu i jego dokumentacji.",
@@ -73,83 +83,38 @@ export default async function GaragePage() {
   ];
 
   return (
-    <main className="min-w-0">
-      {/* Hero — authentic client project, not a stock image. */}
-      <section className="brand-surface">
-        <div className="mx-auto grid max-w-7xl items-center gap-5 px-4 pb-8 pt-5 sm:px-6 md:py-16 lg:grid-cols-[0.88fr_1.12fr] lg:gap-14 lg:py-20">
-          <div className="max-w-xl">
-            <nav aria-label="Ścieżka nawigacji" className="mb-3 flex items-center gap-2 text-xs text-zinc-500">
-              <Link href="/" className="hover:text-zinc-900">Strona główna</Link>
-              <ChevronRight className="h-3 w-3" aria-hidden="true" />
-              <span aria-current="page">Posadzki do garażu</span>
-            </nav>
-            <p className="brand-eyebrow">Posadzki żywiczne do garaży</p>
-            <h1 className="mt-2 text-3xl font-semibold leading-[1.08] tracking-tight text-zinc-950 sm:text-5xl xl:text-6xl">
-              Posadzka do garażu, którą możesz obejrzeć z bliska.
-            </h1>
-            <p className="mt-3 max-w-lg text-base leading-relaxed text-zinc-600 sm:text-lg">
-              Piękne, trwałe posadzki żywiczne dopasowane do Twojego garażu. Zobacz wykonane przez nas realizacje, wybierz kolor i strukturę, a następnie poznaj orientacyjny koszt.
-            </p>
-            <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-              <Link href="/kalkulator?typ=garaz" className="inline-flex items-center justify-center gap-2 rounded-full brand-button px-6 py-3.5 text-sm font-semibold">
-                Sprawdź cenę garażu <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link href="#wykonczenia" className="inline-flex items-center justify-center gap-2 rounded-full border border-zinc-300 px-6 py-3.5 text-sm font-semibold text-zinc-900 transition-colors hover:border-zinc-900">
-                Porównaj wykończenia <Images className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-zinc-600">
-              <span className="inline-flex items-center gap-2"><Check className="h-4 w-4 text-zinc-900" /> Prace z cokołami</span>
-              <span className="inline-flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-zinc-900" /> Gwarancja zgodnie z ofertą</span>
-              <span className="inline-flex items-center gap-2"><Ruler className="h-4 w-4 text-zinc-900" /> Dobór do podłoża</span>
-            </div>
-          </div>
-          <figure className="order-first lg:order-none">
-            <div className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-zinc-100 lg:aspect-[4/3]">
-              <Image src={heroImage} alt="Posadzka żywiczna z płatkami dekoracyjnymi RAL 7035 w garażu 30 m² w Sędziszowie Małopolskim" fill priority fetchPriority="high" quality={75} sizes="(min-width: 1280px) 659px, (min-width: 1024px) 52vw, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)" className="object-cover" />
-            </div>
-            <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500">
-              <span>Nasza realizacja · Sędziszów Małopolski · 30 m² · RAL 7035</span>
-              <Link href="/realizacje/posadzka-zywiczna-garaz-30m2-sedziszow-malopolski" className="font-semibold text-zinc-900 underline underline-offset-4 hover:no-underline">
-                Zobacz projekt
-              </Link>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
+    <main className="service-page min-w-0">
+      <ServiceHero
+        path="/garaze" eyebrow="Posadzka żywiczna do garażu"
+        title="Czysty garaż bez szorowania fug"
+        description="Z kół spływa błoto, a zimą zostaje sól. Z jednolitej posadzki łatwiej zebrać piasek i zmyć ślady opon. W sobotę masz czas na inne plany."
+        image={heroImage} alt="Jasnoszara posadzka z płatkami RAL 7035 w garażu"
+        location="Sędziszów Małopolski · 30 m² · RAL 7035" project={featuredSlugs[1]}
+        more={["#kalkulator", "Sprawdź cenę"]}
+        benefits={[
+          ["Łatwiej przy ścianach", "Przy myciu podłogi możesz też przetrzeć żywiczny cokół, bez obaw o zabrudzenie tynku."],
+          ["Mniej widoczny kurz", "Na delikatnym wzorze z płatków drobiny piasku mniej rzucają się w oczy."],
+          ["Spokój na dłużej", "Sprawdzamy beton i uzgadniamy naprawy, zanim przykryjemy go żywicą."],
+        ]}
+      />
 
-      <ServiceSectionNav items={[{"href":"#cena","label":"Cena"},{"href":"#wykonczenia","label":"Wykończenia"},{"href":"#realizacje","label":"Zdjęcia"},{"href":"#garaz-detale","label":"Detale"},{"href":"#garaz-przebieg","label":"Przebieg"},{"href":"#garaz-faq","label":"Wady i pytania"},{"href":"#garaz-opinie","label":"Opinie"}]} quoteHref="/zamow?miejsce=garaz" />
-      <section id="cena" aria-labelledby="garaz-cena" className="scroll-mt-40 mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20 lg:py-24">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">Cena i zakres</p>
-          <h2 id="garaz-cena" className="mt-3 text-3xl font-semibold tracking-tight text-zinc-950 sm:text-4xl">Ile kosztuje posadzka żywiczna w garażu?</h2>
-          <p className="mt-4 leading-relaxed text-zinc-600">
-            Każdy beton jest inny. Cena zależy od przygotowania podłoża, metrażu, cokołów i wybranego wykończenia. Poniżej znajdziesz potwierdzony koszt i zakres jednego z naszych zleceń.
-          </p>
-          <Link href="/kalkulator?typ=garaz" className="mt-7 inline-flex items-center gap-2 rounded-full brand-button px-6 py-3 text-sm font-semibold">
-            Oblicz koszt mojego garażu <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+      <ServiceSectionNav items={[{"href":"#cena","label":"Cena"},{"href":"#wykonczenia","label":"Wykończenia"},{"href":"#realizacje","label":"Zdjęcia"},{"href":"#garaz-detale","label":"Detale"},{"href":"#garaz-przebieg","label":"Przebieg"},{"href":"#garaz-faq","label":"Pytania"},{"href":"#garaz-opinie","label":"Opinie"}]} />
+      <div id="cena" className="cost-band">
+        <div className="site-shell cost-grid home-section">
+          <section aria-labelledby="garaz-cena">
+            <p className="brand-eyebrow">Cena i zakres</p>
+            <h2 className="home-title" id="garaz-cena">Ile kosztuje posadzka żywiczna w garażu?</h2>
+            <p>Wpisz metraż i wybierz podłoże. Ostateczny koszt potwierdzimy po sprawdzeniu betonu i ustaleniu wykończenia.</p>
+            <div className="cost-example">
+              <p>Przykład zrealizowanego garażu · 45 m²</p>
+              <p><strong>7 500 zł</strong> netto · ok. 167 zł/m²</p>
+              <p className="mt-4">W tej cenie wyszlifowaliśmy, zaszpachlowaliśmy i zagruntowaliśmy beton. Osadziliśmy kratkę odpływową, wykonaliśmy posadzkę i cokoły oraz uszczelniliśmy styk ze ścianą.</p>
+              <p className="mt-3 text-sm">To cena historyczna. Na zdjęciach pokazujemy inne garaże.</p>
+            </div>
+          </section>
+          <GarageEstimate />
         </div>
-        <div className="rounded-2xl bg-zinc-100 p-7 sm:p-10">
-          <p className="text-xs font-semibold uppercase tracking-widest text-zinc-600">Przykład wykonanego zlecenia</p>
-          <p className="mt-4 text-4xl font-semibold tracking-tight text-zinc-950 sm:text-5xl">7 500 zł <span className="text-lg font-medium text-zinc-600">netto</span></p>
-          <p className="mt-2 text-zinc-600">Garaż 45 m² · około 167 zł netto/m²</p>
-          <div className="mt-7 border-t border-zinc-300 pt-6">
-            <p className="font-semibold text-zinc-950">W cenie tej realizacji:</p>
-            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-zinc-700">
-              {[
-                "Przygotowanie betonu: szlifowanie, szpachlowanie i gruntowanie",
-                "Obsadzenie kratki odpływowej",
-                "Warstwa zasadnicza z wykończeniem dekoracyjnym lub kwarcowym",
-                "Cokoły i uszczelnienie styku ściany z posadzką",
-              ].map((item) => (
-                <li key={item} className="flex gap-3"><Check className="mt-0.5 h-4 w-4 shrink-0 text-zinc-900" aria-hidden="true" />{item}</li>
-              ))}
-            </ul>
-          </div>
-          <p className="mt-6 text-xs text-zinc-600">To historyczna cena pojedynczej realizacji. Fotografie garaży 30 i 100 m² na tej stronie przedstawiają inne zlecenia i nie są ilustracją tej ceny. Końcowy zakres i koszt potwierdzamy po ocenie podłoża.</p>
-        </div>
-      </section>
+      </div>
 
       <GarageFinishPicker />
 
@@ -174,7 +139,7 @@ export default async function GaragePage() {
                   <Image src={project.images.main} alt={project.title + " – " + project.location} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
                 </div>
                 <div className="p-5">
-                  <p className="text-xs font-medium uppercase tracking-widest text-zinc-500">{project.location}{project.details.surface ? " · " + project.details.surface : ""}</p>
+                  <p className="text-xs font-medium uppercase tracking-widest text-zinc-500">{project.location}{project.details.surface ? " · " + project.details.surface + (/^\d+(?:[.,]\d+)?$/.test(project.details.surface) ? " m²" : "") : ""}</p>
                   <h3 className="mt-2 text-lg font-semibold leading-snug text-zinc-950">{project.title}</h3>
                   {project.details.color && <p className="mt-2 text-sm text-zinc-600">{project.details.color}</p>}
                   <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-zinc-900">Zobacz zdjęcia <ArrowRight className="h-4 w-4" aria-hidden="true" /></span>
@@ -263,7 +228,7 @@ export default async function GaragePage() {
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">FAQ</p>
-            <h2 id="garaz-faq" className="scroll-mt-40 mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Pytania przed wykonaniem posadzki.</h2>
+            <h2 id="garaz-faq" className="scroll-mt-40 mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Od pierwszego wjazdu po codzienne mycie</h2>
             <p className="mt-4 text-zinc-600">Wycena, antypoślizgowość, wilgotność podłoża i czas utwardzania — warto znać odpowiedzi przed wyborem.</p>
           </div>
           <div className="divide-y divide-zinc-300 border-t border-zinc-300">
@@ -284,11 +249,11 @@ export default async function GaragePage() {
 
       <section className="brand-surface px-4 py-16 text-center sm:px-6 lg:py-24">
         <div className="mx-auto max-w-3xl">
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Twój garaż może wyglądać tak samo dobrze.</h2>
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Co chcesz zmienić w swoim garażu?</h2>
           <p className="mt-5 text-zinc-600">Podaj metraż i lokalizację. Jeśli beton wymaga naprawy, dołącz zdjęcia całej podłogi oraz zbliżenia uszkodzeń.</p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Link href="/zamow?miejsce=garaz" className="inline-flex items-center justify-center gap-2 rounded-full brand-button px-7 py-3.5 text-sm font-semibold">
-              Wyceń garaż <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              Wyceń posadzkę <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link href="/kalkulator?typ=garaz" className="inline-flex items-center justify-center rounded-full border border-zinc-400 px-7 py-3.5 text-sm font-semibold text-zinc-900 hover:bg-white">
               Sprawdź orientacyjny koszt

@@ -25,7 +25,7 @@ export default async function StoneCarpetCityPage({ params }: Props) {
   const city = findStoneCity(citySlug)
   if (!city) notFound()
   const nearby = city.nearby.map(findStoneCity).filter((value): value is NonNullable<typeof value> => Boolean(value))
-  return <main className="mx-auto max-w-4xl px-4 py-12 md:py-20">
+  return <main className="guide-page mx-auto max-w-4xl px-4 py-12 md:py-20">
     <nav aria-label="Ścieżka nawigacji" className="mb-8 text-sm text-muted-foreground"><Link href="/" className="underline">Strona główna</Link> / <Link href="/kamienny-dywan" className="underline">Kamienny dywan</Link> / {city.name}</nav>
     <article>
       <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-primary"><MapPin className="h-4 w-4" /> Podkarpackie / {city.name}</p>
@@ -42,7 +42,7 @@ export default async function StoneCarpetCityPage({ params }: Props) {
       <section className="mt-10 rounded-xl border p-7">
         <h2 className="text-2xl font-semibold">Wyceń kamienny dywan {city.locative}</h2>
         <p className="my-3 text-muted-foreground">Opisz nawierzchnię i prześlij zdjęcia. Dobór systemu i termin ustalamy po analizie warunków zlecenia; nie deklarujemy lokalnego oddziału ani nieudokumentowanych realizacji.</p>
-        <Link href="/kontakt" className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3 font-semibold text-primary-foreground">Przejdź do kontaktu <ArrowRight className="h-4 w-4" /></Link>
+        <Link href="/zamow?miejsce=taras&wyglad=dywan" className="action brand-accent-button">Wyceń posadzkę <ArrowRight className="h-4 w-4" /></Link>
       </section>
     </article>
     <RelatedRealizations city={city.name} category="balkony-tarasy" title={"Realizacje balkonów i tarasów — " + city.name} />

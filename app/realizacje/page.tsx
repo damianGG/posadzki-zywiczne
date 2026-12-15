@@ -1,5 +1,4 @@
 import { getAllRealizacje } from '@/lib/realizacje';
-import { Contact1 } from '@/blocks/contact/contact1';
 import { CTA2 } from '@/blocks/cta/cta2';
 import { Metadata } from 'next';
 import { absoluteUrl } from '@/lib/site-config';
@@ -38,15 +37,12 @@ export default async function RealizacjePage({ searchParams }: Props) {
   const allRealizacje = await getAllRealizacje();
 
   return (
-    <div className="w-full">
+    <div className="guide-page w-full">
       {/* Filters and cards are rendered on the server, also for search crawlers. */}
       <RealizacjeClient realizacje={allRealizacje} selectedCategory={selectedCategory} />
 
       {/* CTA Section */}
       <CTA2 />
-      
-      {/* Contact Section */}
-      <Contact1 />
     </div>
   );
 }
