@@ -3,6 +3,7 @@ import { LeadEntry } from "@/components/lead-entry";
 import "./globals.css";
 import "./brand.css";
 import "./services.css";
+import "./motion.css";
 import { Footer1 } from "@/blocks/footer/footer1";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";

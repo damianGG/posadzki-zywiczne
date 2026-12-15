@@ -68,7 +68,7 @@ export default function RealizacjeClient({ realizacje, selectedCategory }: Props
         ) : (
           <div className="grid grid-cols-1 gap-x-6 gap-y-9 md:grid-cols-2 lg:grid-cols-3">
             {filtered.map((project, index) => (
-              <Link key={project.slug} href={`/realizacje/${project.slug}`} className="group block min-w-0 rounded-2xl focus-visible:outline-offset-4">
+              <Link key={project.slug} href={`/realizacje/${project.slug}`} className="work-reveal group block min-w-0 rounded-2xl focus-visible:outline-offset-4">
                 <article className="h-full">
                   <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-zinc-100">
                     {project.images.main ? (

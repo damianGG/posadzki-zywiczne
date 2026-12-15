@@ -1,0 +1,41 @@
+/* Each effect leaves the static layout and full drawing available without animation. */
+@media (prefers-reduced-motion: no-preference) {
+  .home-hero > img { animation: photo-settle 3.8s cubic-bezier(.15,.55,.18,1) backwards; }
+  .home-hero .brand-eyebrow { animation: title-arrive .58s var(--curve) backwards; }
+  .home-hero h1 { animation: title-arrive .72s .07s var(--curve) backwards; }
+  .home-hero .hero-description { animation: title-arrive .68s .15s var(--curve) backwards; }
+  .home-hero .hero-actions { animation: title-arrive .62s .21s var(--curve) backwards; }
+  @keyframes photo-settle { from { scale: 1.055; } to { scale: 1; } }
+  @keyframes title-arrive { from { opacity: .35; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+
+  @supports (animation-timeline: view()) {
+    .home-hero { view-timeline-name: --hero; }
+    .home-hero > img {
+      animation-name: photo-settle, hero-depth;
+      animation-duration: 3.8s, auto;
+      animation-timing-function: cubic-bezier(.15,.55,.18,1), linear;
+      animation-fill-mode: backwards, both;
+      animation-timeline: auto, --hero;
+      animation-range: normal, exit 0% exit 100%;
+    }
+    @keyframes hero-depth { to { translate: 0 5%; } }
+    :is(.project-link > div,.work-reveal):not(:focus-within) {
+      animation: reveal-frame linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+    @keyframes reveal-frame {
+      from { clip-path: inset(0 0 16% 0 round 20px); translate: 0 14px; opacity: .64; }
+      to { clip-path: inset(0 round 0); translate: 0 0; opacity: 1; }
+    }
+  }
+
+  .work-reveal img { transition: transform .75s var(--curve); }
+  @media (hover:hover) {
+    .work-reveal:hover img { transform: scale(1.04); }
+  }
+  .photo-open, .photo-open::backdrop { animation: dim-in .24s ease-out backwards; }
+  .photo-open img.object-contain { animation: enlarge-frame .42s var(--curve) backwards; }
+  @keyframes dim-in { from { opacity: 0; } }
+  @keyframes enlarge-frame { from { opacity: .15; scale: .955; } }
+}

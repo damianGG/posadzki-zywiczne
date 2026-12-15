@@ -97,7 +97,7 @@ export function ImageGallery({ images, mainImage, title, filterHidden = false }:
     <>
       {/* Main Image - clickable to open gallery */}
       <div 
-        className="relative aspect-video rounded-lg overflow-hidden shadow-xl cursor-pointer group"
+        className="work-reveal relative aspect-video rounded-lg overflow-hidden shadow-xl cursor-pointer group"
         onClick={() => openGallery(0)}
       >
         <Image
@@ -126,7 +126,7 @@ export function ImageGallery({ images, mainImage, title, filterHidden = false }:
             {allImages.slice(1).map((image, index) => (
               <div
                 key={index}
-                className="relative aspect-square rounded-lg overflow-hidden shadow-md cursor-pointer group"
+                className="work-reveal relative aspect-square rounded-lg overflow-hidden shadow-md cursor-pointer group"
                 onClick={() => openGallery(index + 1)}
               >
                 <Image
@@ -147,7 +147,7 @@ export function ImageGallery({ images, mainImage, title, filterHidden = false }:
             {allImages.slice(1).map((image, index) => (
               <div
                 key={index}
-                className="relative w-32 h-32 flex-shrink-0 rounded-lg overflow-hidden shadow-md cursor-pointer snap-start"
+                className="work-reveal relative w-32 h-32 flex-shrink-0 rounded-lg overflow-hidden shadow-md cursor-pointer snap-start"
                 onClick={() => openGallery(index + 1)}
               >
                 <Image
@@ -167,7 +167,7 @@ export function ImageGallery({ images, mainImage, title, filterHidden = false }:
       {/* Lightbox Modal */}
       {isOpen && (
         <div 
-          className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center"
+          className="photo-open fixed inset-0 z-50 bg-black/95 flex items-center justify-center"
           onClick={closeGallery}
         >
           {/* Close button */}
@@ -204,6 +204,7 @@ export function ImageGallery({ images, mainImage, title, filterHidden = false }:
             onClick={(e) => e.stopPropagation()}
           >
             <Image
+              key={currentIndex}
               src={allImages[currentIndex]}
               alt={`${title} - zdjęcie ${currentIndex + 1}`}
               fill

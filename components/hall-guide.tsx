@@ -1,3 +1,4 @@
+import LayerDemo from "@/components/layer-demo";
 import Link from "next/link";
 import ProjectPhoto from "@/components/project-photo";
 import { productionHall } from "@/lib/featured-projects";
@@ -28,39 +29,6 @@ const systems = [
   },
 ] as const;
 
-type SystemId = typeof systems[number]["id"];
-
-// Schematic sections show the position of the aggregate, not a specified build-up.
-function SectionDrawing({ type }: { type: SystemId }) {
-  const pattern = "grain-" + type;
-  return (
-    <svg viewBox="0 0 300 92" className="mb-5 w-full rounded-xl bg-[#eff5f1]" aria-hidden="true">
-      <defs>
-        <pattern id={pattern} width="22" height="14" patternUnits="userSpaceOnUse">
-          <path fill="#c6f5da" d="M1 4l5-3 5 5-6 4zM13 10l4-6 4 3-2 6z" />
-          <circle cx="12" cy="12" r="1.6" fill="#76caa4" />
-        </pattern>
-      </defs>
-      <rect x="20" y="58" width="260" height="22" fill="#a9b5b0" />
-      {Array.from({ length: 17 }, (_, i) => <circle key={i} cx={29 + i * 15} cy={64 + i * 7 % 12} r={1 + i % 3} fill="#819389" />)}
-      <rect x="20" y="54" width="260" height="4" fill="#18382d" />
-      {type === "rozlewna" && <rect x="20" y="32" width="260" height="22" fill="#16714f" />}
-      {type === "zasypywana" && <>
-        <rect x="20" y="38" width="260" height="16" fill="#16714f" />
-        {Array.from({ length: 20 }, (_, i) => <g key={i} transform={"translate(" + (20 + i * 13) + " 38)"}>
-          <path d="M0 0L6 -6L13 0L7 6Z" fill="#b9efd1" />
-          <path d="M0 -2L6 -8L13 -2" stroke="#154833" strokeWidth="4" fill="none" strokeLinejoin="round" />
-        </g>)}
-      </>}
-      {type === "zacierana" && <>
-        <rect x="20" y="15" width="260" height="39" fill="#16714f" />
-        <rect x="20" y="15" width="260" height="39" fill={"url(#" + pattern + ")"} />
-        <rect x="20" y="12" width="260" height="4" fill="#154833" />
-      </>}
-    </svg>
-  );
-}
-
 export default function HallGuide() {
   return (
     <>
@@ -82,7 +50,7 @@ export default function HallGuide() {
           <div className="mt-8 grid gap-5 lg:grid-cols-3">
             {systems.map(system => (
               <article key={system.id} id={system.id} className="flex flex-col rounded-2xl bg-white p-5 sm:p-7 lg:p-5 xl:p-7">
-                <SectionDrawing type={system.id} />
+                <LayerDemo name={system.name} type={system.id} />
                 <h3 className="text-2xl font-bold">{system.name}</h3>
                 <p className="mt-1 font-semibold text-[var(--pine)]">{system.subtitle}</p>
                 <p className="my-5 leading-relaxed">{system.process}</p>

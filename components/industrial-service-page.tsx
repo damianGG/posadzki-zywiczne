@@ -1,3 +1,4 @@
+import KitchenComparison from "@/components/kitchen-comparison";
 import Link from "next/link";
 import HallGuide from "@/components/hall-guide";
 import ServiceHero from "@/components/service-hero";
@@ -33,8 +34,9 @@ export default function IndustrialServicePage({ slug }: { slug: keyof typeof ind
   return (
     <main className="service-page">
       <ServiceHero path={"/" + slug} eyebrow="Firma i przemysł" title={page.title}
-        {...applications[slug]} more={slug === "hale-magazyny" ? ["#dobor", "Dobierz system"] : ["#zakres", "Zakres prac"]} />
+        {...applications[slug]} more={slug === "hale-magazyny" ? ["#dobor", "Dobierz system"] : slug === "gastronomia" ? ["#metamorfoza", "Przed i po"] : ["#zakres", "Zakres prac"]} />
       {slug === "hale-magazyny" && <HallGuide />}
+      {slug === "gastronomia" && <KitchenComparison />}
       <div id="zakres" className="site-shell home-section">
         <p className="brand-eyebrow">Przed rozpoczęciem prac</p>
         <h2 className="home-title">Co ustalimy wspólnie?</h2>
