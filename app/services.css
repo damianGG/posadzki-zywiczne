@@ -74,3 +74,25 @@
   .service-page .estimate { grid-row: 1; }
   .service-hero::before { background: linear-gradient(0deg,#10241f 41%,#10241fe6 56%,#10241f96 68%,transparent 80%); }
 }
+
+.hall-option {
+  display: flex;
+  gap: .85rem;
+  align-items: center;
+  cursor: pointer;
+  min-height: 3.6rem;
+  border: 1px solid var(--line);
+  padding: .8rem 1rem;
+  border-radius: 1rem;
+  font-weight: 650;
+  line-height: 1.35;
+  transition: background-color .18s, border-color .18s;
+}
+.hall-option input { width: 1.15rem; height: 1.15rem; flex-shrink: 0; accent-color: var(--pine); }
+.hall-option:has(:checked) { background: #e2f7ec; border-color: var(--pine); }
+.hall-option:has(:focus-visible) { outline: 3px solid var(--pine); outline-offset: 3px; }
+@media (hover:hover) { .hall-option:hover { border-color: var(--pine); } }
+@media (max-width:767px) {
+  .hall-option { min-height: 3rem; padding: .7rem .85rem; font-size: .92rem; }
+  #dobor .action { width: 100%; }
+}
