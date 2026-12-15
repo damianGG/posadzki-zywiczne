@@ -1,3 +1,4 @@
+import OilDemo from "./components/oil-test/OilDemo";
 import Image from "next/image";
 import ServiceHero from "@/components/service-hero";
 import GarageEstimate from "@/components/garage-estimate";
@@ -98,7 +99,7 @@ export default async function GaragePage() {
         ]}
       />
 
-      <ServiceSectionNav items={[{"href":"#cena","label":"Cena"},{"href":"#wykonczenia","label":"Wykończenia"},{"href":"#realizacje","label":"Zdjęcia"},{"href":"#garaz-detale","label":"Detale"},{"href":"#garaz-przebieg","label":"Przebieg"},{"href":"#garaz-faq","label":"Pytania"},{"href":"#garaz-opinie","label":"Opinie"}]} />
+      <ServiceSectionNav items={[{"href":"#cena","label":"Cena"},{"href":"#czyszczenie","label":"Próba z olejem"},{"href":"#wykonczenia","label":"Wykończenia"},{"href":"#realizacje","label":"Zdjęcia"},{"href":"#garaz-detale","label":"Detale"},{"href":"#garaz-przebieg","label":"Przebieg"},{"href":"#garaz-faq","label":"Pytania"},{"href":"#garaz-opinie","label":"Opinie"}]} />
       <div id="cena" className="cost-band">
         <div className="site-shell cost-grid home-section">
           <section aria-labelledby="garaz-cena">
@@ -116,6 +117,7 @@ export default async function GaragePage() {
         </div>
       </div>
 
+      <OilDemo />
       <GarageFinishPicker />
 
       <section id="realizacje" aria-labelledby="garage-realizacje" className="scroll-mt-40 mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
