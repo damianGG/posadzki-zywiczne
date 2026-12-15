@@ -1,3 +1,4 @@
+import GarageFlakes from "./garage-flakes";
 import Link from "next/link";
 import ProjectPhoto from "@/components/project-photo";
 
@@ -50,6 +51,7 @@ export default function GarageFinishPicker() {
           ))}
         </div>
         <p className="mt-5 text-sm text-zinc-600">Nie wiesz, co wybrać? <Link href="/zamow?miejsce=garaz&wyglad=doradztwo" className="font-semibold underline underline-offset-4">Pomożemy dobrać wykończenie.</Link></p>
+        <GarageFlakes />
         <div className="mt-8 grid gap-8 rounded-2xl border border-zinc-200 bg-white p-6 md:grid-cols-2 sm:p-8">
           <div>
             <h3 className="text-xl font-semibold">A jeśli potrzebuję mocniejszej faktury?</h3>
