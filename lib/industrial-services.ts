@@ -38,8 +38,8 @@ export const industrialServices = {
   },
   "hale-magazyny": {
     "title": "Posadzki żywiczne do hal i magazynów",
-    "description": "Posadzki do hal produkcyjnych i magazynów. Dobór do wózków, obciążeń, chemikaliów i organizacji pracy zakładu. Przygotowanie podłoża i wycena.",
-    "intro": "W hali liczy się sposób użytkowania konkretnej strefy: ruch wózków, stanowiska produkcyjne, składowanie i ciągi piesze. Dobór zaczynamy od tych obciążeń oraz oceny betonu.",
+    "description": "Porównaj posadzki żywiczne rozlewne, zasypywane kwarcem i zacierane. Sprawdź zalety, ograniczenia i dobór do ruchu wózków, mycia i obciążeń w hali.",
+    "intro": "Na rzucie hali zaznacz trasy wózków, strefy mokre i miejsca napraw. To pomoże nam dobrać warstwy i zaplanować prace tak, żeby ograniczyć przestój.",
     "sections": [
       [
         "Ruch wózków i obciążenia punktowe",
@@ -59,6 +59,22 @@ export const industrialServices = {
       ]
     ],
     "questions": [
+      [
+        "Czy jedna posadzka sprawdzi się w całej hali?",
+        "Tak, jeśli warunki są podobne. W magazynie z mokrym wjazdem możemy zaplanować kwarc przy bramie, gładszą posadzkę przy pakowaniu i lokalne wzmocnienie na zakrętach. Ustalamy też poziomy na łączeniach, żeby małe koła nie uderzały w próg."
+      ],
+      [
+        "Czy więcej kwarcu oznacza lepszą przyczepność?",
+        "Znaczenie mają też wielkość ziarna i sposób zamknięcia posypki. Gdy projekt wymaga określonej klasy antypoślizgowości, sprawdzamy raport dla konkretnego układu warstw. Próbka pomaga ocenić wygodę mycia."
+      ],
+      [
+        "Ile milimetrów żywicy potrzeba pod wózek widłowy?",
+        "Sama masa wózka nie wystarcza do doboru grubości. Potrzebne są naciski i rodzaj kół, intensywność ruchu oraz stan betonu i dylatacji. Porównujemy te dane z przeznaczeniem konkretnego systemu i w ofercie podajemy grubość całego układu."
+      ],
+      [
+        "Kiedy po wykonaniu posadzki mogą wrócić wózki?",
+        "Ruch pieszy, pełne obciążenie i pierwsze mycie chemią mogą mieć różne terminy. Ustalamy je na podstawie karty systemu i temperatury podczas utwardzania. Podaj godzinę planowanego wznowienia pracy, żebyśmy mogli sprawdzić, czy wystarczy przerwa weekendowa."
+      ],
       [
         "Czy żywica zatrzyma pylenie zniszczonego betonu?",
         "Prawidłowo wykonana powłoka może zabezpieczyć przygotowane podłoże, ale słabe lub odspojone warstwy betonu trzeba najpierw usunąć i naprawić."

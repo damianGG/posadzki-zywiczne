@@ -1,5 +1,6 @@
 "use client";
 import { quoteCities } from "@/lib/quote-links";
+import { hallNote } from "@/lib/hall-zones";
 
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
@@ -42,6 +43,7 @@ export default function OrderFlow({ heading = "h2" }: { heading?: "h1" | "h2" })
   const [area, setArea] = useState(params.get("metraz") ?? "");
   const [photos, setPhotos] = useState<File[]>([]);
   const [note, setNote] = useState(() => {
+    if (startingPlace === "firma" && startingLook === "hala") return hallNote(params.get("strefa"));
     if (startingPlace !== "garaz") return "";
     const base = params.get("podloze");
     return base === "plytki" ? "Podłoże — płytki ceramiczne." : base === "nowa-wylewka" ? "Podłoże — nowa wylewka betonowa." : "";
@@ -132,6 +134,7 @@ export default function OrderFlow({ heading = "h2" }: { heading?: "h1" | "h2" })
   }
 
   function chooseLook(next: string) {
+    if (lookId !== next && note === hallNote(params.get("strefa"))) setNote("");
     setLookId(next);
     goTo(3);
   }
@@ -380,7 +383,7 @@ export default function OrderFlow({ heading = "h2" }: { heading?: "h1" | "h2" })
                   </label>
                   <label className="block text-sm font-medium text-zinc-800 sm:col-span-2">
                     Dodatkowe informacje (opcjonalnie)
-                    <textarea value={note} onChange={(event) => setNote(event.target.value)} rows={3} maxLength={1000} className="mt-1 w-full resize-y rounded-xl border border-zinc-300 px-3 py-3 text-base outline-none ring-zinc-950 focus:ring-2" placeholder="Stan betonu, termin, czy wpada słońce." />
+                    <textarea value={note} onChange={(event) => setNote(event.target.value)} rows={3} maxLength={1000} className="mt-1 w-full resize-y rounded-xl border border-zinc-300 px-3 py-3 text-base outline-none ring-zinc-950 focus:ring-2" placeholder={lookId === "hala" ? "Ruch wózków, sposób mycia, termin prac." : "Stan betonu, termin, czy wpada słońce."} />
                   </label>
                 </div>
                 <label className="hidden" aria-hidden="true">

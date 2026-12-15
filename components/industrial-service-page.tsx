@@ -1,4 +1,5 @@
 import Link from "next/link";
+import HallGuide from "@/components/hall-guide";
 import ServiceHero from "@/components/service-hero";
 import { quoteFor } from "@/lib/quote-links";
 import { SITE_EMAIL, SITE_PHONE } from "@/lib/site-config";
@@ -32,7 +33,8 @@ export default function IndustrialServicePage({ slug }: { slug: keyof typeof ind
   return (
     <main className="service-page">
       <ServiceHero path={"/" + slug} eyebrow="Firma i przemysł" title={page.title}
-        {...applications[slug]} more={["#zakres", "Zakres prac"]} />
+        {...applications[slug]} more={slug === "hale-magazyny" ? ["#dobor", "Dobierz system"] : ["#zakres", "Zakres prac"]} />
+      {slug === "hale-magazyny" && <HallGuide />}
       <div id="zakres" className="site-shell home-section">
         <p className="brand-eyebrow">Przed rozpoczęciem prac</p>
         <h2 className="home-title">Co ustalimy wspólnie?</h2>
@@ -44,11 +46,15 @@ export default function IndustrialServicePage({ slug }: { slug: keyof typeof ind
           <h2 id="service-faq" className="text-2xl font-semibold">Pytania przed wyborem posadzki</h2>
           {page.questions.map(([question, answer]) => <details key={question} className="mt-4 border-b pb-4"><summary className="cursor-pointer py-2 font-medium">{question}</summary><p className="mt-2 leading-relaxed text-muted-foreground">{answer}</p></details>)}
         </section>
-        <section className="mt-12 rounded-xl bg-muted/40 p-6">
-          <h2 className="text-2xl font-semibold">Poznaj zakres naszych prac</h2>
-          <p className="mt-3 text-muted-foreground">W portfolio znajdziesz zdjęcia i opisy wykonanych prac. Zastosowany system i zakres podajemy przy konkretnym projekcie.</p>
-          <Link href="/realizacje" className="mt-4 inline-block font-semibold underline">Zobacz portfolio realizacji</Link>
-        </section>
+        {slug === "hale-magazyny" ? (
+          <Link className="text-link mt-6" href="/realizacje?kategoria=przemysl">Zobacz realizacje przemysłowe</Link>
+        ) : (
+          <section className="mt-12 rounded-xl bg-muted/40 p-6">
+            <h2 className="text-2xl font-semibold">Poznaj zakres naszych prac</h2>
+            <p className="mt-3 text-muted-foreground">W portfolio znajdziesz zdjęcia i opisy wykonanych prac. Zastosowany system i zakres podajemy przy konkretnym projekcie.</p>
+            <Link href="/realizacje" className="mt-4 inline-block font-semibold underline">Zobacz portfolio realizacji</Link>
+          </section>
+        )}
         {(slug === "parkingi" || slug === "hale-magazyny") && <RelatedSystems application={slug === "parkingi" ? "parkingi" : "hale"} />}
         <section className="mt-12" aria-labelledby="related-services">
           <h2 id="related-services" className="text-2xl font-semibold">Powiązane usługi</h2>
