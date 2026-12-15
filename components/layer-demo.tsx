@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { RotateCcw, Pause, Play } from "lucide-react";
 
-type Props = { name: string; type: "rozlewna" | "zasypywana" | "zacierana" };
+type Props = { name: string; type: "rozlewna" | "zasypywana" | "zacierana" | "platki-delikatne" | "platki-geste"; autoPlayOnView?: boolean };
 
-export default function LayerDemo({ name, type }: Props) {
+export default function LayerDemo({ name, type, autoPlayOnView = true }: Props) {
   const panel = useRef<HTMLVideoElement>(null);
   const [status, setStatus] = useState<"ready" | "playing" | "paused" | "ended">("ready");
   const path = "/warstwy/" + type;
@@ -26,7 +26,7 @@ export default function LayerDemo({ name, type }: Props) {
         video.pause();
         video.load();
         setStatus("ready");
-      } else {
+      } else if (autoPlayOnView) {
         observer.observe(video);
       }
     }
@@ -36,7 +36,7 @@ export default function LayerDemo({ name, type }: Props) {
       motion.removeEventListener("change", syncMotion);
       observer.disconnect();
     };
-  }, []);
+  }, [autoPlayOnView]);
 
   function toggle() {
     const video = panel.current;

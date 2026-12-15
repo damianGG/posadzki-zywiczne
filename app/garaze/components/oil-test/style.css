@@ -1,0 +1,24 @@
+.oil-test{padding:clamp(36px,6vw,82px) 16px;background:#eef4f0;color:#142e27}
+.oil-test .oil-wrap{max-width:1000px;margin:auto}
+.oil-test .oil-tag{color:#246550;font-size:12px;letter-spacing:.14em;font-weight:750;text-transform:uppercase;margin:0}
+.oil-test h2{font-size:clamp(28px,4vw,46px);letter-spacing:-.04em;font-weight:650;line-height:1.08;margin:12px 0}
+.oil-test .oil-info{font-size:16px;line-height:1.55;max-width:670px;margin:0 0 24px;color:#42544d}
+.oil-stage{position:relative;overflow:hidden;border-radius:20px;background:#cdd2ce;isolation:isolate}
+.oil-stage canvas,.oil-stage video{width:100%;height:auto;display:block}
+.oil-stage video{position:absolute;inset:0;pointer-events:none}
+.oil-stage video[hidden]{display:none}
+.oil-stage canvas{touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;-webkit-user-select:none}
+.oil-stage canvas:active{cursor:grabbing}
+.oil-stage::after{content:"";position:absolute;inset:0 auto 0 50%;background:white;width:2px;pointer-events:none}
+.oil-names{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;font-size:clamp(13px,2vw,17px);font-weight:650;text-align:center}
+.oil-buttons{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.oil-buttons button{font:inherit;font-size:15px;cursor:pointer;font-weight:650;border-radius:100px;border:1px solid #acc1b7;background:transparent;color:#143a2f;padding:12px 20px;min-height:46px}
+.oil-buttons button[data-auto]{background:#153e32;color:white;border-color:#153e32}
+.oil-buttons button:disabled{opacity:.55;cursor:default}
+.oil-buttons button:focus-visible{outline:3px solid #408e72;outline-offset:3px}
+.oil-buttons button:hover{box-shadow:0 3px 12px #122e2520}
+.oil-test [role=status]{font-size:15px;line-height:1.45;margin:16px 0;min-height:1.45em}
+.oil-test small{display:block;color:#54685f;font-size:13px;line-height:1.5;margin:18px 0 0}
+@media(max-width:600px){.oil-test [role=status]{min-height:2.9em}.oil-buttons button{font-size:14px;padding:10px 12px;flex:1 1 auto}.oil-stage{border-radius:13px}}
+
+.oil-test{scroll-margin-top:9rem}
