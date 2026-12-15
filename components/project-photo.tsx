@@ -25,7 +25,7 @@ export default function ProjectPhoto({ src, alt, caption, sizes = "(max-width: 7
 
   return (
     <figure>
-      <button ref={trigger} type="button" aria-haspopup="dialog" aria-label={`Powiększ zdjęcie: ${caption}`} onClick={openPhoto} className="group relative block aspect-[4/3] w-full overflow-hidden rounded-xl bg-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-900">
+      <button ref={trigger} type="button" aria-haspopup="dialog" aria-label={`Powiększ zdjęcie: ${caption}`} onClick={openPhoto} className="work-reveal group relative block aspect-[4/3] w-full overflow-hidden rounded-xl bg-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-900">
         <Image src={src} alt={alt} fill sizes={sizes} className="object-cover object-bottom transition-transform motion-safe:group-hover:scale-105" />
         <span className="absolute bottom-3 right-3 flex items-center gap-2 rounded-full bg-white px-3 py-2 text-sm font-medium text-zinc-950 shadow-sm" aria-hidden="true"><Maximize2 className="h-4 w-4" />Powiększ</span>
       </button>
@@ -34,7 +34,7 @@ export default function ProjectPhoto({ src, alt, caption, sizes = "(max-width: 7
         trigger.current?.focus({ preventScroll: true });
       }} onClick={event => {
         if (event.target === event.currentTarget) dialog.current?.close();
-      }} className="fixed inset-0 m-auto w-[calc(100%_-_2rem)] max-w-5xl max-h-[94dvh] overflow-y-auto rounded-2xl bg-white p-0 text-zinc-950 shadow-xl backdrop:bg-black/85">
+      }} className="photo-open fixed inset-0 m-auto w-[calc(100%_-_2rem)] max-w-5xl max-h-[94dvh] overflow-y-auto rounded-2xl bg-white p-0 text-zinc-950 shadow-xl backdrop:bg-black/85">
         <div className="relative p-4 sm:p-6">
           <h2 id={titleId} className="pr-12 text-lg font-semibold text-zinc-950">{caption}</h2>
           <p id={descriptionId} className="mt-2 pr-10 text-sm text-zinc-600">Pełny kadr zdjęcia. Kolor na ekranie może różnić się od rzeczywistej próbki.</p>

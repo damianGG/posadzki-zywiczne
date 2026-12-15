@@ -134,7 +134,7 @@ export default async function GaragePage() {
         {projects.length > 0 ? (
           <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {projects.map((project) => (
-              <Link href={"/realizacje/" + project.slug} key={project.slug} className="group block overflow-hidden rounded-2xl border border-zinc-200 bg-white transition-shadow hover:shadow-lg">
+              <Link href={"/realizacje/" + project.slug} key={project.slug} className="work-reveal group block overflow-hidden rounded-2xl border border-zinc-200 bg-white transition-shadow hover:shadow-lg">
                 <div className="relative aspect-[4/3] overflow-hidden bg-zinc-100">
                   <Image src={project.images.main} alt={project.title + " – " + project.location} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
                 </div>

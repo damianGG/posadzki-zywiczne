@@ -210,7 +210,7 @@ export default function GaleriaClient({ images }: GaleriaClientProps) {
             {images.map((image, index) => (
               <div
                 key={index}
-                className="relative aspect-square rounded-lg overflow-hidden shadow-md cursor-pointer group"
+                className="work-reveal relative aspect-square rounded-lg overflow-hidden shadow-md cursor-pointer group"
                 onClick={() => openGallery(index)}
               >
                 <NextImage
@@ -242,7 +242,7 @@ export default function GaleriaClient({ images }: GaleriaClientProps) {
       {/* Fullscreen Viewer - With Embla Carousel for mobile */}
       {isOpen && (
         <div 
-          className="fixed inset-0 z-50 bg-black flex items-center justify-center"
+          className="photo-open fixed inset-0 z-50 bg-black flex items-center justify-center"
           onClick={closeGallery}
         >
           {/* Close button */}
@@ -307,6 +307,7 @@ export default function GaleriaClient({ images }: GaleriaClientProps) {
               onClick={(e) => e.stopPropagation()}
             >
               <NextImage
+                key={currentIndex}
                 src={currentImage.url}
                 alt={currentImage.realizacjaTitle}
                 fill
