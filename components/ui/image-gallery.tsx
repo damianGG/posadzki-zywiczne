@@ -8,11 +8,12 @@ import cloudinaryLoader, { isCloudinaryUrl } from '@/lib/cloudinary-loader';
 interface ImageGalleryProps {
   images: Array<string | { url: string; alt?: string; hidden?: boolean }>;
   mainImage: string;
+  mainAlt?: string;
   title: string;
   filterHidden?: boolean; // If true, filter out hidden images (for main gallery). Default: false (show all)
 }
 
-export function ImageGallery({ images, mainImage, title, filterHidden = false }: ImageGalleryProps) {
+export function ImageGallery({ images, mainImage, mainAlt, title, filterHidden = false }: ImageGalleryProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   
@@ -35,6 +36,12 @@ export function ImageGallery({ images, mainImage, title, filterHidden = false }:
   const imageCloudinaryStatus = useMemo(() => {
     return allImages.map(img => isCloudinaryUrl(img));
   }, [allImages]);
+
+  const getAlt = (url: string, index: number) => {
+    if (url === mainImage && mainAlt) return mainAlt;
+    const match = images.find(image => typeof image !== "string" && image.url === url);
+    return typeof match === "object" && match.alt ? match.alt : title + " – zdjęcie " + (index + 1);
+  };
 
   const openGallery = (index: number) => {
     if (allImages.length === 0) return;
@@ -102,7 +109,7 @@ export function ImageGallery({ images, mainImage, title, filterHidden = false }:
       >
         <Image
           src={allImages[0]}
-          alt={title}
+          alt={getAlt(allImages[0], 0)}
           fill
           className="object-cover transition-transform duration-300 group-hover:scale-105"
           priority
@@ -131,7 +138,7 @@ export function ImageGallery({ images, mainImage, title, filterHidden = false }:
               >
                 <Image
                   src={image}
-                  alt={`${title} - miniatura ${index + 2}`}
+                  alt={getAlt(image, index + 1)}
                   fill
                   className="object-cover transition-transform duration-300 group-hover:scale-110"
                   sizes="(max-width: 768px) 50vw, (max-width: 1024px) 25vw, 20vw"
@@ -152,7 +159,7 @@ export function ImageGallery({ images, mainImage, title, filterHidden = false }:
               >
                 <Image
                   src={image}
-                  alt={`${title} - miniatura ${index + 2}`}
+                  alt={getAlt(image, index + 1)}
                   fill
                   className="object-cover"
                   sizes="128px"
@@ -206,7 +213,7 @@ export function ImageGallery({ images, mainImage, title, filterHidden = false }:
             <Image
               key={currentIndex}
               src={allImages[currentIndex]}
-              alt={`${title} - zdjęcie ${currentIndex + 1}`}
+              alt={getAlt(allImages[currentIndex], currentIndex)}
               fill
               className="object-contain"
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 95vw, 1200px"
@@ -246,7 +253,7 @@ export function ImageGallery({ images, mainImage, title, filterHidden = false }:
                 >
                   <Image
                     src={image}
-                    alt={`Miniatura ${index + 1}`}
+                    alt={getAlt(image, index)}
                     fill
                     className="object-cover"
                     sizes="64px"
