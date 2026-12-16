@@ -26,6 +26,28 @@ export default function SystemsIndexPage() {
         Ten katalog pomaga porównywać technologie. Nie jest gotową recepturą wykonania posadzki:
         zgodność warstw, zużycie i parametry potwierdzamy dla kompletnego systemu według aktualnych dokumentów producenta.
       </p>
+      <section className="mt-10 rounded-2xl border p-5 md:p-8" aria-labelledby="compare-heading">
+        <h2 id="compare-heading" className="text-2xl font-semibold">Porównanie technologii wykonania</h2>
+        <p className="mt-3 text-muted-foreground">Rodzaj wykończenia dobieramy do obciążeń, sposobu mycia i stanu podłoża. Poniższe zestawienie opisuje typowe cechy, a nie deklarowane parametry konkretnego produktu.</p>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          {[
+            ["Cienkopowłokowa", "Lekki lub umiarkowany ruch, odpowiednio przygotowany beton", "Niewielka grubość, prostsza renowacja", "Nie wyrównuje większych nierówności; ograniczenia przy intensywnych obciążeniach"],
+            ["Zasypowa", "Garaże, warsztaty, powierzchnie techniczne", "Faktura dobierana przez rodzaj kruszywa i zamknięcie", "Większa faktura może utrudniać mycie"],
+            ["Rozlewna", "Wnętrza i hale, gdzie potrzebna jest jednolita powierzchnia", "Gładkie wykończenie i łatwość mycia", "Wymaga odpowiedniego podłoża; poślizg zależy od wykończenia"],
+            ["Zacierana", "Obiekty o wymagających obciążeniach eksploatacyjnych", "Możliwość wykonania grubszego układu z kruszywem", "Większa pracochłonność; parametry zależą od kompletnego systemu"],
+          ].map(([name, use, benefit, limit]) => (
+            <article key={name} className="rounded-xl bg-muted/40 p-5">
+              <h3 className="text-lg font-semibold">{name}</h3>
+              <dl className="mt-3 space-y-3 text-sm">
+                <div><dt className="font-semibold">Zastosowania</dt><dd className="text-muted-foreground">{use}</dd></div>
+                <div><dt className="font-semibold">Zalety</dt><dd className="text-muted-foreground">{benefit}</dd></div>
+                <div><dt className="font-semibold">Ograniczenia</dt><dd className="text-muted-foreground">{limit}</dd></div>
+              </dl>
+            </article>
+          ))}
+        </div>
+        <Link href="/hale-magazyny" className="mt-5 inline-block font-semibold text-primary underline underline-offset-4">Dobór posadzki do hali lub magazynu</Link>
+      </section>
       {epovio && (
         <section id="epovio" className="mt-10 rounded-2xl border p-6 md:p-8" aria-labelledby="epovio-heading">
           <p className="text-sm font-medium text-primary">Nasz rozwijany system · w przygotowaniu</p>
