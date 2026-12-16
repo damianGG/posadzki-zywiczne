@@ -28,6 +28,7 @@ export interface RealizacjaData {
   og_description?: string;
   images: {
     main?: string;
+    mainAlt?: string;
     gallery?: Array<{
       url: string;
       alt?: string;
