@@ -65,6 +65,7 @@ export default async function LocalServicePage({ params }: Props) {
       .filter(item => page.slug !== "warszawa" || item.slug.includes("garaz"))
       .slice(0, 1)
   );
+  const heroProject = projects[0] ?? (["rzeszow", "krakow", "katowice"].includes(page.slug) ? featured[0] : undefined);
   const intro = {
     katowice: "Realizacje na Górnym Śląsku",
     krakow: "Zobacz też posadzkę w pomieszczeniu czystym w Olkuszu",
@@ -122,13 +123,18 @@ export default async function LocalServicePage({ params }: Props) {
         path={"/posadzki-zywiczne/" + page.slug} eyebrow="Wykonanie i renowacja"
         title={"Posadzki żywiczne " + page.city}
         description="Powiedz, co najtrudniej Ci dziś domyć i jak korzystasz z podłogi. Dobierzemy fakturę, zaplanujemy prace i ustalimy termin powrotu do codziennych zajęć."
-        image={projects[0]?.images.main || "/hala-wegrzce.webp"}
-        alt={projects[0]?.title || "Posadzka w hali w Węgrzcach koło Krakowa"}
-        location={projects[0]?.location || "Hala · Węgrzce koło Krakowa"} project={projects[0]?.slug}
+        image={heroProject?.images.main || "/garaz/garaz-zywica-2.jpg"}
+        alt={heroProject?.title || "Przykładowe wykończenie posadzki żywicznej w garażu"}
+        location={heroProject?.location || "Przykład technologii – poza lokalnym portfolio"} project={heroProject?.slug}
         more={["#local-cost-heading", "Sprawdź koszt"]}
       />
 
       <section className="container mx-auto max-w-6xl px-4 py-12">
+        <nav aria-label="Obszary oferty" className="mb-8 flex flex-wrap gap-3 text-sm">
+          {[["Garaże", "/garaze"], ["Domy i mieszkania", "/kuchnia-salon"], ["Balkony i tarasy", "/posadzki-zywiczne-na-balkony"], ["Hale i magazyny", "/hale-magazyny"], ["ESD", "/posadzki-elektrostatyczne"], ["Realizacje", "/realizacje"]].map(([label, href]) => (
+            <Link key={href} href={href} className="rounded-full border px-4 py-2 font-medium hover:border-primary">{label}</Link>
+          ))}
+        </nav>
         <h2 className="text-2xl font-bold md:text-3xl">Jak dobieramy posadzkę {page.cityLocative}?</h2>
         <p className="mt-4 max-w-4xl leading-relaxed text-muted-foreground">{page.lead}</p>
         <p className="mt-4 max-w-4xl leading-relaxed text-muted-foreground">{page.localContext}</p>
@@ -186,7 +192,7 @@ export default async function LocalServicePage({ params }: Props) {
       )}
 
       {featured.length > 0 && (
-        <section className="container mx-auto max-w-6xl py-10" aria-labelledby="regional-heading">
+        <section className="container mx-auto max-w-6xl px-4 py-10" aria-labelledby="regional-heading">
           <h2 id="regional-heading" className="text-2xl font-bold">{intro}</h2>
           <p className="mt-3 text-muted-foreground">
             {page.slug === "warszawa" ? "Przy wycenie garażu w Warszawie podaj metraż, stan betonu i dostęp do prądu. Możesz dołączyć zdjęcia rys oraz wjazdu."
@@ -269,6 +275,7 @@ export default async function LocalServicePage({ params }: Props) {
         <h2 className="text-2xl font-bold">Zobacz szczegóły oferty i poradniki</h2>
         <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           <Link href="/garaze" className="rounded-lg border p-5 font-semibold hover:border-primary">Posadzki żywiczne do garaży</Link>
+          <Link href="/kuchnia-salon" className="rounded-lg border p-5 font-semibold hover:border-primary">Posadzki do domów i mieszkań</Link>
           <Link href="/posadzki-zywiczne-na-balkony" className="rounded-lg border p-5 font-semibold hover:border-primary">Balkony i tarasy</Link>
           <Link href="/posadzki-elektrostatyczne" className="rounded-lg border p-5 font-semibold hover:border-primary">Posadzki elektrostatyczne ESD</Link>
           <Link href="/hale-magazyny" className="rounded-lg border p-5 font-semibold hover:border-primary">Posadzki przemysłowe do hal</Link>
