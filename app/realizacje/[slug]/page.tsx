@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [
         {
           url: absoluteUrl(realizacja.images.main),
-          alt: realizacja.title,
+          alt: realizacja.images.mainAlt || realizacja.title,
         },
       ],
       type: 'article',
@@ -181,6 +181,7 @@ export default async function RealizacjaDetailPage({ params }: Props) {
               <ImageGallery 
                 images={realizacja.images.gallery}
                 mainImage={realizacja.images.main}
+                mainAlt={realizacja.images.mainAlt}
                 title={realizacja.title}
               />
             </div>
