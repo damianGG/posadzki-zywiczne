@@ -88,6 +88,15 @@ export async function POST(request: Request) {
         await db.query("COMMIT");
         return Response.json({slug:old.slug});
       }
+      // Only accept reachable image assets from the configured Cloudinary account.
+      // No redirects: do not make network requests to destinations outside that account.
+      const checks = await Promise.all([p.images.main,...p.images.gallery.map(image=>image.url)].map(async url=>{
+        try {
+          const image=await fetch(url,{method:"HEAD",redirect:"error",cache:"no-store",signal:AbortSignal.timeout(6000)});
+          return image.ok && /^image\/(jpeg|png|webp)(?:;|$)/i.test(image.headers.get("content-type")||"");
+        } catch {return false;}
+      }));
+      if(checks.some(ok=>!ok)) {await db.query("ROLLBACK");return new Response(null,{status:422});}
       await db.query(`INSERT INTO public.realizacje
         (slug,title,h1,description,short_description,location,surface_area,project_type,technology,duration,
         tags,features,meta_description,og_title,og_description,images,faq,content)
