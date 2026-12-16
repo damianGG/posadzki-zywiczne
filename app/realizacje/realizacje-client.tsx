@@ -3,6 +3,7 @@ import type { Realizacja } from '@/types/realizacje';
 import Image from 'next/image';
 import Link from 'next/link';
 import { industrialProjects } from '@/lib/featured-projects';
+import { localServicePages, isProjectInCity } from '@/lib/local-service-pages';
 import { Button } from '@/components/ui/button';
 
 interface Props {
@@ -30,6 +31,10 @@ export default function RealizacjeClient({ realizacje, selectedCategory }: Props
   const filtered = realizacje.filter(project => active === 'przemysl'
     ? industrialProjects.has(project.slug)
     : !active || project.category === active);
+  const localCoverage = Object.values(localServicePages).map(page => ({
+    ...page,
+    count: realizacje.filter(project => isProjectInCity(project.location, page.city)).length,
+  }));
   const hasIndustry = realizacje.some(project => industrialProjects.has(project.slug));
 
   return (
@@ -51,6 +56,20 @@ export default function RealizacjeClient({ realizacje, selectedCategory }: Props
           </Button>
         ))}
       </nav>
+      <section className="mt-8 rounded-2xl border p-5 md:p-6" aria-labelledby="coverage-heading">
+        <h2 id="coverage-heading" className="text-xl font-semibold">Realizacje i oferta w Twoim mieście</h2>
+        <p className="mt-2 text-sm text-muted-foreground">Liczba opublikowanych projektów w danym mieście. Przejdź do oferty, aby zobaczyć także przykłady z regionu i zamówić wycenę.</p>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          {localCoverage.map(page => (
+            <li key={page.slug}>
+              <Link href={"/posadzki-zywiczne/" + page.slug} className="block rounded-xl border p-4 hover:border-primary">
+                <span className="block font-semibold">{page.city}</span>
+                <span className="mt-1 block text-sm text-muted-foreground">{page.count > 0 ? "Projekty w mieście: " + page.count : "Oferta i przykłady technologii"}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
       <section className="pb-12 pt-6 sm:pt-8" aria-label="Projekty">
         {filtered.length === 0 ? (
           <div className="py-16 text-center">
