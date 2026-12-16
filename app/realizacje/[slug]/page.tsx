@@ -36,11 +36,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: `${realizacja.title} | Realizacje Posadzek Żywicznych`,
-    description: realizacja.description,
+    description: realizacja.metaDescription || realizacja.description,
     keywords: realizacja.keywords.join(', '),
     openGraph: {
       title: realizacja.title,
-      description: realizacja.description,
+      description: realizacja.metaDescription || realizacja.description,
       url: `${SITE_URL}/realizacje/${slug}`,
       images: [
         {
@@ -78,7 +78,7 @@ export default async function RealizacjaDetailPage({ params }: Props) {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: realizacja.title,
-    description: realizacja.description,
+    description: realizacja.metaDescription || realizacja.description,
     image: absoluteUrl(realizacja.images.main),
     datePublished: realizacja.date,
     author: {
@@ -97,7 +97,7 @@ export default async function RealizacjaDetailPage({ params }: Props) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }}
       />
 
       <div className="guide-page w-full">
