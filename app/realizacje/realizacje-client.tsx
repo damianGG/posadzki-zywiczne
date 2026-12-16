@@ -12,7 +12,7 @@ interface Props {
 
 const categories = [
   'garaze', 'przemysl', 'balkony-tarasy', 'schody',
-  'domy-mieszkania', 'kuchnie', 'pomieszczenia-czyste',
+  'domy-mieszkania', 'kuchnie', 'pomieszczenia-czyste', 'esd', 'parkingi',
 ] as const;
 
 function projectFacts({ location, details }: Realizacja) {
@@ -28,9 +28,9 @@ function projectFacts({ location, details }: Realizacja) {
 export default function RealizacjeClient({ realizacje, selectedCategory }: Props) {
   const active = categories.find(category => category === selectedCategory);
   const filtered = realizacje.filter(project => active === 'przemysl'
-    ? industrialProjects.has(project.slug)
+    ? (industrialProjects.has(project.slug) || project.category === 'przemysl')
     : !active || project.category === active);
-  const hasIndustry = realizacje.some(project => industrialProjects.has(project.slug));
+  const hasIndustry = realizacje.some(project => (industrialProjects.has(project.slug) || project.category === 'przemysl'));
 
   return (
     <div className="site-shell pt-10 md:pt-16">
@@ -87,7 +87,7 @@ export default function RealizacjeClient({ realizacje, selectedCategory }: Props
                       </div>
                     )}
                     <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-zinc-950">
-                      {industrialProjects.has(project.slug) ? 'Przemysł' : getCategoryDisplayName(project.category)}
+                      {(industrialProjects.has(project.slug) || project.category === 'przemysl') ? 'Przemysł' : getCategoryDisplayName(project.category)}
                     </span>
                   </div>
                   <p className="mt-4 text-sm font-medium text-zinc-600">{projectFacts(project)}</p>
