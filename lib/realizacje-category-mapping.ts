@@ -26,6 +26,9 @@ export function getProjectTypeFromCategory(category: string): string {
     'kuchnie': 'posadzka-w-kuchni',
     'pomieszczenia-czyste': 'posadzka-w-gastronomii',
     'schody': 'posadzka-na-schodach',
+    'przemysl': 'przemysl',
+    'esd': 'esd',
+    'parkingi': 'parkingi',
   };
   return categoryMap[category] || 'posadzka-w-mieszkaniu';
 }
