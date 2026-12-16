@@ -11,6 +11,7 @@ export function getCategoryDisplayName(category: RealizacjaCategory): string {
     'balkony-tarasy': 'Balkony i Tarasy',
     'domy-mieszkania': 'Domy i Mieszkania',
     'pomieszczenia-czyste': 'Pomieszczenia Czyste',
+    'przemysl': 'Przemysł', 'esd': 'ESD', 'parkingi': 'Parkingi',
   };
   
   return names[category];
