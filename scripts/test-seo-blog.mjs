@@ -13,6 +13,22 @@ for (const brand of ["flowcrete", "sicon", "remmers", "sika"]) {
   assert.equal(post.seo.canonicalUrl, "https://www.posadzkizywiczne.com/blog/" + slug)
   assert.ok(!fs.existsSync("data/blog/" + slug.replace("garazy", "garaży") + ".json"))
 }
+let published = 0
+for (const dir of ["data/blog", "content/posts"]) {
+  if (!fs.existsSync(dir)) continue
+  for (const file of fs.readdirSync(dir).filter(name => name.endsWith(".json"))) {
+    const post = JSON.parse(fs.readFileSync(path.join(dir, file), "utf8"))
+    if (post.status !== "published") continue
+    published++
+    assert.doesNotMatch(post.content, /\/blog\/systemy-\w+-do-gara(?:ży|%C5%BCy)/i, file)
+    if (/garaz/.test(file)) {
+      const plain = post.content.replace(/<[^>]+>/g, "")
+      assert.doesNotMatch(plain, /cokoły[^.\n]{0,40}zł\/(?:mb|metr)/i, file)
+    }
+  }
+}
+console.log("Published blog files:", published)
+
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "seo-blog-"))
 const log = console.error
 try {
