@@ -19,8 +19,8 @@ export const articles: Record<string, Article> = {
     category: 'Porady',
     tags: ['porównanie systemów', 'Sika', 'Remmers', 'Sicon', 'Flowcrete', 'garaż']
   },
-  'systemy-flowcrete-do-garaży': {
-    id: 'systemy-flowcrete-do-garaży',
+  'systemy-flowcrete-do-garazy': {
+    id: 'systemy-flowcrete-do-garazy',
     title: 'Systemy Flowcrete do garażu – przemysłowa jakość dla najbardziej wymagających',
     category: 'Producenci',
     tags: ['Flowcrete', 'systemy posadzkowe', 'garaż', 'Deckshield', 'premium', 'przemysłowe']
@@ -31,8 +31,8 @@ export const articles: Record<string, Article> = {
     category: 'Producenci',
     tags: ['Flowcrete', 'balkony', 'tarasy', 'hydroizolacja', 'Deckshield', 'premium']
   },
-  'systemy-remmers-do-garaży': {
-    id: 'systemy-remmers-do-garaży',
+  'systemy-remmers-do-garazy': {
+    id: 'systemy-remmers-do-garazy',
     title: 'Systemy Remmers do garażu – niemiecka jakość w posadzkach żywicznych',
     category: 'Producenci',
     tags: ['Remmers', 'systemy posadzkowe', 'garaż', 'epoksyd', 'poliuretan', 'Remmers Polska']
@@ -43,8 +43,8 @@ export const articles: Record<string, Article> = {
     category: 'Producenci',
     tags: ['Remmers', 'balkony', 'tarasy', 'hydroizolacja', 'Multi-Top', 'PUR Aqua']
   },
-  'systemy-sicon-do-garaży': {
-    id: 'systemy-sicon-do-garaży',
+  'systemy-sicon-do-garazy': {
+    id: 'systemy-sicon-do-garazy',
     title: 'Systemy Sicon do garażu – polskie rozwiązania żywiczne',
     category: 'Producenci',
     tags: ['Sicon', 'systemy posadzkowe', 'garaż', 'epoksyd', 'poliuretan', 'polski producent']
@@ -55,8 +55,8 @@ export const articles: Record<string, Article> = {
     category: 'Producenci',
     tags: ['Sicon', 'pomieszczenia mieszkalne', 'salon', 'kuchnia', 'żywica w domu', 'epoksyd mieszkalny']
   },
-  'systemy-sika-do-garaży': {
-    id: 'systemy-sika-do-garaży',
+  'systemy-sika-do-garazy': {
+    id: 'systemy-sika-do-garazy',
     title: 'Systemy Sika do garażu – przegląd rozwiązań epoksydowych i poliuretanowych',
     category: 'Producenci',
     tags: ['Sika', 'systemy posadzkowe', 'garaż', 'SikaFloor', 'epoksyd', 'poliuretan']

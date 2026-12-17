@@ -77,6 +77,16 @@ export default function BlogArticleDynamic({ post, allPosts }: BlogArticleDynami
           <div className="mb-4"><Badge>{post.category}</Badge></div>
           <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 leading-tight">{post.title}</h1>
           <p className="text-xl text-muted-foreground mb-6 leading-relaxed">{post.excerpt}</p>
+          {/\d[\s\u00a0]*(?:zł|PLN)/i.test(post.content) && !/\bnetto\b/i.test(post.content) && (
+            <aside className="mb-6 rounded-xl border p-4 text-sm">
+              <strong>Jak czytać ceny w poradniku?</strong>{" "}
+              { /\bbrutto\b/i.test(post.content)
+                ? "Kwoty oznaczone jako brutto zawierają VAT."
+                : "Przy kwotach bez oznaczenia netto lub brutto sposób rozliczenia VAT wymaga potwierdzenia." }{" "}
+              <Link className="underline" href="/kalkulator">Nasz kalkulator</Link> podaje ceny netto.
+              {/gara[żz]/i.test(post.title) && " W standardowej wycenie garażu cokół jest w cenie."} Dokładny zakres prac i cenę brutto potwierdzamy w ofercie.
+            </aside>
+          )}
 
           <div className="flex flex-wrap items-center justify-between gap-4 py-4 border-t border-b">
             <div className="flex items-center space-x-6 text-sm text-muted-foreground">
