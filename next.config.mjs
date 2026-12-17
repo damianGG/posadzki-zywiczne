@@ -33,6 +33,11 @@ const nextConfig = {
                 destination: '/blog/posadzki-zywiczne-sokolow-glogow-rzeszow-okolice',
                 permanent: true,
             },
+            ...["flowcrete", "sicon", "remmers", "sika"].map(brand => ({
+                source: `/blog/systemy-${brand}-do-gara%C5%BCy`,
+                destination: `/blog/systemy-${brand}-do-garazy`,
+                permanent: true,
+            })),
             ...cloudinaryRedirects,
         ];
     },

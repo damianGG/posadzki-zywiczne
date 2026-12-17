@@ -5,6 +5,14 @@ import os from "node:os"
 import path from "node:path"
 
 const root = process.cwd()
+for (const brand of ["flowcrete", "sicon", "remmers", "sika"]) {
+  const slug = "systemy-" + brand + "-do-garazy"
+  const post = JSON.parse(fs.readFileSync("data/blog/" + slug + ".json", "utf8"))
+  assert.equal(post.slug, slug)
+  assert.equal(post.status, "published")
+  assert.equal(post.seo.canonicalUrl, "https://www.posadzkizywiczne.com/blog/" + slug)
+  assert.ok(!fs.existsSync("data/blog/" + slug.replace("garazy", "garaży") + ".json"))
+}
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "seo-blog-"))
 const log = console.error
 try {
