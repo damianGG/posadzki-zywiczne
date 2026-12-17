@@ -1,0 +1,17 @@
+name: SEO sitemap check
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/audit-seo-sitemap.mjs
+permissions:
+  contents: read
+jobs:
+  sitemap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node scripts/audit-seo-sitemap.mjs
