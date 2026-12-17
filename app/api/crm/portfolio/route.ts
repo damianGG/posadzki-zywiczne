@@ -1,3 +1,4 @@
+import { projectService } from "@/lib/project-service";
 import { createHmac, createHash, timingSafeEqual } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { getPool } from "@/lib/db";
@@ -108,6 +109,10 @@ export async function POST(request: Request) {
     } catch (e) {await db.query("ROLLBACK");throw e;} finally {db.release();}
   } catch {return new Response(null,{status:503});}
   // The committed record is authoritative even if cache invalidation fails.
+  try {
+    const service = projectService(p.category)
+    if (service) revalidatePath(service.href)
+  } catch {}
   try {revalidatePath("/");revalidatePath("/realizacje");revalidatePath("/realizacje/"+slug);revalidatePath("/posadzki-zywiczne/[city]","page");revalidatePath("/sitemap.xml");} catch {}
   return Response.json({slug},{status:201});
 }

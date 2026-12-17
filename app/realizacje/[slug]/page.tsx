@@ -1,3 +1,5 @@
+import { projectService } from "@/lib/project-service";
+import { productionHall } from "@/lib/featured-projects";
 import { getAllRealizacje, getRealizacjaBySlug, getCategoryDisplayName } from '@/lib/realizacje';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
@@ -65,6 +67,7 @@ export default async function RealizacjaDetailPage({ params }: Props) {
     notFound();
   }
 
+  const service = projectService(realizacja.slug === productionHall ? "przemysl" : realizacja.category);
   const localService = Object.values(localServicePages).find(page => isProjectInCity(realizacja.location, page.city));
 
   // Get related projects from the same category
@@ -131,12 +134,13 @@ export default async function RealizacjaDetailPage({ params }: Props) {
               </h1>
 
               <div className="flex flex-wrap gap-6 text-gray-600 mb-8">
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                   </svg>
                   <span>{realizacja.location}</span>
+                  {service && <Link className="font-medium text-primary underline underline-offset-4" href={service.href}>{service.label}</Link>}
                   {localService && (
                     <Link href={`/posadzki-zywiczne/${localService.slug}`} className="font-medium text-primary underline underline-offset-4">
                       Posadzki żywiczne {localService.cityLocative} – oferta

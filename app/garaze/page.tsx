@@ -1,3 +1,5 @@
+import { garageCase, garageCasePrice, garageCasePerM2 } from "@/lib/calculator-terms";
+import { localServicePages, isProjectInCity } from "@/lib/local-service-pages";
 import OilDemo from "./components/oil-test/OilDemo";
 import Image from "next/image";
 import ServiceHero from "@/components/service-hero";
@@ -16,7 +18,7 @@ const heroImage = "https://res.cloudinary.com/dvvqfkmsw/image/upload/v1793190382
 
 export const metadata: Metadata = {
   title: "Posadzka żywiczna do garażu – cena, zdjęcia i kalkulator",
-  description: "Zobacz wykonane garaże, kolory i wykończenia. Sprawdź przykład ceny 45 m² za 7 500 zł netto i oblicz orientacyjny koszt swojego garażu.",
+  description: `Zobacz wykonane garaże, kolory i wykończenia. Sprawdź przykład ceny ${garageCase.area} m² za ${garageCasePrice} netto i oblicz koszt swojego garażu.`,
   keywords: "posadzka żywiczna do garażu, posadzki garażowe, żywica do garażu, płatki dekoracyjne, wycena garażu",
   alternates: { canonical: absoluteUrl("/garaze") },
   openGraph: {
@@ -44,7 +46,7 @@ const faqs = [
   },
   {
     q: "Ile kosztuje posadzka żywiczna w garażu?",
-    a: "Koszt zależy od metrażu, stanu betonu, wymaganych napraw, rodzaju wykończenia i zakresu cokołów. Przykładowy garaż 45 m² wykonaliśmy za 7 500 zł netto. To przykład konkretnej realizacji, nie uniwersalny cennik.",
+    a: `Koszt zależy od metrażu, betonu, napraw i wykończenia. Cokół jest w cenie. Przykładowy garaż ${garageCase.area} m² wykonaliśmy za ${garageCasePrice} netto. Aktualną wycenę przygotujemy dla Twojego podłoża.`,
   },
   {
     q: "Czy posadzka żywiczna jest śliska?",
@@ -76,6 +78,8 @@ export default async function GaragePage() {
     ...featuredSlugs.flatMap((slug) => allGarageProjects.filter((project) => project.slug === slug)),
     ...allGarageProjects.filter((project) => !featuredSlugs.includes(project.slug)),
   ].slice(0, 6);
+  const garageCities = Object.values(localServicePages).filter(city =>
+    allGarageProjects.some(project => isProjectInCity(project.location, city.city)))
   const photoRoot = "/chatgpt-realizacje/posadzka-zywiczna-garaz-100m2-przemysl-ral7035/";
   const detailPhotos = [
     { url: photoRoot + "przemysl-garaz-100m2-wykonczenie-cokolu.jpg", alt: "Cokół i faktura szarej posadzki z płatkami w narożniku garażu w Przemyślu", caption: "Cokół i narożnik · Przemyśl", question: "Jak wykończymy styk ze ścianą?", answer: "Na zdjęciu widać cokół dopasowany do posadzki. Jego wysokość, przygotowanie ściany i uszczelnienie połączenia ustalamy w zakresie wyceny." },
@@ -107,8 +111,8 @@ export default async function GaragePage() {
             <h2 className="home-title" id="garaz-cena">Ile kosztuje posadzka żywiczna w garażu?</h2>
             <p>Wpisz metraż i wybierz podłoże. Ostateczny koszt potwierdzimy po sprawdzeniu betonu i ustaleniu wykończenia.</p>
             <div className="cost-example">
-              <p>Przykład zrealizowanego garażu · 45 m²</p>
-              <p><strong>7 500 zł</strong> netto · ok. 167 zł/m²</p>
+              <p>Przykład zrealizowanego garażu · {garageCase.area} m²</p>
+              <p><strong>{garageCasePrice}</strong> netto · ok. {garageCasePerM2} zł/m²</p>
               <p className="mt-4">W tej cenie wyszlifowaliśmy, zaszpachlowaliśmy i zagruntowaliśmy beton. Osadziliśmy kratkę odpływową, wykonaliśmy posadzkę i cokoły oraz uszczelniliśmy styk ze ścianą.</p>
               <p className="mt-3 text-sm">To cena historyczna. Na zdjęciach pokazujemy inne garaże.</p>
             </div>
@@ -154,6 +158,9 @@ export default async function GaragePage() {
             Zobacz nasze zdjęcia w <Link href="/realizacje" className="font-semibold underline">galerii realizacji</Link>.
           </div>
         )}
+        {garageCities.length > 0 && <nav aria-label="Oferta lokalna dla garaży" className="mt-7 flex flex-wrap gap-5">
+          {garageCities.map(city => <Link key={city.slug} className="font-semibold underline underline-offset-4" href={"/posadzki-zywiczne/" + city.slug}>Wykonanie posadzki {city.cityLocative}</Link>)}
+        </nav>}
       </section>
 
       {detailPhotos.length > 0 && (
