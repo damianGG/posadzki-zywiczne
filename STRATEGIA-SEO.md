@@ -8,7 +8,8 @@ Przeczytaj rejestr i ostatnie PR-y na main. Wybierz pierwsze otwarte P0, potem P
 ## Rejestr • 17.12.2026
 - [x] P0-01 | Treść trzech poradników garażowych. Cokół w cenie, kwoty netto, zakres przykładu 45 m² za 7 500 zł, linki do oferty i kalkulatora. Zasady w [calculator-terms](lib/calculator-terms.ts). Pliki i test w [teście SEO](scripts/test-seo-blog.mjs).
 - [x] P0-02 | [Indeks bloga](lib/blog.ts) pomija błędny JSON i loguje jego ścieżkę. Test lokalny `node scripts/test-seo-blog.mjs` na Node 24 przeszedł dla obu katalogów, błędnego JSON i szkicu.
-- [ ] P0-03 | Po wdrożeniu sprawdź status Vercel, trzy URL z testu i /sitemap.xml na www. Zapisz SHA, datę i wynik. Osobno potwierdź wybrane przez Google canonicale w GSC.
+- [x] P0-03a | 17.12.2026 • [PR #134](https://github.com/damianGG/posadzki-zywiczne/pull/134) • a64f1f0 • [Lighthouse Mobile](https://github.com/damianGG/posadzki-zywiczne/actions/runs/50054554954) przeszedł. Vercel dpl_AW1zNL49oz7ijjB64Kaqstqnkstq READY. Na www wszystkie trzy poradniki z testu zwróciły HTTP 200, zawierały 7 500 zł netto, cokół w cenie i własny canonical, bez meta noindex. /sitemap.xml HTTP 200, identyczny zbiór 272 URL przed i po, w tym 193 wpisy blogowe.
+- [ ] P0-03b | Po ponownym crawlowaniu sprawdź canonical wybrany przez Google w inspekcji GSC dla trzech wpisów. Do tego czasu przejdź do P0-04. Kontrola 7 dni – 24.12.2026, 28 pełnych dni – 15.01.2027 po uzupełnieniu danych GSC.
 - [ ] P0-04 | Przejdź wszystkie adresy z produkcyjnej mapy. Raportuj 3xx, 4xx, 5xx, noindex i obcy canonical. Przy wykryciu błędu popraw źródło linków i dodaj test.
 - [ ] P0-05 | Sprawdź pozostałe wpisy w data/blog i content/posts pod kątem dopłat, netto/brutto i obietnic gwarancji. Porównaj ofertę z kalkulatorem, PDF i formularzem mobilnym. Nie zmieniaj historycznych kwot.
 - [ ] P1-01 | Podłącz wspólne zasady wyceny do treści dynamicznych. Uruchamiaj test SEO w CI na zgodnej wersji Node.
