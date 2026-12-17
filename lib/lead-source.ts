@@ -16,7 +16,7 @@ export function classify(url: URL, referrer: string) {
 }
 
 // Keep only the public landing path and channel for this tab, without cookies or a visitor ID.
-export function entry() {
+export function entry(submitting = false) {
   const u = new URL(window.location.href)
   const path = /^\/[a-z0-9/-]{0,180}$/.test(u.pathname) && !/^\/(admin|api|private)(\/|$)/.test(u.pathname) ? u.pathname : '/'
   const channel = classify(u, document.referrer)
@@ -26,7 +26,8 @@ export function entry() {
     const old = JSON.parse(sessionStorage.getItem(key) || 'null')
     const campaign = ['utm_source','utm_medium','utm_campaign','gclid','gbraid','wbraid'].some(k => u.searchParams.has(k))
     const internal = !document.referrer || new URL(document.referrer).origin === u.origin
-    if (old && internal && !campaign && current.at - old.at < 1800000) return { path: String(old.path), channel: String(old.channel) }
+    // document.referrer still points to Google after Next.js client navigation.
+    if (old && (internal || submitting) && !campaign && current.at >= old.at && current.at - old.at < 1800000) return { path: String(old.path), channel: String(old.channel) }
     sessionStorage.setItem(key, JSON.stringify(current))
   } catch {}
   return { path, channel }

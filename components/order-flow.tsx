@@ -161,7 +161,7 @@ export default function OrderFlow({ heading = "h2" }: { heading?: "h1" | "h2" })
     if (focusError.current) return;
 
     const payload = {
-      entry: entry(),
+      entry: entry(true),
       placeId: place.id,
       lookId: look.id,
       name: name.trim(),

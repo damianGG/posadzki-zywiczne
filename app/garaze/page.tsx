@@ -1,3 +1,4 @@
+import PortfolioStats from "@/components/portfolio-stats";
 import { garageCase, garageCasePrice, garageCasePerM2 } from "@/lib/calculator-terms";
 import { localServicePages, isProjectInCity } from "@/lib/local-service-pages";
 import OilDemo from "./components/oil-test/OilDemo";
@@ -137,6 +138,7 @@ export default async function GaragePage() {
             Wszystkie realizacje <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
+        <PortfolioStats projects={allGarageProjects} garages />
         {projects.length > 0 ? (
           <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {projects.map((project) => (

@@ -80,7 +80,7 @@ function mapToRealizacja(data: RealizacjaData): Realizacja {
     metaDescription: data.meta_description,
     category,
     location: data.location,
-    date: data.created_at || new Date().toISOString(),
+    date: data.created_at || "",
     tags: data.tags || [],
     images: {
       main: finalMainImage,
@@ -115,7 +115,7 @@ export const getAllRealizacje = cache(async (requireDatabase = false): Promise<R
     });
 
     if (result.success && result.data) {
-      databaseProjects = result.data.map(mapToRealizacja);
+      databaseProjects = result.data.filter(row => row.publication_status === "published").map(mapToRealizacja);
     } else {
       if (requireDatabase) throw new Error('Nie można pobrać kompletnej listy realizacji.');
       console.error('Error loading realizacje from database:', result.error);
@@ -192,7 +192,7 @@ export async function getRealizacjaBySlug(slug: string): Promise<Realizacja | nu
   try {
     const result = await getRealizacjaBySlugFromDB(slug);
     
-    if (!result.success || !result.data) {
+    if (!result.success || !result.data || result.data.publication_status !== "published") {
       return chatgptRealizacje.find(project => project.slug === slug) || null;
     }
 
