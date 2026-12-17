@@ -66,6 +66,14 @@ export function getRelatedService(post: BlogPost): { href: string; title: string
     "czy-posadzka-zywiczna-nadaje-sie-na-taras": { href: "/posadzki-zywiczne-na-balkony", title: "Posadzki na balkony i tarasy", description: "Zobacz wykończenia i zasady doboru systemu zewnętrznego." },
   }
   if (Object.prototype.hasOwnProperty.call(editorial, post.id)) return editorial[post.id]
+  // Match the main subject before incidental words in the article body.
+  const subject = normalize(post.title + " " + post.id)
+  if (/\b(hal[aeiy]|halach|magazyn[a-z]*)\b/.test(subject) && !/garaz|balkon|taras/.test(subject)) {
+    return {href:"/hale-magazyny", title:"Posadzki do hal i magazynów", description:"Porównaj systemy do ruchu wózków, stref mokrych i produkcji."}
+  }
+  if (/garaz/.test(subject) && !/balkon|taras|parking/.test(subject)) {
+    return {href:"/garaze", title:"Posadzka żywiczna do garażu", description:"Zobacz wykończenia i oblicz cenę z cokołem."}
+  }
   const topic = normalize([post.title, post.excerpt, post.category, ...post.tags, post.content.slice(0, 2000)].join(" "))
   if (/kamienn(y|ego|ym|e) dywan/.test(topic)) {
     return {

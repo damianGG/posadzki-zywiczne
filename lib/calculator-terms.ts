@@ -16,3 +16,9 @@ export function applyConfirmedServiceTerms<T extends { service_id: string; is_in
     ? { ...service, is_included_in_floor_price: true }
     : service;
 }
+
+// Historical project, independent of the current rate table.
+export const garageCase = { area: 45, net: 7500 } as const;
+export const garageCasePrice = garageCase.net.toLocaleString("pl-PL", {useGrouping:true}).replace(/\s/g," ") + " zł";
+export const garageCasePerM2 = Math.round(garageCase.net / garageCase.area);
+export const garageTerms = "Kalkulator podaje ceny netto. W standardowej wycenie garażu cokół jest w cenie. Zakres prac i cenę brutto potwierdzamy w ofercie.";

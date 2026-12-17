@@ -1,3 +1,4 @@
+import { garageCase, garageCasePrice, garageTerms } from "@/lib/calculator-terms";
 import ServiceHero from "@/components/service-hero";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -121,7 +122,7 @@ export default async function LocalServicePage({ params }: Props) {
       <ServiceHero
         path={"/posadzki-zywiczne/" + page.slug} eyebrow="Wykonanie i renowacja"
         title={"Posadzki żywiczne " + page.city}
-        description="Powiedz, co najtrudniej Ci dziś domyć i jak korzystasz z podłogi. Dobierzemy fakturę, zaplanujemy prace i ustalimy termin powrotu do codziennych zajęć."
+        description={page.slug === "krakow" ? "Planujesz garaż, balkon lub halę w Krakowie? Zobacz nasze prace, porównaj wykończenia i prześlij zdjęcia podłoża do wyceny." : page.slug === "rzeszow" ? "Od garażu po halę produkcyjną w Rzeszowie. Zobacz, jak przygotowujemy beton i dobieramy fakturę do ruchu i częstotliwości mycia." : "Powiedz, co najtrudniej Ci dziś domyć i jak korzystasz z podłogi. Dobierzemy fakturę, zaplanujemy prace i ustalimy termin powrotu do codziennych zajęć."}
         image={projects[0]?.images.main || "/hala-wegrzce.webp"}
         alt={projects[0]?.title || "Posadzka w hali w Węgrzcach koło Krakowa"}
         location={projects[0]?.location || "Hala · Węgrzce koło Krakowa"} project={projects[0]?.slug}
@@ -214,15 +215,15 @@ export default async function LocalServicePage({ params }: Props) {
         <div className="grid gap-6 rounded-2xl border bg-muted/30 p-6 md:grid-cols-2 md:items-center md:p-8">
           <div>
             <h2 id="local-cost-heading" className="text-2xl font-bold md:text-3xl">Ile kosztuje posadzka żywiczna {page.cityLocative}?</h2>
-            <p className="mt-3 leading-relaxed text-muted-foreground">Cena zależy od metrażu, stanu betonu, systemu, cokołów i zakresu napraw. Do wstępnej kalkulacji garażu możesz użyć naszego kalkulatora bez podawania danych kontaktowych.</p>
+            <p className="mt-3 leading-relaxed text-muted-foreground">Cena zależy od metrażu, stanu betonu, systemu i zakresu napraw. {garageTerms}</p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link href="/kalkulator?typ=garaz" className="rounded-lg bg-primary px-5 py-3 font-semibold text-primary-foreground">Oblicz koszt garażu</Link>
               <Link href={quote} className="rounded-lg border bg-background px-5 py-3 font-semibold">Wyceń inny obiekt</Link>
             </div>
           </div>
           <div className="rounded-xl border bg-background p-5">
-            <p className="text-sm font-medium text-muted-foreground">Przykład z naszego portfolio – garaż 45 m²</p>
-            <p className="mt-2 text-3xl font-bold">7 500 zł netto</p>
+            <p className="text-sm font-medium text-muted-foreground">Przykład z naszego portfolio – garaż {garageCase.area} m²</p>
+            <p className="mt-2 text-3xl font-bold">{garageCasePrice} netto</p>
             <p className="mt-3 text-sm text-muted-foreground">Historyczna cena konkretnego zlecenia, a nie aktualny cennik lokalny. Zakres obejmował przygotowanie podłoża, żywicę, kratkę, cokoły i uszczelnienie.</p>
             <Link href="/garaze#cena" className="mt-4 inline-block font-semibold text-primary underline underline-offset-4">Zobacz zakres przykładowej realizacji</Link>
           </div>

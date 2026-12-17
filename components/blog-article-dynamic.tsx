@@ -1,3 +1,4 @@
+import { garageTerms, CALCULATOR_PRICE_TERMS } from "@/lib/calculator-terms"
 import Image from "next/image"
 import Link from "next/link"
 import { Calendar, Clock, ArrowLeft, Share2 } from "lucide-react"
@@ -83,8 +84,8 @@ export default function BlogArticleDynamic({ post, allPosts }: BlogArticleDynami
               { /\bbrutto\b/i.test(post.content)
                 ? "Kwoty oznaczone jako brutto zawierają VAT."
                 : "Przy kwotach bez oznaczenia netto lub brutto sposób rozliczenia VAT wymaga potwierdzenia." }{" "}
-              <Link className="underline" href="/kalkulator">Nasz kalkulator</Link> podaje ceny netto.
-              {/gara[żz]/i.test(post.title) && " W standardowej wycenie garażu cokół jest w cenie."} Dokładny zakres prac i cenę brutto potwierdzamy w ofercie.
+              {/gara[żz]/i.test(post.title) ? garageTerms : "W kalkulatorze stosujemy następujące zasady. " + CALCULATOR_PRICE_TERMS.vat_note}{" "}
+              <Link className="underline" href="/kalkulator">Oblicz koszt posadzki</Link>
             </aside>
           )}
 

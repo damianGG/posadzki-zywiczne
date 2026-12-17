@@ -1295,81 +1295,81 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
         doc.text(`Nr: ${numerKosztorysu}`, 20, yPosition + 6)
         doc.text(`Data: ${dataKosztorysu}`, 20, yPosition + 12)
 
-        yPosition += 25
+        yPosition += 20
 
         // Dane pomieszczenia
         doc.setFontSize(14)
         doc.setFont(pdfFontFamily, "bold")
         doc.text(formatTextForPDF("DANE POMIESZCZENIA"), 20, yPosition)
-        yPosition += 10
+        yPosition += 8
 
         doc.setFontSize(11)
         doc.setFont(pdfFontFamily, "normal")
 
         if (wybraneRodzajPomieszczenieObj) {
             doc.text(formatTextForPDF(`Typ pomieszczenia: ${wybraneRodzajPomieszczenieObj.nazwa}`), 20, yPosition)
-            yPosition += 6
+            yPosition += 5.5
         }
 
         if (wybranyStanBetonuObj && shouldShowConcreteStep) {
-            doc.text(formatTextForPDF(`Stan podloza: ${wybranyStanBetonuObj.nazwa}`), 20, yPosition)
-            yPosition += 6
+            doc.text(formatTextForPDF(`Stan podłoża: ${wybranyStanBetonuObj.nazwa}`), 20, yPosition)
+            yPosition += 5.5
         }
 
         if (trybWymiarow === "wymiary") {
-            doc.text(formatTextForPDF(`Dlugosc: ${wymiary.dlugosc} m`), 20, yPosition)
-            yPosition += 6
-            doc.text(formatTextForPDF(`Szerokosc: ${wymiary.szerokosc} m`), 20, yPosition)
-            yPosition += 6
+            doc.text(formatTextForPDF(`Długość: ${wymiary.dlugosc} m`), 20, yPosition)
+            yPosition += 5.5
+            doc.text(formatTextForPDF(`Szerokość: ${wymiary.szerokosc} m`), 20, yPosition)
+            yPosition += 5.5
         }
 
         doc.text(formatTextForPDF(`Powierzchnia: ${powierzchnia.toFixed(2)} m²`), 20, yPosition)
         if (obwod) {
-            yPosition += 6
-            doc.text(formatTextForPDF(`Obwod: ${obwod} m`), 20, yPosition)
+            yPosition += 5.5
+            doc.text(formatTextForPDF(`Obwód: ${obwod} m`), 20, yPosition)
         }
 
-        yPosition += 20
+        yPosition += 12
 
         // Wybrana posadzka
         doc.setFontSize(14)
         doc.setFont(pdfFontFamily, "bold")
         doc.text(formatTextForPDF("SPECYFIKACJA POSADZKI"), 20, yPosition)
-        yPosition += 10
+        yPosition += 8
 
         doc.setFontSize(11)
         doc.setFont(pdfFontFamily, "normal")
         doc.text(formatTextForPDF(`Rodzaj: ${wybranaPosadzka.nazwa}`), 20, yPosition)
-        yPosition += 6
+        yPosition += 5.5
         doc.text(formatTextForPDF(`Powierzchnia: ${wybranyRodzajPowierzchniObj.nazwa}`), 20, yPosition)
-        yPosition += 6
+        yPosition += 5.5
         doc.text(formatTextForPDF(`Kolor: ${wybranyKolorObj.nazwa}`), 20, yPosition)
-        yPosition += 6
+        yPosition += 5.5
         doc.text(
-            formatTextForPDF(`Cena podstawowa: ${wybranyRodzajPowierzchniObj.cenaZaM2.toFixed(2)} zl netto/m²`),
+            formatTextForPDF(`Cena podstawowa: ${wybranyRodzajPowierzchniObj.cenaZaM2.toFixed(2)} zł netto/m²`),
             20,
             yPosition,
         )
         if (wybranyKolorObj.cenaDodatkowa > 0) {
-            yPosition += 6
-            doc.text(formatTextForPDF(`Doplata za kolor: ${wybranyKolorObj.cenaDodatkowa.toFixed(2)} zl netto/m²`), 20, yPosition)
+            yPosition += 5.5
+            doc.text(formatTextForPDF(`Dopłata za kolor: ${wybranyKolorObj.cenaDodatkowa.toFixed(2)} zł netto/m²`), 20, yPosition)
         }
 
-        yPosition += 20
+        yPosition += 12
 
         // Szczegółowa kalkulacja
         doc.setFontSize(14)
         doc.setFont(pdfFontFamily, "bold")
-        doc.text(formatTextForPDF("SZCZEGOLOWA KALKULACJA"), 20, yPosition)
-        yPosition += 10
+        doc.text(formatTextForPDF("SZCZEGÓŁOWA KALKULACJA"), 20, yPosition)
+        yPosition += 8
 
         const tablePositionX = 20
-        const tablePositionWidth = 60
+        const tablePositionWidth = 62
         const tableQtyX = 85
-        const tableUnitX = 110
-        const tablePriceX = 140
-        const tableValueX = 170
-        const tableRowLineHeight = 6
+        const tableUnitX = 106
+        const tablePriceX = 133
+        const tableValueX = pageWidth - 20
+        const tableRowLineHeight = 5
 
         const renderPdfRow = (
             positionLabel: string,
@@ -1379,13 +1379,17 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
             value: string,
         ) => {
             const positionLines = doc.splitTextToSize(formatTextForPDF(positionLabel), tablePositionWidth)
+            const rowHeight = Math.max(positionLines.length, 1) * tableRowLineHeight
+            if (yPosition + rowHeight > pageHeight - 15) {
+                doc.addPage()
+                yPosition = 20
+            }
             doc.text(positionLines, tablePositionX, yPosition)
             doc.text(quantity, tableQtyX, yPosition)
             doc.text(unit, tableUnitX, yPosition)
             doc.text(unitPrice, tablePriceX, yPosition)
-            doc.text(value, tableValueX, yPosition)
-            const rowHeight = Math.max(positionLines.length, 1) * tableRowLineHeight
-            yPosition += rowHeight + 2
+            doc.text(value, tableValueX, yPosition, { align: "right" })
+            yPosition += rowHeight + 1
         }
 
         // Tabela - nagłówki
@@ -1395,9 +1399,9 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
         doc.text(formatTextForPDF("Ilość"), tableQtyX, yPosition)
         doc.text(formatTextForPDF("Jednostka"), tableUnitX, yPosition)
         doc.text(formatTextForPDF("Cena netto"), tablePriceX, yPosition)
-        doc.text(formatTextForPDF("Wartość netto"), tableValueX, yPosition)
+        doc.text(formatTextForPDF("Wartość netto"), tableValueX, yPosition, { align: "right" })
 
-        yPosition += 5
+        yPosition += 3
         doc.line(20, yPosition, pageWidth - 20, yPosition)
         yPosition += 8
 
@@ -1435,20 +1439,27 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
         const isFlatRate = pdfCalculation.items[0]?.unit === "ryczalt"
         const flatRateAmount = isFlatRate ? pdfCalculation.items[0].amount_pln : 0
         const units: Record<string, string> = { m2: "m²", mb: "mb", kpl: "kpl", ryczalt: "ryczałt" }
+        doc.setFont(pdfFontFamily, "normal")
         pdfCalculation.items.forEach((item) => {
             renderPdfRow(
                 item.name + (item.unit === "ryczalt" ? " (ryczałt)" : ""),
                 item.included_in_floor_price ? "-" : item.quantity.toFixed(2),
                 item.included_in_floor_price ? "-" : units[item.unit],
-                item.included_in_floor_price ? "w cenie posadzki" : item.unit_price_pln.toFixed(2) + " zl",
-                item.amount_pln.toFixed(2) + " zl",
+                item.included_in_floor_price ? "w cenie" : item.unit_price_pln.toFixed(2) + " zł",
+                item.amount_pln.toFixed(2) + " zł",
             )
         })
 
+        // Keep the summary with the terms, including on longer estimates.
+        const summaryHeight = 10 + 8 + 11 + (discountPercent > 0 ? 6 : 0) + 8
+        if (yPosition + summaryHeight > pageHeight - PDF_FOOTER_RESERVED_HEIGHT) {
+            doc.addPage()
+            yPosition = 18
+        }
         // Linia podsumowania
-        yPosition += 5
+        yPosition += 2
         doc.line(20, yPosition, pageWidth - 20, yPosition)
-        yPosition += 10
+        yPosition += 8
 
         const pdfCost = discountPercent ? kosztPoRabacie : kosztCalkowity
         const pdfCostPerM2 = powierzchnia > 0 ? pdfCost / powierzchnia : 0
@@ -1457,17 +1468,17 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
         doc.setFontSize(12)
         doc.setFont(pdfFontFamily, "bold")
         doc.text(formatTextForPDF("PODSUMOWANIE"), 20, yPosition)
-        yPosition += 10
+        yPosition += 8
 
         doc.setFontSize(11)
         doc.setFont(pdfFontFamily, "normal")
         doc.text(formatTextForPDF(`Koszt całkowity: ${pdfCost.toFixed(2)} zł netto`), 20, yPosition)
-        yPosition += 6
+        yPosition += 5.5
         doc.text(formatTextForPDF(`Koszt za m²: ${pdfCostPerM2.toFixed(2)} zł netto/m²`), 20, yPosition)
-        yPosition += 6
+        yPosition += 5.5
         if (discountPercent > 0) {
             doc.text(formatTextForPDF(`${discountConfig.message} (${discountPercent}%).`), 20, yPosition)
-            yPosition += 6
+            yPosition += 5.5
         }
         if (isFlatRate) {
             doc.text(
@@ -1477,14 +1488,6 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
                 20,
                 yPosition,
             )
-        }
-
-        yPosition += 20
-
-        // Firma i kontakt w kolorowym footer
-        if (yPosition > pageHeight - PDF_FOOTER_RESERVED_HEIGHT) {
-            doc.addPage()
-            yPosition = 20
         }
 
         // Footer z informacjami o firmie
