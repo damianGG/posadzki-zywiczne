@@ -21,7 +21,7 @@ Przeczytaj rejestr i ostatnie PR-y na main. Wybierz pierwsze otwarte P0, potem P
 - [ ] P1-02b | Przy następnej zaakceptowanej realizacji sprawdź zapis w rzeczywistym CRM i widoczność po publikacji. Nie publikowano fikcyjnego zlecenia.
 - [x] P1-03 | [Analiza GSC](docs/seo-p1-2026-12-17.md). Uzupełniono linki lokalne i usługowe. Test mobilny pięciu stref hali, symulacji oleju i ponownego rozlania. Na stronie brak filmu z rzeczywistego mycia garażu.
 - [ ] P1-03b | Po otrzymaniu nagrania z mycia garażu sprawdź jego odtwarzanie na telefonie i wpływ na wydajność.
-- [ ] P1-04 | Zweryfikuj wdrożenie strony i powtórz test PDF.
+- [x] P1-04 | 17.12.2026 • [PR #136](https://github.com/damianGG/posadzki-zywiczne/pull/136) • 03106c1 Vercel READY, [Lighthouse Mobile](https://github.com/damianGG/posadzki-zywiczne/actions/runs/50087781102) i [test SEO](https://github.com/damianGG/posadzki-zywiczne/actions/runs/50087781169) przeszły. Na produkcji 7/7 próbek HTTP 200 z właściwym canonicalem i oczekiwanymi odnośnikami lub treścią (garaże, hale, Kraków, Rzeszów, 2 poradniki i realizacja hali). Ponowny test P1-00a na www w Chromium 390 × 844 – formularz i PDF 9 000 zł netto, 200 zł/m², cokół w cenie, 1 strona zamiast 2 i oddzielne kolumny. Monitoruj GSC po 28 pełnych dniach. Otwarte P1-00b, P1-02b i P1-03b.
 - [ ] P2-01 | Po 7 i 28 dniach od produkcji porównaj te same zapytania i urządzenia. Połącz wejścia z kwalifikowanymi zapytaniami i przychodem w CRM.
 - [ ] P2-02 | Publikuj zagregowane dane CRM z okresem, liczebnością, zakresem i metodą. Sprawdzaj sezonowość i aktualizuj stare poradniki.
 
