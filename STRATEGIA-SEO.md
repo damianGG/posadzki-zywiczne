@@ -27,7 +27,7 @@ Przeczytaj rejestr i ostatnie PR-y na main. Wybierz pierwsze otwarte P0, potem P
 - [ ] P2-01c | Po raportach dopisz wyniki, sprawdź czy formularz dostarcza realne zgłoszenia i oceń zmiany po sezonie.
 - [x] P2-02a | Statystyki metraży /garaze#metraze oraz /realizacje#metraze i odnośnik z poradnika kosztowego. Liczymy raz na opublikowany adres ze zdjęciem. Wymagany pojedynczy dodatni metraż i data wpisu. Próg 5 dla każdej prezentowanej grupy, w tym osobnego zestawienia publikacji z CRM. Bez publicznych danych finansowych klientów. Testy scripts/test-p2.mjs.
 - [ ] P2-02b | Po otrzymaniu wystarczającej próby jednorodnych zleceń sprawdź możliwość raportu cenowego. Do sezonowości prac potrzebne daty wykonania. Data wpisu służy wyłącznie do opisu portfolio.
-- [ ] P2-03 | Zweryfikuj publiczne agregaty po wdrożeniu.
+- [x] P2-03 | 17.12.2026 • [PR #137](https://github.com/damianGG/posadzki-zywiczne/pull/137) • a78792d, Vercel READY, [test mobilny](https://github.com/damianGG/posadzki-zywiczne/actions/runs/50102714300) i [test SEO](https://github.com/damianGG/posadzki-zywiczne/actions/runs/50102714013) przeszły. Na produkcji sprawdzono HTTP 200 dla obu zestawień i linku w poradniku oraz 272 adresy w mapie. Dane zgadzają się z niezależnym przeliczeniem. Wpisy ze zdjęciem z okresu XII 2025 – X 2026, metraż podano w 29/32 wpisów (2120 m²), dla garaży 13/14 (720 m²). Obie mediany 50 m². Stan początkowy pochodzi z portfolio, brak jeszcze publikacji przez most CRM. Przy pierwszym rzeczywistym zgłoszeniu sprawdź kanał i ścieżkę w raporcie właściciela.
 
 ## Checklista wielokrotnego użytku
 **Adres strony** …  ·  **Typ** …  ·  **Opiekun** …  ·  **Data publikacji** …  
