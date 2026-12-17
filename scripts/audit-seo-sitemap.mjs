@@ -17,6 +17,7 @@ async function check(url) {
     await response.body?.cancel()
     return [response.status, response.headers.get("location")]
   }
+  if (!response.headers.get("content-type")?.includes("text/html")) return ["expected HTML"]
   const html = await response.text()
   const tags = html.match(/<(?:meta|link)\b[^>]*>/gi) || []
   const links = tags.filter(t => /\brel=["']canonical["']/i.test(t))
