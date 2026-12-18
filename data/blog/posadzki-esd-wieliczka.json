@@ -1,0 +1,43 @@
+{
+  "id": "posadzki-esd-wieliczka",
+  "slug": "posadzki-esd-wieliczka",
+  "title": "Posadzki ESD – Wieliczka. Mały serwis elektroniki w wynajmowanym lokalu",
+  "excerpt": "Mały serwis elektroniki w wynajmowanym lokalu Jak podzielić ustalenia z właścicielem lokalu?",
+  "content": "<p>W serwisie z dwoma stołami zacznij od sprawdzenia, gdzie technik odkłada otwarte urządzenie. Jeśli przenosi je do wspólnego testera, do oceny dochodzi również przejście między stanowiskami.</p>\n<h2>Jak podzielić ustalenia z właścicielem lokalu?</h2><p>Ustal, jakie zmiany w istniejącej podłodze i instalacji są dopuszczalne. Dokumentację dostępną u zarządcy przekaż projektantowi instalacji. Osoba odpowiedzialna za ochronę ESD powinna określić sposób uziemiania personelu przy pracy siedzącej i podczas przechodzenia do innych urządzeń. Dopiero na tej podstawie można porównać zakres wyposażenia stanowisk i wykonania podłogi w całej pracowni.</p>\n<h2>Kiedy kosztorys dla małego lokalu jest kompletny?</h2><p>Sprawdź, czy podano koszty jednorazowe, takie jak przyjazd zespołu pomiarowego, dokumentacja i przygotowanie wejścia. Przy małym metrażu ich udział w cenie jednostkowej może być wysoki. Dopytaj o odtworzenie powierzchni przy wyprowadzce i o to, które elementy pozostaną własnością wynajmującego.</p>\n<h2>Szkic lokalu do wyceny</h2><p>Narysuj lokal z otwartymi drzwiami i wysuniętymi krzesłami. Zaznacz miejsce przyjmowania sprzętu od klientów, drogę naprawionego urządzenia i dostęp do punktów kontroli. W ofercie rozdziel prace budowlane, elektryczne i badania odbiorowe.</p>\n<h2>Przykładowe zapytanie do wykonawcy – Wieliczka</h2><blockquote><p>Serwis ma dwa stoły i wspólny tester. Lokal jest wynajmowany, a właściciel wymaga uzgodnienia ingerencji w podkład. Prosimy wskazać potrzebne oględziny, zakres instalacji oraz sposób wykończenia wejścia od strony recepcji.</p></blockquote>\n<p><a href=\"/blog/posadzki-zywiczne-sanok\">Przykład z Podkarpacia – posadzka ESD 761 m² w Sanoku</a> · <a href=\"/blog/posadzki-esd-rzeszow\">Metody pomiarów i wzór zapytania ESD</a></p><p><a href=\"/posadzki-elektrostatyczne\">Systemy posadzek ESD</a> · <a href=\"/kontakt\">Poproś o wycenę – Wieliczka</a></p><p>Czytaj też <a href=\"/blog/renowacja-posadzki-esd-zabierzow\">Zabierzów – Co sprawdzić po przeniesieniu stanowiska?</a></p>",
+  "author": {
+    "name": "Damian",
+    "avatar": "/profilowe.png",
+    "bio": "Specjalista ds. posadzek żywicznych"
+  },
+  "publishedAt": "2026-12-18",
+  "updatedAt": "2026-12-18",
+  "category": "Lokalne",
+  "tags": [
+    "Wieliczka",
+    "ESD i elektronika",
+    "Małopolska"
+  ],
+  "readTime": "2 min",
+  "image": {
+    "url": "https://res.cloudinary.com/dvvqfkmsw/image/upload/posadzkizywiczne/legacy/2f8b24d1ce827d3942cba1a462955361a994312a",
+    "alt": "Hala produkcyjna. Zdjęcie poglądowe, bez deklaracji parametrów ESD.",
+    "caption": "Hala produkcyjna. Zdjęcie poglądowe, bez deklaracji parametrów ESD."
+  },
+  "seo": {
+    "metaTitle": "Posadzki ESD Wieliczka – serwis elektroniki",
+    "metaDescription": "Mały serwis elektroniki w wynajmowanym lokalu Jak podzielić ustalenia z właścicielem lokalu?",
+    "keywords": [
+      "Posadzki ESD Wieliczka",
+      "posadzki żywiczne Wieliczka"
+    ],
+    "canonicalUrl": "https://www.posadzkizywiczne.com/blog/posadzki-esd-wieliczka"
+  },
+  "featured": false,
+  "status": "published",
+  "portfolio": {
+    "city": "Wieliczka",
+    "categories": [
+      "esd"
+    ]
+  }
+}

@@ -8,7 +8,7 @@ const mediaMigrationState = JSON.parse(readFileSync(new URL("./data/public-cloud
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-    outputFileTracingIncludes: { '/sitemap.xml': ['./data/blog/**/*.json', './content/posts/**/*.json'] },
+    outputFileTracingIncludes: { '/realizacje/*': ['./data/blog/**/*.json', './content/posts/**/*.json'], '/blog/*': ['./data/blog/**/*.json', './content/posts/**/*.json'], '/sitemap.xml': ['./data/blog/**/*.json', './content/posts/**/*.json'] },
     pageExtensions: ['ts', 'tsx', 'mdx'],
     experimental: { 
         mdxRs: true,

@@ -67,7 +67,8 @@ try {
   const retry=await POST(req(payload));
   assert.ok(revalidations.some(([p])=>p==="/posadzki-elektrostatyczne"));
 assert.ok(revalidations.some(([p])=>p==="/posadzki-zywiczne/[city]"));
-assert.equal(retry.status,200);
+assert.ok(revalidations.some(([path,type]) => path === "/blog/[slug]" && type === "page"));
+  assert.equal(retry.status,200);
   assert.deepEqual(await retry.json(),published);
   assert.equal(headCalls,count);
   assert.equal(writes.length,1);

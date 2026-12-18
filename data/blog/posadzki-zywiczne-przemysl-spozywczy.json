@@ -49,5 +49,11 @@
     "canonicalUrl": "https://posadzkizywiczne.com/blog/posadzki-zywiczne-przemysl-spozywczy"
   },
   "featured": false,
-  "status": "published"
+  "status": "published",
+  "portfolio": {
+    "categories": [
+      "pomieszczenia-czyste",
+      "kuchnie"
+    ]
+  }
 }

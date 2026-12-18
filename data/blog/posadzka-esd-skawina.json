@@ -1,0 +1,43 @@
+{
+  "id": "posadzka-esd-skawina",
+  "slug": "posadzka-esd-skawina",
+  "title": "Posadzka ESD – Skawina. Wymiana podłogi między pracującymi liniami",
+  "excerpt": "Wymiana podłogi między pracującymi liniami Jak ułożyć kolejność pól roboczych?",
+  "content": "<p>Przy remoncie etapami każde przekazanie fragmentu hali wymaga ustalenia, jak personel dotrze do czynnej linii. Trasa może przecinać pole przygotowane do szlifowania albo świeżą warstwę żywicy.</p>\n<h2>Jak ułożyć kolejność pól roboczych?</h2><p>Załóżmy, że dwie linie mają wspólną szafę z narzędziami oraz jeden punkt kontroli. Wyłączenie połowy hali nadal odcina obie od potrzebnego wyposażenia. Na planie pierwszego etapu wyznacz dostęp do kontroli, oddzielenie robót od elektroniki i miejsce przechowania komponentów. Osobno uzgodnij, w jaki sposób zakład utrzyma ochronę ESD podczas przenoszenia stanowiska. Tymczasowa droga wymaga akceptacji osoby odpowiedzialnej za program ochrony.</p>\n<h2>Co ma pozostać dostępne na drugiej zmianie?</h2><p>Sprawdź, którędy pracownik odłoży partię wymagającą ponownego testu i jak serwisant dotrze do tylnej części urządzenia. Jeśli trasa obchodzi wygrodzenie przez magazyn, ustal zasady transportu komponentów na tym odcinku. Po przejściu trasy z kierownikiem zmiany uzupełnij plan o nazwiska osób uprawnionych do ponownego otwarcia strefy.</p>\n<h2>Plan na drugą zmianę</h2><p>W protokole przekazania każdego pola zapisz, które stanowiska można uruchomić i które połączenia wymagają sprawdzenia po wykonaniu sąsiedniego etapu. Zarezerwuj osobny termin na ocenę całego układu po usunięciu tymczasowych wygrodzeń.</p>\n<h2>Przykładowe zapytanie do wykonawcy – Skawina</h2><blockquote><p>Linia A może stanąć w piątek, linia B dopiero po odbiorze pierwszej części. Obie korzystają z jednego testera. Prosimy zaznaczyć, kiedy technik może do niego dojść oraz w którym momencie trzeba przerwać ruch na wspólnym odcinku.</p></blockquote>\n<p><a href=\"/blog/posadzki-zywiczne-sanok\">Przykład z Podkarpacia – posadzka ESD 761 m² w Sanoku</a> · <a href=\"/blog/posadzki-esd-rzeszow\">Metody pomiarów i wzór zapytania ESD</a></p><p><a href=\"/posadzki-elektrostatyczne\">Systemy posadzek ESD</a> · <a href=\"/kontakt\">Poproś o wycenę – Skawina</a></p><p>Czytaj też <a href=\"/blog/posadzki-esd-niepolomice\">Niepołomice – Co sprawdzić przed zakotwieniem maszyn?</a></p>",
+  "author": {
+    "name": "Damian",
+    "avatar": "/profilowe.png",
+    "bio": "Specjalista ds. posadzek żywicznych"
+  },
+  "publishedAt": "2026-12-18",
+  "updatedAt": "2026-12-18",
+  "category": "Lokalne",
+  "tags": [
+    "Skawina",
+    "ESD i elektronika",
+    "Małopolska"
+  ],
+  "readTime": "2 min",
+  "image": {
+    "url": "https://res.cloudinary.com/dvvqfkmsw/image/upload/posadzkizywiczne/legacy/2f8b24d1ce827d3942cba1a462955361a994312a",
+    "alt": "Hala produkcyjna. Zdjęcie poglądowe, bez deklaracji parametrów ESD.",
+    "caption": "Hala produkcyjna. Zdjęcie poglądowe, bez deklaracji parametrów ESD."
+  },
+  "seo": {
+    "metaTitle": "Posadzka ESD Skawina – prace etapami",
+    "metaDescription": "Wymiana podłogi między pracującymi liniami Jak ułożyć kolejność pól roboczych?",
+    "keywords": [
+      "Posadzka ESD Skawina",
+      "posadzki żywiczne Skawina"
+    ],
+    "canonicalUrl": "https://www.posadzkizywiczne.com/blog/posadzka-esd-skawina"
+  },
+  "featured": false,
+  "status": "published",
+  "portfolio": {
+    "city": "Skawina",
+    "categories": [
+      "esd"
+    ]
+  }
+}

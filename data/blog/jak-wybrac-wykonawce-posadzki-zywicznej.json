@@ -42,5 +42,18 @@
     "canonicalUrl": "https://posadzkizywcizne.com/blog/jak-wybrac-wykonawce-posadzki-zywicznej"
   },
   "featured": false,
-  "status": "published"
+  "status": "published",
+  "portfolio": {
+    "categories": [
+      "schody",
+      "domy-mieszkania",
+      "parkingi",
+      "garaze",
+      "balkony-tarasy",
+      "pomieszczenia-czyste",
+      "przemysl",
+      "kuchnie",
+      "esd"
+    ]
+  }
 }

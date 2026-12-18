@@ -130,3 +130,10 @@ Wybrane artykuły Neila Patela i materiały Google. Szczegóły procesu CRM, tes
 - [x] PR #138 scalony, e86964b, Vercel success. Świlcza w mapie strony.
 - [x] Sanok (ESD), Mielec (garaż na płytkach), Stalowa Wola (etapowanie hali) pod istniejącymi adresami. Nowe poradniki dla Przemyśla, Tarnobrzega, Krosna, Jarosławia i Jasła. Każdy połączony z tematycznie powiązanym wpisem. Adres /blog/posadzki-zywiczne-przemysl pozostaje artykułem branżowym.
 - [ ] Po publikacji sprawdzić osiem adresów i canonicale. Po 28 pełnych dniach porównać w GSC kliknięcia i wyświetlenia dla każdej miejscowości z poprzednimi 28 dniami. Dla Sanoka osobno ESD. Zastąpić zdjęcie poglądowe po uzyskaniu zdjęć realizacji z Sanoka do publikacji.
+
+## Małopolska i powiązania z CRM • 18.12.2026
+
+- [x] [Spis 40 poradników](data/blog/posadzki-zywiczne-krakow.json) w ośmiu grupach, w tym osiem o ESD. Lokalizacja poradnika oznacza obszar obsługi. Zdjęcia wskazują faktyczne miejsce realizacji albo są poglądowe.
+- [x] W JSON bloga pole portfolio.categories zawiera kategorie z types/realizacje.ts. Opcjonalne portfolio.city ogranicza galerię do jednej miejscowości. Dla nowych realizacji w CRM wpisuj faktyczną miejscowość, ewentualnie po przecinku ulicę. Wpisy bez tego pola zachowują wcześniejsze reguły.
+- [x] Po zapisie CRM odświeża widoki artykułów przy następnym wejściu. [Dobór linków](lib/portfolio-guides.ts) wykorzystuje opublikowane realizacje ze zdjęciem, do trzech od najnowszej. Strona realizacji prowadzi do trzech poradników z priorytetem lokalnego tematu. Wyjątki starych danych dotyczą konkretnych identyfikatorów.
+- [ ] Po wdrożeniu sprawdzić canonicale i sitemapę. Przy kolejnej prawdziwej publikacji z CRM potwierdzić linki w obu kierunkach. Po 28 pełnych dniach porównać w GSC kliknięcia i zapytania z rozbiciem na miejscowość, ESD, pozostałe zastosowania i ofertę Krakowa.

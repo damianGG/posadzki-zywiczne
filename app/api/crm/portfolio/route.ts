@@ -108,6 +108,7 @@ export async function POST(request: Request) {
       await db.query("COMMIT");
     } catch (e) {await db.query("ROLLBACK");throw e;} finally {db.release();}
   } catch {return new Response(null,{status:503});}
+  try { revalidatePath("/blog/[slug]", "page") } catch (error) { console.error("Blog revalidation failed", error) }
   // The committed record is authoritative even if cache invalidation fails.
   try {
     const service = projectService(p.category)

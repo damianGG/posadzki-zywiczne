@@ -34,5 +34,11 @@
   },
   "featured": false,
   "status": "published",
-  "slug": "posadzki-zywiczne-mielec"
+  "slug": "posadzki-zywiczne-mielec",
+  "portfolio": {
+    "categories": [
+      "garaze"
+    ],
+    "city": "Mielec"
+  }
 }
