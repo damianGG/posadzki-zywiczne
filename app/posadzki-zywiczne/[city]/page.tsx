@@ -276,9 +276,26 @@ export default async function LocalServicePage({ params }: Props) {
           <Link href="/parkingi" className="rounded-lg border p-5 font-semibold hover:border-primary">Posadzki parkingowe</Link>
           <Link href="/systemy" className="rounded-lg border p-5 font-semibold hover:border-primary">Systemy epoksydowe i poliuretanowe</Link>
           <Link href={`/blog/posadzki-zywiczne-${page.slug}`} className="rounded-lg border p-5 font-semibold hover:border-primary">
-            Poradnik techniczny – {page.city}
+            {page.slug === "rzeszow" ? "Pięć realizacji w Rzeszowie – od kuchni po halę" : `Poradnik techniczny – ${page.city}`}
           </Link>
+          {page.slug === "rzeszow" && (
+            <>
+              <Link href="/blog/posadzka-zywiczna-do-garazu-rzeszow" className="rounded-lg border p-5 font-semibold hover:border-primary">Żywica do garażu w Rzeszowie – płatki czy kwarc?</Link>
+              <Link href="/blog/posadzki-esd-rzeszow" className="rounded-lg border p-5 font-semibold hover:border-primary">Posadzki ESD w Rzeszowie – wycena i pomiary</Link>
+            </>
+          )}
         </div>
+        {page.slug === "rzeszow" && (
+          <div className="mt-10">
+            <h2 className="text-2xl font-bold">Posadzki dla firm w Rzeszowie</h2>
+            <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+              <Link href="/blog/posadzka-zywiczna-przemyslowa-rzeszow" className="rounded-lg border p-5 font-semibold hover:border-primary">Hale i magazyny – jak dobrać system do ruchu wózków?</Link>
+              <Link href="/blog/renowacja-posadzek-rzeszow" className="rounded-lg border p-5 font-semibold hover:border-primary">Renowacja posadzek – kiedy wystarczy naprawa?</Link>
+              <Link href="/blog/posadzka-do-warsztatu-rzeszow" className="rounded-lg border p-5 font-semibold hover:border-primary">Warsztat samochodowy – podnośniki i płyny eksploatacyjne</Link>
+              <Link href="/blog/posadzki-do-zakladow-spozywczych-rzeszow" className="rounded-lg border p-5 font-semibold hover:border-primary">Zakłady spożywcze – przykład kuchni w Millenium Hall</Link>
+            </div>
+          </div>
+        )}
         <p className="mt-8 text-muted-foreground">
           Prace wyceniamy indywidualnie po ustaleniu zakresu.{" "}
           <Link href={quote} className="font-semibold text-primary hover:underline">Skontaktuj się w sprawie realizacji {page.cityLocative}.</Link>

@@ -29,6 +29,12 @@ Przeczytaj rejestr i ostatnie PR-y na main. Wybierz pierwsze otwarte P0, potem P
 - [ ] P2-02b | Po otrzymaniu wystarczającej próby jednorodnych zleceń sprawdź możliwość raportu cenowego. Do sezonowości prac potrzebne daty wykonania. Data wpisu służy wyłącznie do opisu portfolio.
 - [x] P2-03 | 17.12.2026 • [PR #137](https://github.com/damianGG/posadzki-zywiczne/pull/137) • a78792d, Vercel READY, [test mobilny](https://github.com/damianGG/posadzki-zywiczne/actions/runs/50102714300) i [test SEO](https://github.com/damianGG/posadzki-zywiczne/actions/runs/50102714013) przeszły. Na produkcji sprawdzono HTTP 200 dla obu zestawień i linku w poradniku oraz 272 adresy w mapie. Dane zgadzają się z niezależnym przeliczeniem. Wpisy ze zdjęciem z okresu XII 2025 – X 2026, metraż podano w 29/32 wpisów (2120 m²), dla garaży 13/14 (720 m²). Obie mediany 50 m². Stan początkowy pochodzi z portfolio, brak jeszcze publikacji przez most CRM. Przy pierwszym rzeczywistym zgłoszeniu sprawdź kanał i ścieżkę w raporcie właściciela.
 
+## Rzeszów • 18.12.2026
+
+- [x] Rozbudowane poradniki [pięć realizacji](data/blog/posadzki-zywiczne-rzeszow.json) i [żywica do garażu](data/blog/posadzka-zywiczna-do-garazu-rzeszow.json), nowy [poradnik ESD](data/blog/posadzki-esd-rzeszow.json). Linki ze strony miasta. Główny adres ofertowy pozostaje /posadzki-zywiczne/rzeszow. Brak potwierdzenia ESD dla hali JPB.
+- [x] Rozbudowany [poradnik przemysłowy](data/blog/posadzka-zywiczna-przemyslowa-rzeszow.json) i nowe artykuły o [renowacji](data/blog/renowacja-posadzek-rzeszow.json), [warsztatach](data/blog/posadzka-do-warsztatu-rzeszow.json) i [produkcji spożywczej](data/blog/posadzki-do-zakladow-spozywczych-rzeszow.json). Przykłady z portfolio obejmują kuchnię w Millenium Hall i garaż 20 m². Zdjęcia garaży ilustrują wykończenie, bez przypisywania im remontu lub funkcji serwisu.
+- [ ] Po wdrożeniu sprawdzić HTTP 200, canonical, sitemapę i indeksowanie siedmiu wpisów. Po 28 pełnych dniach porównać w GSC z poprzednimi 28 dniami kliknięcia i wyświetlenia zapytań lokalnych dla miasta, garażu, ESD, przemysłu, renowacji, warsztatu i gastronomii z podziałem na ofertę, poradniki i siedem galerii. Uwzględnić wdrożenie P2 i okres świąteczny.
+
 ## Checklista wielokrotnego użytku
 **Adres strony** …  ·  **Typ** …  ·  **Opiekun** …  ·  **Data publikacji** …  
 **Pytanie klienta** …  ·  **Oczekiwane działanie** …  ·  **Źródło danych** …
@@ -113,3 +119,8 @@ Wybrane artykuły Neila Patela i materiały Google. Szczegóły procesu CRM, tes
 6. [Techniczne SEO](https://neilpatel.com/blog/technical-seo/)
 7. [Google – przydatna treść](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
 8. [Google – zasady dotyczące spamu](https://developers.google.com/search/docs/essentials/spam-policies)
+
+## Podkarpacie • 18.12.2026
+
+- [x] Świlcza – nowy wpis. Sześć aktualizacji pod dotychczasowymi adresami. [Poradnik Rzeszów](data/blog/posadzki-zywiczne-rzeszow.json) prowadzi do wszystkich siedmiu tekstów. Boguchwała i Tyczyn mają wspólny adres. Galerie z sześciu realizacji w Świlczy, Sędziszowie Małopolskim, Głogowie Małopolskim i Dębicy.
+- [ ] Po publikacji sprawdzić sitemapę, canonical i indeksację. Po 28 pełnych dniach porównać w GSC kliknięcia i wyświetlenia z poprzednimi 28 dniami dla każdej miejscowości oraz udział galerii i poradników w ruchu.
