@@ -29,6 +29,11 @@ Przeczytaj rejestr i ostatnie PR-y na main. Wybierz pierwsze otwarte P0, potem P
 - [ ] P2-02b | Po otrzymaniu wystarczającej próby jednorodnych zleceń sprawdź możliwość raportu cenowego. Do sezonowości prac potrzebne daty wykonania. Data wpisu służy wyłącznie do opisu portfolio.
 - [x] P2-03 | 17.12.2026 • [PR #137](https://github.com/damianGG/posadzki-zywiczne/pull/137) • a78792d, Vercel READY, [test mobilny](https://github.com/damianGG/posadzki-zywiczne/actions/runs/50102714300) i [test SEO](https://github.com/damianGG/posadzki-zywiczne/actions/runs/50102714013) przeszły. Na produkcji sprawdzono HTTP 200 dla obu zestawień i linku w poradniku oraz 272 adresy w mapie. Dane zgadzają się z niezależnym przeliczeniem. Wpisy ze zdjęciem z okresu XII 2025 – X 2026, metraż podano w 29/32 wpisów (2120 m²), dla garaży 13/14 (720 m²). Obie mediany 50 m². Stan początkowy pochodzi z portfolio, brak jeszcze publikacji przez most CRM. Przy pierwszym rzeczywistym zgłoszeniu sprawdź kanał i ścieżkę w raporcie właściciela.
 
+## Rzeszów • 18.12.2026
+
+- [x] Rozbudowane poradniki [pięć realizacji](data/blog/posadzki-zywiczne-rzeszow.json) i [żywica do garażu](data/blog/posadzka-zywiczna-do-garazu-rzeszow.json), nowy [poradnik ESD](data/blog/posadzki-esd-rzeszow.json). Linki ze strony miasta. Główny adres ofertowy pozostaje /posadzki-zywiczne/rzeszow. Brak potwierdzenia ESD dla hali JPB.
+- [ ] Po wdrożeniu sprawdzić HTTP 200, canonical, sitemapę i indeksowanie trzech wpisów. Po 28 pełnych dniach porównać w GSC z poprzednimi 28 dniami kliknięcia i wyświetlenia zapytań lokalnych dla miasta, garażu i ESD z podziałem na ofertę, poradniki i pięć galerii. Uwzględnić wdrożenie P2 i okres świąteczny.
+
 ## Checklista wielokrotnego użytku
 **Adres strony** …  ·  **Typ** …  ·  **Opiekun** …  ·  **Data publikacji** …  
 **Pytanie klienta** …  ·  **Oczekiwane działanie** …  ·  **Źródło danych** …

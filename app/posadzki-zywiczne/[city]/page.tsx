@@ -276,8 +276,14 @@ export default async function LocalServicePage({ params }: Props) {
           <Link href="/parkingi" className="rounded-lg border p-5 font-semibold hover:border-primary">Posadzki parkingowe</Link>
           <Link href="/systemy" className="rounded-lg border p-5 font-semibold hover:border-primary">Systemy epoksydowe i poliuretanowe</Link>
           <Link href={`/blog/posadzki-zywiczne-${page.slug}`} className="rounded-lg border p-5 font-semibold hover:border-primary">
-            Poradnik techniczny – {page.city}
+            {page.slug === "rzeszow" ? "Pięć realizacji w Rzeszowie – od kuchni po halę" : `Poradnik techniczny – ${page.city}`}
           </Link>
+          {page.slug === "rzeszow" && (
+            <>
+              <Link href="/blog/posadzka-zywiczna-do-garazu-rzeszow" className="rounded-lg border p-5 font-semibold hover:border-primary">Żywica do garażu w Rzeszowie – płatki czy kwarc?</Link>
+              <Link href="/blog/posadzki-esd-rzeszow" className="rounded-lg border p-5 font-semibold hover:border-primary">Posadzki ESD w Rzeszowie – wycena i pomiary</Link>
+            </>
+          )}
         </div>
         <p className="mt-8 text-muted-foreground">
           Prace wyceniamy indywidualnie po ustaleniu zakresu.{" "}
