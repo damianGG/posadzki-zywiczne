@@ -124,3 +124,9 @@ Wybrane artykuły Neila Patela i materiały Google. Szczegóły procesu CRM, tes
 
 - [x] Świlcza – nowy wpis. Sześć aktualizacji pod dotychczasowymi adresami. [Poradnik Rzeszów](data/blog/posadzki-zywiczne-rzeszow.json) prowadzi do wszystkich siedmiu tekstów. Boguchwała i Tyczyn mają wspólny adres. Galerie z sześciu realizacji w Świlczy, Sędziszowie Małopolskim, Głogowie Małopolskim i Dębicy.
 - [ ] Po publikacji sprawdzić sitemapę, canonical i indeksację. Po 28 pełnych dniach porównać w GSC kliknięcia i wyświetlenia z poprzednimi 28 dniami dla każdej miejscowości oraz udział galerii i poradników w ruchu.
+
+## Podkarpacie II • 18.12.2026
+
+- [x] PR #138 scalony, e86964b, Vercel success. Świlcza w mapie strony.
+- [x] Sanok (ESD), Mielec (garaż na płytkach), Stalowa Wola (etapowanie hali) pod istniejącymi adresami. Nowe poradniki dla Przemyśla, Tarnobrzega, Krosna, Jarosławia i Jasła. Każdy połączony z tematycznie powiązanym wpisem. Adres /blog/posadzki-zywiczne-przemysl pozostaje artykułem branżowym.
+- [ ] Po publikacji sprawdzić osiem adresów i canonicale. Po 28 pełnych dniach porównać w GSC kliknięcia i wyświetlenia dla każdej miejscowości z poprzednimi 28 dniami. Dla Sanoka osobno ESD. Zastąpić zdjęcie poglądowe po uzyskaniu zdjęć realizacji z Sanoka do publikacji.
