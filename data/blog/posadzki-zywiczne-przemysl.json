@@ -52,5 +52,10 @@
     "canonicalUrl": "https://posadzkizywiczne.com/blog/posadzki-zywiczne-przemysl"
   },
   "featured": false,
-  "status": "published"
+  "status": "published",
+  "portfolio": {
+    "categories": [
+      "przemysl"
+    ]
+  }
 }

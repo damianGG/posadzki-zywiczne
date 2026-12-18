@@ -34,5 +34,11 @@
     "canonicalUrl": "https://www.posadzkizywiczne.com/blog/posadzki-zywiczne-sanok"
   },
   "featured": false,
-  "status": "published"
+  "status": "published",
+  "portfolio": {
+    "categories": [
+      "esd"
+    ],
+    "city": "Sanok"
+  }
 }

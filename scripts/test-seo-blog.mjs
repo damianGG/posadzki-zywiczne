@@ -61,3 +61,39 @@ try {
   process.chdir(root)
   fs.rmSync(tmp, {recursive:true, force:true})
 }
+
+
+const { projectsForGuide, guidesForProject } = await import("../lib/portfolio-guides.ts")
+const scope = { city: "Kraków", categories: ["esd"] }
+const project = (slug,location="Krakow, ul. Testowa",category="esd") =>
+  ({slug,location,category,images:{main:"photo"}})
+const before = [project("a"),project("b"),project("c")]
+const after = [project("near","okolice Krakowa"),project("wrong","Kraków","przemysl"),
+  {...project("hidden"),images:{main:""}},project("new"),...before]
+assert.deepEqual(projectsForGuide(scope,before).map(p=>p.slug),["a","b","c"])
+assert.deepEqual(projectsForGuide(scope,after).map(p=>p.slug),["new","a","b"])
+assert.deepEqual(projectsForGuide(scope,[project("other","Krakówka")]),[])
+assert.deepEqual(guidesForProject(project("new"),[
+  {id:"general",portfolio:{categories:["esd"]}},
+  {id:"other",portfolio:{...scope,city:"Sanok"}},
+  {id:"local",portfolio:scope}
+]).map(g=>g.id),["local","general"])
+console.log("Portfolio: newest first, exact city, category, images and reverse links OK")
+
+const legacyGarage = project("krakow-posadzka-zywiczna-w-garazu-pod-krakowem-trwalosc-i-estetyka-garaz", "Kraków", "garaze")
+assert.deepEqual(projectsForGuide({city:"Kraków",categories:["garaze"]},[legacyGarage]),[])
+assert.deepEqual(projectsForGuide({city:"Izdebnik",categories:["garaze"]},[legacyGarage]),[legacyGarage])
+const blogFile = slug => JSON.parse(fs.readFileSync("data/blog/" + slug + ".json", "utf8"))
+const hub = blogFile("posadzki-zywiczne-krakow")
+const region = hub.content.split('id="poradniki-malopolska"')[1]
+const articles = [...region.matchAll(/href="\/blog\/([^"]+)"/g)].map(match=>blogFile(match[1]))
+assert.equal(new Set(articles.map(a=>a.id)).size,40)
+assert.equal(articles.filter(a=>a.portfolio.categories.includes("esd")).length,8)
+for (const article of articles) {
+  assert.equal(article.status,"published")
+  assert.equal(article.seo.canonicalUrl,"https://www.posadzkizywiczne.com/blog/"+article.id)
+  assert.ok(article.portfolio.city && article.image.url && article.image.alt)
+  const publishedProject = project("new",article.portfolio.city,article.portfolio.categories[0])
+  assert.equal(projectsForGuide(article.portfolio,[publishedProject])[0].slug,"new")
+  assert.equal(guidesForProject(publishedProject,[article])[0].id,article.id)
+}

@@ -34,5 +34,11 @@
     "canonicalUrl": "https://www.posadzkizywiczne.com/blog/posadzki-zywiczne-swilcza"
   },
   "featured": false,
-  "status": "published"
+  "status": "published",
+  "portfolio": {
+    "categories": [
+      "garaze"
+    ],
+    "city": "Świlcza"
+  }
 }

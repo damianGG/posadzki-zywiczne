@@ -1,0 +1,43 @@
+{
+  "id": "renowacja-parkingu-wieliczka",
+  "slug": "renowacja-parkingu-wieliczka",
+  "title": "Renowacja parkingu – Wieliczka. Jak odtworzyć linie i numery stanowisk?",
+  "excerpt": "Oznakowanie parkingu w Wieliczce po renowacji posadzki. Jak ustalić osie odniesienia, odtworzyć numery i obliczyć powierzchnię linii?",
+  "content": "<p>Przed usunięciem starych powłok zinwentaryzuj oznakowanie. Zdjęcia pustych miejsc pomogą odtworzyć numery, ale przebieg linii powinien wynikać z aktualnego, zatwierdzonego planu organizacji ruchu.</p>\n<h2>Jak uniknąć przesunięcia całego rzędu?</h2><p>Wybierz stałe osie odniesienia przy słupach. Do każdej przypisz numery miejsc oraz wymiary z projektu. Sprawdź, czy stare napisy pokrywają się z dokumentacją zarządcy. Przy rozbieżności wstrzymaj odtwarzanie danego fragmentu do wyjaśnienia. Przed malowaniem zaakceptuj próbny numer i linię na docelowej fakturze systemu.</p>\n<h2>Jak liczyć ilość malowania?</h2><p>Linia długości 80 m i szerokości 10 cm zajmuje 8 m². Po zwiększeniu szerokości do 15 cm powierzchnia rośnie do 12 m². Podając wyłącznie metry bieżące, łatwo przeoczyć dodatkowe 4 m². Przy symbolach z szablonu uzgodnij osobny sposób rozliczenia liczby powtórzeń i kolorów.</p>\n<h2>Przedmiar oznakowania</h2><p>W przedmiarze rozdziel długość linii według szerokości, liczbę znaków, strzałek i powierzchnię pól barwnych. Uzgodnij sposób odbioru czytelności z poziomu kierowcy oraz czas zabezpieczenia świeżych oznaczeń przed ruchem.</p>\n<h2>Przykładowe zapytanie do wykonawcy – Wieliczka</h2><blockquote><p>Zarządca przekazuje aktualny plan stanowisk i spis zmian numeracji. Prosimy o przedmiar linii według szerokości, osobną wycenę znaków oraz próbne pole do akceptacji przed zamknięciem całego poziomu.</p></blockquote>\n<p><a href=\"/parkingi\">Systemy parkingowe</a> · <a href=\"/kontakt\">Poproś o wycenę – Wieliczka</a></p><p>Czytaj też <a href=\"/blog/posadzka-na-rampie-parkingowej-krakow\">Kraków – Jak wyznaczyć granicę remontu wjazdu?</a></p>",
+  "author": {
+    "name": "Damian",
+    "avatar": "/profilowe.png",
+    "bio": "Specjalista ds. posadzek żywicznych"
+  },
+  "publishedAt": "2026-12-18",
+  "updatedAt": "2026-12-18",
+  "category": "Lokalne",
+  "tags": [
+    "Wieliczka",
+    "Parkingi",
+    "Małopolska"
+  ],
+  "readTime": "2 min",
+  "image": {
+    "url": "https://res.cloudinary.com/dvvqfkmsw/image/upload/posadzkizywiczne/legacy/feb64b3c4b1aee9796a171cd0afe69776b4b98a6",
+    "alt": "Hala z posadzką żywiczną. Zdjęcie poglądowe.",
+    "caption": "Hala z posadzką żywiczną. Zdjęcie poglądowe."
+  },
+  "seo": {
+    "metaTitle": "Renowacja parkingu Wieliczka – linie",
+    "metaDescription": "Oznakowanie parkingu w Wieliczce po renowacji posadzki. Jak ustalić osie odniesienia, odtworzyć numery i obliczyć powierzchnię linii?",
+    "keywords": [
+      "Renowacja parkingu Wieliczka",
+      "posadzki żywiczne Wieliczka"
+    ],
+    "canonicalUrl": "https://www.posadzkizywiczne.com/blog/renowacja-parkingu-wieliczka"
+  },
+  "featured": false,
+  "status": "published",
+  "portfolio": {
+    "city": "Wieliczka",
+    "categories": [
+      "parkingi"
+    ]
+  }
+}

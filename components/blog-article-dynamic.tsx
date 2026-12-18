@@ -1,3 +1,5 @@
+import { getAllRealizacje } from "@/lib/realizacje"
+import { projectsForGuide } from "@/lib/portfolio-guides"
 import { garageTerms, CALCULATOR_PRICE_TERMS } from "@/lib/calculator-terms"
 import Image from "next/image"
 import Link from "next/link"
@@ -17,8 +19,9 @@ interface BlogArticleDynamicProps {
   allPosts: BlogPost[]
 }
 
-export default function BlogArticleDynamic({ post, allPosts }: BlogArticleDynamicProps) {
+export default async function BlogArticleDynamic({ post, allPosts }: BlogArticleDynamicProps) {
   const [beforeRelated, afterRelated] = post.content.split("<!-- related-content -->")
+  const projects = post.portfolio ? projectsForGuide(post.portfolio, await getAllRealizacje()) : undefined
   const localCity = stoneCities.find(city => post.id === "posadzki-zywiczne-" + city.slug)
   const canonicalUrl = `${SITE_URL}/blog/${post.id}`
   const imageUrl = post.image.url.startsWith("http") ? post.image.url : absoluteUrl(post.image.url)
@@ -137,7 +140,7 @@ export default function BlogArticleDynamic({ post, allPosts }: BlogArticleDynami
           <div className="prose prose-lg max-w-none dark:prose-invert prose-headings:text-foreground prose-p:text-foreground" dangerouslySetInnerHTML={{ __html: afterRelated }} />
         )}
 
-        {localCity && <RelatedRealizations city={localCity.name} title={"Realizacje — " + localCity.name} />}
+        {projects ? <RelatedRealizations projects={projects} title={post.portfolio?.city ? "Realizacje – " + post.portfolio.city : "Realizacje z tej kategorii"} /> : localCity && <RelatedRealizations city={localCity.name} title={"Realizacje — " + localCity.name} />}
         <footer className="mt-12 pt-8 border-t">
           <Card>
             <CardHeader>

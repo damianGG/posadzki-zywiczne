@@ -49,5 +49,10 @@
     "canonicalUrl": "https://posadzkizywiczne.com/blog/posadzki-zywiczne-antystatyczne"
   },
   "featured": false,
-  "status": "published"
+  "status": "published",
+  "portfolio": {
+    "categories": [
+      "esd"
+    ]
+  }
 }

@@ -39,5 +39,11 @@
     "canonicalUrl": "https://www.posadzkizywiczne.com/blog/posadzka-zywiczna-do-garazu-rzeszow"
   },
   "featured": false,
-  "status": "published"
+  "status": "published",
+  "portfolio": {
+    "categories": [
+      "garaze"
+    ],
+    "city": "Rzeszów"
+  }
 }

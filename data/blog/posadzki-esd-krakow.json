@@ -1,0 +1,43 @@
+{
+  "id": "posadzki-esd-krakow",
+  "slug": "posadzki-esd-krakow",
+  "title": "Posadzki ESD w Krakowie. Jak wyznaczyć granice strefy EPA na hali montażowej?",
+  "excerpt": "Jak wyznaczyć strefę EPA w Krakowie? Prześledź drogę podzespołu, policz powierzchnię przejść i przygotuj rzut do wyceny posadzki ESD.",
+  "content": "<p>Najpierw prześledź drogę płytki elektronicznej wyjętej z opakowania. Zacznij przy stanowisku rozpakowania, a skończ dopiero w miejscu ponownego zabezpieczenia wyrobu. Po drodze zaznacz wszystkie postoje, także te trwające kilka sekund.</p>\n<h2>Co znika z rzutu architektonicznego?</h2><p>Na rysunku budowlanym widać ściany i drzwi. Zwykle brakuje stolika, na który pracownik odkłada partię po nieudanym teście. Poproś operatora, żeby pokazał również drogę reklamacji i powrót naprawionego elementu na linię. Z koordynatorem ochrony ESD ustalcie, gdzie potrzebny jest ciągły kontakt personelu z odpowiednią podłogą, a gdzie części podróżują w zamkniętym opakowaniu ochronnym. Przebieg granicy może się zmienić po przesunięciu jednego stołu.</p>\n<h2>Ile metrów zamówić po zmianie granicy?</h2><p>W przykładzie z dwiema wyspami po 24 m² same stanowiska dają 48 m². Po dodaniu łącznika o wymiarach 2 × 7 m zakres rośnie do 62 m², o ile pola nie zachodzą na siebie. Przejście trzeba jeszcze sprawdzić pod kątem połączeń ze starą podłogą. W kosztorysie zapisz wariant z łącznikiem i bez niego, a wybór pozostaw do zatwierdzenia po analizie procesu.</p>\n<h2>Przed zamówieniem pomiarów</h2><p>Przygotuj dwie kopie rzutu. Na pierwszej zaznacz przebieg zwykłego zlecenia, na drugiej drogę wadliwej sztuki. Zestaw je z rozmieszczeniem urządzeń i uzgodnij obszar EPA przed zamówieniem materiału. Przy drzwiach wpisz, po której stronie zaczyna obowiązywać zakładowa procedura wejścia.</p>\n<h2>Przykładowe zapytanie do wykonawcy – Kraków</h2><blockquote><p>Na jednej zmianie montujemy płytki przy dwóch wyspach. Elementy do poprawy trafiają na trzeci stół za przejściem. Dołączamy obie trasy. Prosimy o osobne wyliczenie powierzchni stanowisk i przejścia po zatwierdzeniu granicy EPA.</p></blockquote>\n<p><a href=\"/blog/posadzki-zywiczne-sanok\">Przykład z Podkarpacia – posadzka ESD 761 m² w Sanoku</a> · <a href=\"/blog/posadzki-esd-rzeszow\">Metody pomiarów i wzór zapytania ESD</a></p><p><a href=\"/posadzki-elektrostatyczne\">Systemy posadzek ESD</a> · <a href=\"/kontakt\">Poproś o wycenę – Kraków</a></p><p>Czytaj też <a href=\"/blog/posadzka-esd-skawina\">Skawina – Wymiana podłogi między pracującymi liniami</a></p>",
+  "author": {
+    "name": "Damian",
+    "avatar": "/profilowe.png",
+    "bio": "Specjalista ds. posadzek żywicznych"
+  },
+  "publishedAt": "2026-12-18",
+  "updatedAt": "2026-12-18",
+  "category": "Lokalne",
+  "tags": [
+    "Kraków",
+    "ESD i elektronika",
+    "Małopolska"
+  ],
+  "readTime": "2 min",
+  "image": {
+    "url": "https://res.cloudinary.com/dvvqfkmsw/image/upload/posadzkizywiczne/legacy/2f8b24d1ce827d3942cba1a462955361a994312a",
+    "alt": "Hala produkcyjna. Zdjęcie poglądowe, bez deklaracji parametrów ESD.",
+    "caption": "Hala produkcyjna. Zdjęcie poglądowe, bez deklaracji parametrów ESD."
+  },
+  "seo": {
+    "metaTitle": "Posadzki ESD Kraków – granice EPA",
+    "metaDescription": "Jak wyznaczyć strefę EPA w Krakowie? Prześledź drogę podzespołu, policz powierzchnię przejść i przygotuj rzut do wyceny posadzki ESD.",
+    "keywords": [
+      "Posadzki ESD Kraków",
+      "posadzki żywiczne Kraków"
+    ],
+    "canonicalUrl": "https://www.posadzkizywiczne.com/blog/posadzki-esd-krakow"
+  },
+  "featured": false,
+  "status": "published",
+  "portfolio": {
+    "city": "Kraków",
+    "categories": [
+      "esd"
+    ]
+  }
+}

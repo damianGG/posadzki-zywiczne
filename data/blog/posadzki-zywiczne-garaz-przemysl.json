@@ -34,5 +34,11 @@
   },
   "featured": false,
   "status": "published",
-  "slug": "posadzki-zywiczne-garaz-przemysl"
+  "slug": "posadzki-zywiczne-garaz-przemysl",
+  "portfolio": {
+    "categories": [
+      "garaze"
+    ],
+    "city": "Przemyśl"
+  }
 }

@@ -39,5 +39,11 @@
     "canonicalUrl": "https://www.posadzkizywiczne.com/blog/posadzki-esd-rzeszow"
   },
   "featured": false,
-  "status": "published"
+  "status": "published",
+  "portfolio": {
+    "categories": [
+      "esd"
+    ],
+    "city": "Rzeszów"
+  }
 }

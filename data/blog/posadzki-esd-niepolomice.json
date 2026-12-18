@@ -1,0 +1,43 @@
+{
+  "id": "posadzki-esd-niepolomice",
+  "slug": "posadzki-esd-niepolomice",
+  "title": "Posadzki ESD – Niepołomice. Co sprawdzić przed zakotwieniem maszyn?",
+  "excerpt": "Jak skoordynować posadzkę ESD i montaż maszyn w Niepołomicach? Sprawdź, co zaznaczyć na rzucie i które miejsca zbadać przed zabudową.",
+  "content": "<p>Przed wjazdem ekip montażowych na gotową posadzkę warto porównać rzut fundamentów maszyn z dokumentacją połączeń systemu ESD. Po ustawieniu linii dostęp do części podłogi może zniknąć na kilka lat.</p>\n<h2>Które miejsca trzeba udokumentować wcześniej?</h2><p>Zaznacz obrys podstaw, miejsca wiercenia przewidziane przez projektanta oraz trasy instalacji. Zestaw je z dokumentacją wykonawczą posadzki. Kolizje wyjaśnij wspólnie z projektantem instalacji i dostawcą urządzeń. Podczas odbioru zrób zdjęcia punktów odniesienia, które pozostaną widoczne po wstawieniu maszyn. Samo zdjęcie pustej hali trudno później powiązać z konkretnym stanowiskiem.</p>\n<h2>Jak oznaczyć miejsca na planie powykonawczym?</h2><p>Posłuż się stałą siatką słupów hali. Punkt przy kolumnie B4 można opisać dwiema odległościami od jej osi oraz kierunkiem pomiaru. Do zdjęcia dodaj numer z rysunku. Gdy po roku trzeba będzie przenieść podstawę maszyny, instalator dostanie jednoznaczne odniesienie do dokumentacji zamiast fotografii pustego pomieszczenia.</p>\n<h2>Dokumentacja po montażu</h2><p>Uzgodnij, jakie pomiary wykonać przed zabudową, a jakie po zakończeniu montażu. Zaznacz miejsca dostępne dla późniejszych kontroli. Jeśli instalator zmieni położenie urządzenia, przekaż poprawiony rzut osobie prowadzącej dokumentację ESD.</p>\n<h2>Przykładowe zapytanie do wykonawcy – Niepołomice</h2><blockquote><p>Montaż maszyn zaczyna się od osi B4. W załączniku jest plan podstaw z datą rewizji. Prosimy wskazać pola, które trzeba zbadać przed wstawieniem urządzeń, oraz kto przekaże dokumentację połączeń po wykonaniu posadzki.</p></blockquote>\n<p><a href=\"/blog/posadzki-zywiczne-sanok\">Przykład z Podkarpacia – posadzka ESD 761 m² w Sanoku</a> · <a href=\"/blog/posadzki-esd-rzeszow\">Metody pomiarów i wzór zapytania ESD</a></p><p><a href=\"/posadzki-elektrostatyczne\">Systemy posadzek ESD</a> · <a href=\"/kontakt\">Poproś o wycenę – Niepołomice</a></p><p>Czytaj też <a href=\"/blog/posadzki-esd-tarnow\">Tarnów – Jak czytać protokół pomiarów podłogi?</a></p>",
+  "author": {
+    "name": "Damian",
+    "avatar": "/profilowe.png",
+    "bio": "Specjalista ds. posadzek żywicznych"
+  },
+  "publishedAt": "2026-12-18",
+  "updatedAt": "2026-12-18",
+  "category": "Lokalne",
+  "tags": [
+    "Niepołomice",
+    "ESD i elektronika",
+    "Małopolska"
+  ],
+  "readTime": "2 min",
+  "image": {
+    "url": "https://res.cloudinary.com/dvvqfkmsw/image/upload/posadzkizywiczne/legacy/2f8b24d1ce827d3942cba1a462955361a994312a",
+    "alt": "Hala produkcyjna. Zdjęcie poglądowe, bez deklaracji parametrów ESD.",
+    "caption": "Hala produkcyjna. Zdjęcie poglądowe, bez deklaracji parametrów ESD."
+  },
+  "seo": {
+    "metaTitle": "Posadzki ESD Niepołomice – montaż maszyn",
+    "metaDescription": "Jak skoordynować posadzkę ESD i montaż maszyn w Niepołomicach? Sprawdź, co zaznaczyć na rzucie i które miejsca zbadać przed zabudową.",
+    "keywords": [
+      "Posadzki ESD Niepołomice",
+      "posadzki żywiczne Niepołomice"
+    ],
+    "canonicalUrl": "https://www.posadzkizywiczne.com/blog/posadzki-esd-niepolomice"
+  },
+  "featured": false,
+  "status": "published",
+  "portfolio": {
+    "city": "Niepołomice",
+    "categories": [
+      "esd"
+    ]
+  }
+}

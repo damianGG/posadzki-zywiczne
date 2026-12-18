@@ -1,3 +1,5 @@
+import { getAllBlogPosts } from "@/lib/blog";
+import { guidesForProject } from "@/lib/portfolio-guides";
 import { projectService } from "@/lib/project-service";
 import { productionHall } from "@/lib/featured-projects";
 import { getAllRealizacje, getRealizacjaBySlug, getCategoryDisplayName } from '@/lib/realizacje';
@@ -72,6 +74,7 @@ export default async function RealizacjaDetailPage({ params }: Props) {
 
   // Get related projects from the same category
   const allRealizacje = await getAllRealizacje();
+  const guides = guidesForProject(realizacja, getAllBlogPosts());
   const relatedProjects = allRealizacje
     .filter(r => r.category === realizacja.category && r.slug !== realizacja.slug)
     .slice(0, 3);
@@ -367,6 +370,17 @@ export default async function RealizacjaDetailPage({ params }: Props) {
         </section>
 
         <RealizationTechnology realization={realizacja} />
+
+        {guides.length > 0 && (
+          <section className="container mx-auto max-w-6xl px-4 py-8">
+            <h2 className="text-2xl font-bold">Poradniki do podobnych prac</h2>
+            <ul className="mt-4 grid gap-4 md:grid-cols-3">
+              {guides.map(guide => <li key={guide.id}>
+                <Link href={"/blog/" + guide.id} className="block rounded-xl border p-5 font-medium hover:underline">{guide.title}</Link>
+              </li>)}
+            </ul>
+          </section>
+        )}
 
         {/* Related Projects */}
         {relatedProjects.length > 0 && (

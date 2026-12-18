@@ -2,6 +2,7 @@ import fs from "fs"
 import path from "path"
 
 export interface BlogPost {
+  portfolio?: import("./portfolio-guides").GuideScope
   id: string
   slug?: string
   title: string

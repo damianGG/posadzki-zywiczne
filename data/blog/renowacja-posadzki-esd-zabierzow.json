@@ -1,0 +1,43 @@
+{
+  "id": "renowacja-posadzki-esd-zabierzow",
+  "slug": "renowacja-posadzki-esd-zabierzow",
+  "title": "Renowacja posadzki ESD – Zabierzów. Co sprawdzić po przeniesieniu stanowiska?",
+  "excerpt": "Renowacja podłogi ESD w Zabierzowie po zmianie ustawienia regałów. Jak wyznaczyć pole próbne i porównać wyniki przed naprawą i po niej?",
+  "content": "<p>Po przesunięciu szafy serwerowej albo stołu montażowego na podłodze zostają otwory, ślady po kleju i miejsca o innym połysku. Zanim zamówisz odnowienie koloru, odtwórz dokumentację dotychczasowego systemu.</p>\n<h2>Kiedy potrzebna jest próba naprawy?</h2><p>Jeśli brakuje informacji o warstwie użytkowej, zacznij od identyfikacji materiału i konsultacji z producentem systemu. Wypełnienie ubytku zwykłą masą lub zastosowanie przypadkowego lakieru może zmienić lokalne właściwości elektryczne. Wyznacz z wykonawcą niewielkie pole i uzgodnij sposób sprawdzenia przyczepności oraz parametrów po naprawie. Uwzględnij także pas łączenia nowej warstwy ze starą.</p>\n<h2>Jak wyznaczyć granice pola kontrolnego?</h2><p>Oznacz środek naprawy, jej obrzeże i sąsiedni zachowany fragment. Porównaj stan powierzchni po takim samym czyszczeniu. Jeśli część śladów biegnie pod stałą szafą, zapisz ograniczenia dostępu. Przy następnym przeglądzie będzie wiadomo, dlaczego na dokumentacji brakuje pomiarów za meblem.</p>\n<h2>Dokumentacja naprawy</h2><p>Zachowaj zdjęcia ubytków, wyniki sprzed naprawy i po niej oraz numery punktów z zakładowego planu kontroli. Przed ponownym uruchomieniem stanowiska potwierdź z koordynatorem, które badania należy powtórzyć w zmienionym układzie.</p>\n<h2>Przykładowe zapytanie do wykonawcy – Zabierzów</h2><blockquote><p>Po przeniesieniu regałów zostało osiem otworów i ślady kleju po taśmach. Zachowaliśmy protokół z ubiegłego roku. Prosimy o wycenę pola próbnego i kontroli miejscowej przed decyzją o odnowieniu większej powierzchni.</p></blockquote>\n<p><a href=\"/blog/posadzki-zywiczne-sanok\">Przykład z Podkarpacia – posadzka ESD 761 m² w Sanoku</a> · <a href=\"/blog/posadzki-esd-rzeszow\">Metody pomiarów i wzór zapytania ESD</a></p><p><a href=\"/posadzki-elektrostatyczne\">Systemy posadzek ESD</a> · <a href=\"/kontakt\">Poproś o wycenę – Zabierzów</a></p><p>Czytaj też <a href=\"/blog/posadzki-esd-krakow\">Kraków – Jak wyznaczyć granice strefy EPA na hali montażowej?</a></p>",
+  "author": {
+    "name": "Damian",
+    "avatar": "/profilowe.png",
+    "bio": "Specjalista ds. posadzek żywicznych"
+  },
+  "publishedAt": "2026-12-18",
+  "updatedAt": "2026-12-18",
+  "category": "Lokalne",
+  "tags": [
+    "Zabierzów",
+    "ESD i elektronika",
+    "Małopolska"
+  ],
+  "readTime": "2 min",
+  "image": {
+    "url": "https://res.cloudinary.com/dvvqfkmsw/image/upload/posadzkizywiczne/legacy/2f8b24d1ce827d3942cba1a462955361a994312a",
+    "alt": "Hala produkcyjna. Zdjęcie poglądowe, bez deklaracji parametrów ESD.",
+    "caption": "Hala produkcyjna. Zdjęcie poglądowe, bez deklaracji parametrów ESD."
+  },
+  "seo": {
+    "metaTitle": "Renowacja posadzki ESD Zabierzów – naprawa miejscowa",
+    "metaDescription": "Renowacja podłogi ESD w Zabierzowie po zmianie ustawienia regałów. Jak wyznaczyć pole próbne i porównać wyniki przed naprawą i po niej?",
+    "keywords": [
+      "Renowacja posadzki ESD Zabierzów",
+      "posadzki żywiczne Zabierzów"
+    ],
+    "canonicalUrl": "https://www.posadzkizywiczne.com/blog/renowacja-posadzki-esd-zabierzow"
+  },
+  "featured": false,
+  "status": "published",
+  "portfolio": {
+    "city": "Zabierzów",
+    "categories": [
+      "esd"
+    ]
+  }
+}

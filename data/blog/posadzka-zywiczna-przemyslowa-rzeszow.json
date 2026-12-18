@@ -37,5 +37,11 @@
     "canonicalUrl": "https://www.posadzkizywiczne.com/blog/posadzka-zywiczna-przemyslowa-rzeszow"
   },
   "featured": false,
-  "status": "published"
+  "status": "published",
+  "portfolio": {
+    "categories": [
+      "przemysl"
+    ],
+    "city": "Rzeszów"
+  }
 }
