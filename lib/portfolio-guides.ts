@@ -7,10 +7,10 @@ const fold = (s: string) => s.toLowerCase().replace(/ł/g,"l").normalize("NFD")
 
 // Some legacy CMS records store the service area rather than the town.
 const corrections: Record<string, {city?: string; category?: RealizacjaCategory}> = {
-  "realizacje/krakow-posadzka-zywiczna-w-garazu-pod-krakowem-trwalosc-i-estetyka-garaz": {"city":"Izdebnik"},
-  "realizacje/krakow-posadzka-zywiczna-w-garazu-w-krakowie-trwalosc-i-estetyka-garaz": {"category":"garaze"},
-  "realizacje/krakow-schody-zywiczne-epoksydowe-w-krakowie-trwalosc-i-styl-schody": {"category":"schody"},
-  "realizacje/olkusz-posadzki-epoksydowe-w-pomieszczeniach-czystych-olkusz-gastronomia": {"category":"pomieszczenia-czyste"},
+  "krakow-posadzka-zywiczna-w-garazu-pod-krakowem-trwalosc-i-estetyka-garaz": {"city":"Izdebnik"},
+  "krakow-posadzka-zywiczna-w-garazu-w-krakowie-trwalosc-i-estetyka-garaz": {"category":"garaze"},
+  "krakow-schody-zywiczne-epoksydowe-w-krakowie-trwalosc-i-styl-schody": {"category":"schody"},
+  "olkusz-posadzki-epoksydowe-w-pomieszczeniach-czystych-olkusz-gastronomia": {"category":"pomieszczenia-czyste"},
 }
 
 function rank(scope: GuideScope, project: Realizacja) {
