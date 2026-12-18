@@ -32,7 +32,8 @@ Przeczytaj rejestr i ostatnie PR-y na main. Wybierz pierwsze otwarte P0, potem P
 ## Rzeszów • 18.12.2026
 
 - [x] Rozbudowane poradniki [pięć realizacji](data/blog/posadzki-zywiczne-rzeszow.json) i [żywica do garażu](data/blog/posadzka-zywiczna-do-garazu-rzeszow.json), nowy [poradnik ESD](data/blog/posadzki-esd-rzeszow.json). Linki ze strony miasta. Główny adres ofertowy pozostaje /posadzki-zywiczne/rzeszow. Brak potwierdzenia ESD dla hali JPB.
-- [ ] Po wdrożeniu sprawdzić HTTP 200, canonical, sitemapę i indeksowanie trzech wpisów. Po 28 pełnych dniach porównać w GSC z poprzednimi 28 dniami kliknięcia i wyświetlenia zapytań lokalnych dla miasta, garażu i ESD z podziałem na ofertę, poradniki i pięć galerii. Uwzględnić wdrożenie P2 i okres świąteczny.
+- [x] Rozbudowany [poradnik przemysłowy](data/blog/posadzka-zywiczna-przemyslowa-rzeszow.json) i nowe artykuły o [renowacji](data/blog/renowacja-posadzek-rzeszow.json), [warsztatach](data/blog/posadzka-do-warsztatu-rzeszow.json) i [produkcji spożywczej](data/blog/posadzki-do-zakladow-spozywczych-rzeszow.json). Przykłady z portfolio obejmują kuchnię w Millenium Hall i garaż 20 m². Zdjęcia garaży ilustrują wykończenie, bez przypisywania im remontu lub funkcji serwisu.
+- [ ] Po wdrożeniu sprawdzić HTTP 200, canonical, sitemapę i indeksowanie siedmiu wpisów. Po 28 pełnych dniach porównać w GSC z poprzednimi 28 dniami kliknięcia i wyświetlenia zapytań lokalnych dla miasta, garażu, ESD, przemysłu, renowacji, warsztatu i gastronomii z podziałem na ofertę, poradniki i siedem galerii. Uwzględnić wdrożenie P2 i okres świąteczny.
 
 ## Checklista wielokrotnego użytku
 **Adres strony** …  ·  **Typ** …  ·  **Opiekun** …  ·  **Data publikacji** …  
