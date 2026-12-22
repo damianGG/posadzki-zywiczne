@@ -12,11 +12,12 @@ const { workAsyncStorage } = require("next/dist/server/app-render/work-async-sto
 // injected. In particular, a failed refresh must not replace the good snapshot.
 let databaseResult = { success: false, error: "database offline" };
 let databaseCalls = 0;
+let detail = { success: false, error: "offline" };
 const local = [{ slug: "local-a", date: "2026-11-01" }, { slug: "local-b", date: "2026-11-02" }];
 const loadSitemap = createTsLoader({
   "next/cache": { unstable_cache },
   "react": { cache: fn => fn },
-  "./neon-realizacje": { listRealizacje: async () => { databaseCalls++; return databaseResult; } },
+  "./neon-realizacje": { getRealizacjaBySlug: async () => detail, listRealizacje: async () => { databaseCalls++; return databaseResult; } },
   "./chatgpt-realizacje": { chatgptRealizacje: local },
   "./realizacje-helpers": {},
   "@/lib/blog": { getAllBlogPosts: () => [] },
@@ -26,7 +27,7 @@ const loadSitemap = createTsLoader({
   "@/lib/stone-cities": { stoneCities: [] },
 });
 const { default: sitemap } = loadSitemap("app/sitemap.ts");
-const { getAllRealizacje } = loadSitemap("lib/realizacje.ts");
+const { getAllRealizacje, getRealizacjaBySlug } = loadSitemap("lib/realizacje.ts");
 const entries = new Map();
 let stale = false, writes = 0;
 const incrementalCache = {
@@ -34,10 +35,10 @@ const incrementalCache = {
   get: async key => entries.has(key) ? { value: entries.get(key), isStale: stale } : null,
   set: async (key, value) => { entries.set(key, value); writes++; },
 };
-async function request() {
+async function request(render = sitemap) {
   const store = { incrementalCache, route: "/sitemap.xml/route", forceDynamic: true };
   return workAsyncStorage.run(store, async () => {
-    const result = await sitemap();
+    const result = await render();
     await Promise.all(Object.values(store.pendingRevalidates || {}));
     return result;
   });
@@ -49,6 +50,11 @@ console.error = (...args) => expectedErrors.push(args);
 try {
   assert.equal((await getAllRealizacje()).length, 2, "portfolio retains local fallback");
   await assert.rejects(request, /kompletnej listy/);
+  await assert.rejects(request(() => getRealizacjaBySlug("cms-1")), /kompletnej listy/);
+  assert.equal((await getRealizacjaBySlug("local-a")).slug, "local-a");
+  detail = { success: false, notFound: true };
+  assert.equal(await getRealizacjaBySlug("unknown"), null);
+  detail = { success: false, error: "quota" };
   assert.equal(writes, 0, "cold outage must not cache a partial sitemap");
   const rows = Array.from({ length: 32 }, (_, i) => ({
     publication_status: "published", slug: i === 0 ? "local-a" : `cms-${i}`, title: "CMS", created_at: "2026-12-01", images: {},
@@ -65,6 +71,11 @@ try {
   stale = true;
   databaseResult = { success: false, error: "database offline again" };
   assert.equal(projects(await request()).length, 33, "failed refresh serves last complete list");
+  assert.equal((await request(() => getRealizacjaBySlug("cms-1"))).slug, "cms-1");
+  assert.equal((await request(() => getAllRealizacje())).length, 33);
+  await assert.rejects(request(() => getRealizacjaBySlug("hidden")), /potwierdzić/);
+  detail = { success: true, data: { ...rows[1], publication_status: "draft" } };
+  assert.equal(await getRealizacjaBySlug("cms-1"), null, "never override an explicit draft with cached content");
   assert.equal(writes, writesAfterSuccess, "never save a failed refresh");
   databaseResult = { success: true, data: [...rows, { ...rows[1], slug: "new-project" }] };
   await request(); // stale-while-revalidate

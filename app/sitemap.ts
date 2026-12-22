@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
-import { unstable_cache } from "next/cache";
 import { getAllBlogPosts } from "@/lib/blog";
-import { getAllRealizacje } from "@/lib/realizacje";
+import { getSitemapRealizacje } from "@/lib/realizacje";
 import { localServicePages } from "@/lib/local-service-pages";
 import { SITE_URL } from "@/lib/site-config";
 import { catalogSystems } from "@/lib/floor-system-catalog";
@@ -9,14 +8,6 @@ import { stoneCities } from "@/lib/stone-cities";
 
 // Render on request, not at build time when the database may be unavailable.
 export const dynamic = "force-dynamic";
-
-// Cache only complete lists. A failed refresh keeps the last successful snapshot;
-// with no snapshot, fail the request instead of publishing a partial sitemap.
-const getSitemapRealizacje = unstable_cache(
-  () => getAllRealizacje(true),
-  ["sitemap-complete-realizacje-v1"],
-  { revalidate: 3600 },
-);
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const allPosts = getAllBlogPosts();

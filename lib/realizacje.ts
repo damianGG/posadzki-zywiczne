@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { cache } from "react";
 import { Realizacja, RealizacjaCategory, RealizacjeMetadata } from '@/types/realizacje';
 import { listRealizacje, getRealizacjaBySlug as getRealizacjaBySlugFromDB, RealizacjaData } from './neon-realizacje';
@@ -107,6 +108,7 @@ function mapToRealizacja(data: RealizacjaData): Realizacja {
  */
 export const getAllRealizacje = cache(async (requireDatabase = false): Promise<Realizacja[]> => {
   let databaseProjects: Realizacja[] = [];
+  let unavailable = false;
   try {
     const result = await listRealizacje({
       orderBy: 'created_at',
@@ -118,12 +120,20 @@ export const getAllRealizacje = cache(async (requireDatabase = false): Promise<R
       databaseProjects = result.data.filter(row => row.publication_status === "published").map(mapToRealizacja);
     } else {
       if (requireDatabase) throw new Error('Nie można pobrać kompletnej listy realizacji.');
+      unavailable = true;
       console.error('Error loading realizacje from database:', result.error);
     }
   } catch (error) {
     // A sitemap must never cache the two local fallback entries as a full list.
     if (requireDatabase) throw error;
+    unavailable = true;
     console.error('Error loading realizacje:', error);
+  }
+
+  if (unavailable) {
+    // The snapshot callback always uses strict mode, so it cannot recurse here.
+    try { return await getSitemapRealizacje(); }
+    catch { return chatgptRealizacje; }
   }
 
   // Keep existing CMS entries authoritative if a slug is accidentally reused.
@@ -134,6 +144,14 @@ export const getAllRealizacje = cache(async (requireDatabase = false): Promise<R
     ...chatgptRealizacje.filter(project => !existingSlugs.has(project.slug)),
   ].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 });
+
+// Cache only complete lists. A failed refresh keeps the last successful snapshot;
+// with no snapshot, fail the request instead of publishing a partial sitemap.
+export const getSitemapRealizacje = unstable_cache(
+  () => getAllRealizacje(true),
+  ["sitemap-complete-realizacje-v1"],
+  { revalidate: 3600 },
+);
 
 /**
  * Get realizacje filtered by category
@@ -188,20 +206,21 @@ export async function getRealizacjeByTag(tag: string): Promise<Realizacja[]> {
 /**
  * Get a single realizacja by slug from Supabase
  */
-export async function getRealizacjaBySlug(slug: string): Promise<Realizacja | null> {
-  try {
-    const result = await getRealizacjaBySlugFromDB(slug);
-    
-    if (!result.success || !result.data || result.data.publication_status !== "published") {
-      return chatgptRealizacje.find(project => project.slug === slug) || null;
-    }
-
-    return mapToRealizacja(result.data);
-  } catch (error) {
-    console.error(`Error loading realizacja with slug ${slug}:`, error);
-    return chatgptRealizacje.find(project => project.slug === slug) || null;
+// A failed query is not evidence that the publisher removed a project.
+// On a cold outage propagate the error so ISR cannot cache a false 404.
+export const getRealizacjaBySlug = cache(async (slug: string): Promise<Realizacja | null> => {
+  const local = chatgptRealizacje.find(project => project.slug === slug);
+  const result = await getRealizacjaBySlugFromDB(slug);
+  if (result.success) {
+    return result.data?.publication_status === "published" ? mapToRealizacja(result.data) : null;
   }
-}
+  if (result.notFound) return local ?? null;
+  if (local) return local;
+  const snapshot = await getSitemapRealizacje();
+  const published = snapshot.find(project => project.slug === slug);
+  if (published) return published;
+  throw new Error("Nie można potwierdzić dostępności realizacji.");
+});
 
 /**
  * Get metadata about realizacje

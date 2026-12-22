@@ -132,12 +132,12 @@ export async function deleteRealizacja(slug: string): Promise<{ success: boolean
   }
 }
 
-export async function getRealizacjaBySlug(slug: string): Promise<{ success: boolean; data?: RealizacjaData; error?: string }> {
+export async function getRealizacjaBySlug(slug: string): Promise<{ success: boolean; notFound?: boolean; data?: RealizacjaData; error?: string }> {
   if (!isDatabaseConfigured()) return { success: false, error: NOT_CONFIGURED };
 
   try {
     const row = await queryOne<RealizacjaData & Record<string, unknown>>('select * from realizacje where slug = $1', [slug]);
-    if (!row) return { success: false, error: 'Realizacja nie znaleziona' };
+    if (!row) return { success: false, notFound: true, error: 'Realizacja nie znaleziona' };
     return { success: true, data: row };
   } catch (err) {
     console.error('Error getting realizacja:', err);
