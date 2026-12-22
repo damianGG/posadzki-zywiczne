@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { catalogSystems, getCatalogMaterial, getCatalogSystem, brands } from "@/lib/floor-system-catalog";
+import { getCatalogMaterial, getCatalogSystem, brands } from "@/lib/floor-system-catalog";
 import { getAllRealizacje } from "@/lib/realizacje";
 import { realizationsForSystem } from "@/lib/realization-materials";
 import { absoluteUrl } from "@/lib/site-config";
 
 type Props = { params: Promise<{ slug: string }> };
-export const revalidate = 300;
+export const revalidate = false;
+export const dynamic = "force-static";
+export const dynamicParams = true;
+// Render on the first request. Content changes are invalidated by the publisher.
 export function generateStaticParams() {
-  return catalogSystems.map(system => ({ slug: system.slug }));
+  return [];
 }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;

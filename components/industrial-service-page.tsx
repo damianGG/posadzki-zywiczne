@@ -62,7 +62,7 @@ export default async function IndustrialServicePage({ slug }: { slug: keyof type
                 {city && <Link className="underline" href={"/posadzki-zywiczne/" + city.slug}>Oferta {city.cityLocative}</Link>}
               </div>
             })}
-            <Link className="text-link mt-6" href="/realizacje?kategoria=przemysl">Zobacz realizacje przemysłowe</Link>
+            <Link className="text-link mt-6" href="/realizacje/kategoria/przemysl">Zobacz realizacje przemysłowe</Link>
           </section>
         ) : (
           <section className="mt-12 rounded-xl bg-muted/40 p-6">

@@ -10,11 +10,9 @@ interface BlogPostPageProps {
     }>
 }
 
-export async function generateStaticParams() {
-    const posts = getAllBlogPosts()
-    return posts.map((post) => ({
-        slug: post.id,
-    }))
+// Render on the first request. Content changes are invalidated by the publisher.
+export function generateStaticParams() {
+  return [];
 }
 
 export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
@@ -59,8 +57,10 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
         },
     }
 }
-export const dynamic = "force-static"
-export const revalidate = 3600
+
+export const revalidate = false;
+export const dynamic = "force-static";
+export const dynamicParams = true;
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
     const { slug } = await params

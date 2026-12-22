@@ -1,3 +1,4 @@
+import { isPortfolioCategory } from "./lib/portfolio-categories";
 import { type NextRequest, NextResponse } from "next/server";
 import manifest from "./data/public-cloudinary-manifest.json";
 import mediaState from "./data/public-cloudinary-state.json";
@@ -33,6 +34,22 @@ export function middleware(request: NextRequest) {
       status: 404,
       headers: { "X-Robots-Tag": "noindex, nofollow, noarchive" },
     });
+  }
+
+  const category = request.nextUrl.searchParams.get("kategoria");
+  if (request.nextUrl.pathname === "/realizacje" && category && isPortfolioCategory(category)) {
+    const target = request.nextUrl.clone();
+    target.pathname = "/realizacje/kategoria/" + category;
+    target.searchParams.delete("kategoria");
+    return NextResponse.redirect(target, 308);
+  }
+  if (request.nextUrl.pathname === "/blog" && request.nextUrl.searchParams.has("page")) {
+    const page = request.nextUrl.searchParams.get("page")!;
+    const target = request.nextUrl.clone();
+    target.searchParams.delete("page");
+    if (page === "1") return NextResponse.redirect(target, 308);
+    target.pathname = "/blog/strona/" + (/^[1-9]\d{0,6}$/.test(page) ? page : "invalid");
+    return NextResponse.rewrite(target);
   }
 
   const normalizedPath = decodeLegacyPath(request.nextUrl.pathname);

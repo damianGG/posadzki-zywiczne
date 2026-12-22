@@ -9,15 +9,18 @@ import { getAllRealizacje } from "@/lib/realizacje";
 import { absoluteUrl, SITE_EMAIL, SITE_URL } from "@/lib/site-config";
 import { generatePageMetadata } from "@/lib/seo";
 import { getBreadcrumbSchema } from "@/lib/structured-data";
-import { getLocalServicePage, localServicePages } from "@/lib/local-service-pages";
+import { getLocalServicePage } from "@/lib/local-service-pages";
 
-export const revalidate = 300;
-export const dynamicParams = false;
+export const revalidate = false;
+export const dynamic = "force-static";
+export const dynamicParams = true;
+
 
 type Props = { params: Promise<{ city: string }> };
 
+// Render on the first request. Content changes are invalidated by the publisher.
 export function generateStaticParams() {
-  return Object.keys(localServicePages).map(city => ({ city }));
+  return [];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

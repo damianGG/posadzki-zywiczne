@@ -8,7 +8,7 @@ import RelatedRealizations from "@/components/related-realizations";
 import SocialProofSection from "@/blocks/socialproofsection/SocialProofSection";
 import { stoneCarpetGallery } from "@/lib/stone-carpet-gallery";
 
-export const revalidate = 300;
+export const revalidate = false;
 
 const looks = [
   { id: "balkon-platki", title: "Żywica z płatkami", src: "/realizacje/krakow-rydlowka-balkon/IMG_1315.JPG", alt: "Jasna posadzka z płatkami na balkonie z żółtą balustradą", caption: "Balkon · zdjęcie z naszej galerii", advantage: "Dekoracyjny wzór bez klasycznych fug, który ogranicza widoczność drobnych zabrudzeń.", limitation: "Płatki nie gwarantują antypoślizgowości. Fakturę i odporność na UV potwierdzamy dla wybranego systemu." },

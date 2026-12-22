@@ -1,3 +1,4 @@
+import { categories } from "@/lib/portfolio-categories";
 import { projectInCity } from "@/lib/portfolio-guides";
 import { getCategoryDisplayName } from '@/lib/realizacje-helpers';
 import type { Realizacja } from '@/types/realizacje';
@@ -11,11 +12,6 @@ interface Props {
   realizacje: Realizacja[];
   selectedCategory?: string;
 }
-
-const categories = [
-  'garaze', 'przemysl', 'balkony-tarasy', 'schody',
-  'domy-mieszkania', 'kuchnie', 'pomieszczenia-czyste', 'esd', 'parkingi',
-] as const;
 
 function projectFacts({ location, details }: Realizacja) {
   const area = String(details.surface || '').trim();
@@ -42,7 +38,7 @@ export default function RealizacjeClient({ realizacje, selectedCategory }: Props
     <div className="site-shell pt-10 md:pt-16">
       <p className="brand-eyebrow mb-4">Posadzki z bliska</p>
       <h1 className="text-3xl font-semibold tracking-tight sm:text-5xl">
-        Nasze realizacje <span className="text-zinc-500">({filtered.length})</span>
+        {active ? getCategoryDisplayName(active) : "Nasze realizacje"} <span className="text-zinc-500">({filtered.length})</span>
       </h1>
       <p className="guide-intro">Wybierz pomieszczenie i zajrzyj do środka. Porównaj wykończenia oraz zobacz, jak przygotowaliśmy podłoże.</p>
       <nav className="mt-5 flex flex-wrap gap-2" aria-label="Filtrowanie realizacji">
@@ -51,7 +47,7 @@ export default function RealizacjeClient({ realizacje, selectedCategory }: Props
         </Button>
         {categories.map(category => category === 'przemysl' && !hasIndustry && active !== category ? null : (
           <Button key={category} asChild variant={active === category ? 'default' : 'outline'} className="h-11 rounded-full px-3">
-            <Link href={`/realizacje?kategoria=${category}`} aria-current={active === category ? 'page' : undefined}>
+            <Link href={`/realizacje/kategoria/${category}`} aria-current={active === category ? 'page' : undefined}>
               {category === 'przemysl' ? 'Przemysł' : getCategoryDisplayName(category)}
             </Link>
           </Button>

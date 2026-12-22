@@ -12,7 +12,7 @@ import { generatePageMetadata } from "@/lib/seo";
 import { getBreadcrumbSchema } from "@/lib/structured-data";
 import { stoneCarpetGallery } from "@/lib/stone-carpet-gallery";
 
-export const revalidate = 300;
+export const revalidate = false;
 
 export const metadata: Metadata = generatePageMetadata({
   title: "Kamienny dywan – taras, balkon i schody | Wykonanie",

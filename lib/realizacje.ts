@@ -1,6 +1,8 @@
+import archive from "@/data/portfolio-public.json";
+import { unstable_cache } from "next/cache";
 import { cache } from "react";
 import { Realizacja, RealizacjaCategory, RealizacjeMetadata } from '@/types/realizacje';
-import { listRealizacje, getRealizacjaBySlug as getRealizacjaBySlugFromDB, RealizacjaData } from './neon-realizacje';
+import { listPublishedRealizacje, RealizacjaData } from './neon-realizacje';
 import { chatgptRealizacje } from './chatgpt-realizacje';
 
 /**
@@ -51,7 +53,7 @@ function mapToRealizacja(data: RealizacjaData): Realizacja {
           }
           
           // Database stores images as objects: { url: string, alt?: string }
-          if (typeof img === 'object' && img !== null && 'url' in img) {
+          if (typeof img === 'object' && img !== null && !img.hidden && 'url' in img) {
             const url = typeof img.url === 'string' ? img.url.trim() : '';
             return url;
           }
@@ -79,6 +81,7 @@ function mapToRealizacja(data: RealizacjaData): Realizacja {
     description: data.description,
     metaDescription: data.meta_description,
     category,
+    projectType: data.project_type,
     location: data.location,
     date: data.created_at || "",
     tags: data.tags || [],
@@ -101,39 +104,34 @@ function mapToRealizacja(data: RealizacjaData): Realizacja {
   };
 }
 
-/**
- * Get all realizacje from Supabase database
- * This function is async and fetches from the database
- */
-export const getAllRealizacje = cache(async (requireDatabase = false): Promise<Realizacja[]> => {
-  let databaseProjects: Realizacja[] = [];
+function combine(published: Realizacja[]) {
+  const seen = new Set(published.map(p => p.slug));
+  return [...published, ...chatgptRealizacje.filter(p => !seen.has(p.slug))]
+    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+}
+
+// One shared result for pages, metadata, cards, API and sitemap. A failed
+// refresh throws so Next keeps the last successful snapshot.
+const readPublished = unstable_cache(async (): Promise<Realizacja[]> => {
   try {
-    const result = await listRealizacje({
-      orderBy: 'created_at',
-      orderDirection: 'desc',
-      includeCount: false,
-    });
-
-    if (result.success && result.data) {
-      databaseProjects = result.data.filter(row => row.publication_status === "published").map(mapToRealizacja);
-    } else {
-      if (requireDatabase) throw new Error('Nie można pobrać kompletnej listy realizacji.');
-      console.error('Error loading realizacje from database:', result.error);
-    }
+    const rows = await listPublishedRealizacje();
+    return rows.filter(row => row.publication_status === "published").map(mapToRealizacja);
   } catch (error) {
-    // A sitemap must never cache the two local fallback entries as a full list.
-    if (requireDatabase) throw error;
-    console.error('Error loading realizacje:', error);
+    // Bootstrap only during the confirmed December quota incident. Never
+    // restore an older, possibly withdrawn project during a later outage.
+    const quota = error instanceof Error && /exceeded the quota/.test(error.message);
+    if (!process.env.NEON_DATABASE_URL ||
+        (quota && Date.now() < Date.UTC(2027, 0, 1))) {
+      console.warn("Portfolio: verified public snapshot from 2026-12-18");
+      return archive as Realizacja[];
+    }
+    throw error;
   }
+}, ["portfolio-published-v3"], { tags: ["public-portfolio"], revalidate: 86400 });
 
-  // Keep existing CMS entries authoritative if a slug is accidentally reused.
-  // GitHub-reviewed entries stay available even during a database outage.
-  const existingSlugs = new Set(databaseProjects.map(project => project.slug));
-  return [
-    ...databaseProjects,
-    ...chatgptRealizacje.filter(project => !existingSlugs.has(project.slug)),
-  ].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
-});
+export const getAllRealizacje = cache(async () => combine(await readPublished()));
+
+export const getSitemapRealizacje = getAllRealizacje;
 
 /**
  * Get realizacje filtered by category
@@ -188,20 +186,9 @@ export async function getRealizacjeByTag(tag: string): Promise<Realizacja[]> {
 /**
  * Get a single realizacja by slug from Supabase
  */
-export async function getRealizacjaBySlug(slug: string): Promise<Realizacja | null> {
-  try {
-    const result = await getRealizacjaBySlugFromDB(slug);
-    
-    if (!result.success || !result.data || result.data.publication_status !== "published") {
-      return chatgptRealizacje.find(project => project.slug === slug) || null;
-    }
-
-    return mapToRealizacja(result.data);
-  } catch (error) {
-    console.error(`Error loading realizacja with slug ${slug}:`, error);
-    return chatgptRealizacje.find(project => project.slug === slug) || null;
-  }
-}
+export const getRealizacjaBySlug = cache(async (slug: string) =>
+  (await getAllRealizacje()).find(project => project.slug === slug) ?? null
+);
 
 /**
  * Get metadata about realizacje

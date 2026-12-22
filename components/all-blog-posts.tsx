@@ -1,6 +1,3 @@
-"use client"
-
-import { useState, useMemo } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import {
@@ -24,12 +21,12 @@ import {
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import BlogSearch from "./blog-search"
 import { Separator } from "@/components/ui/separator"
 import type { BlogPostSummary } from "@/lib/blog"
 import { POSTS_PER_PAGE } from "@/lib/blog-pagination"
 
-const tagIcons = {
+const tagIcons: Record<string, { icon: typeof Home; label: string; color: string }> = {
   dom: { icon: Home, label: "Dom", color: "bg-blue-100 text-blue-700 hover:bg-blue-200" },
   kuchnia: { icon: ChefHat, label: "Kuchnia", color: "bg-orange-100 text-orange-700 hover:bg-orange-200" },
   garaż: { icon: Car, label: "Garaż", color: "bg-gray-100 text-gray-700 hover:bg-gray-200" },
@@ -44,17 +41,23 @@ const tagIcons = {
 interface AllBlogPostsProps {
   posts: BlogPostSummary[]
   initialPage: number
+  search?: string
+  tags?: string[]
 }
 
-export default function AllBlogPosts({ posts, initialPage }: AllBlogPostsProps) {
-  const [searchTerm, setSearchTerm] = useState("")
-  const [selectedTags, setSelectedTags] = useState<string[]>([])
-  const [filterPage, setFilterPage] = useState(1)
-  const isFiltering = searchTerm.trim().length > 0 || selectedTags.length > 0
-  const currentPage = isFiltering ? filterPage : initialPage
-
-  const filteredPosts = useMemo(() => {
-    return posts.filter((post) => {
+export default function AllBlogPosts({ posts, initialPage: currentPage, search = "", tags = [] }: AllBlogPostsProps) {
+  const searchTerm = search.trim()
+  const selectedTags = [...new Set(tags.filter(tag => Object.prototype.hasOwnProperty.call(tagIcons, tag)))]
+  function url(page = 1, activeTags = selectedTags, term = searchTerm) {
+    const params = new URLSearchParams()
+    if (term) params.set("q", term)
+    for (const tag of activeTags) params.append("tag", tag)
+    if (!params.size) return page === 1 ? "/blog" : "/blog?page=" + page
+    if (page > 1) params.set("page", String(page))
+    return "/blog/szukaj?" + params.toString()
+  }
+  const toggle = (tag: string) => url(1, selectedTags.includes(tag) ? selectedTags.filter(t => t !== tag) : [...selectedTags, tag])
+  const filteredPosts = posts.filter((post) => {
       const matchesSearch =
         post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
         post.excerpt.toLowerCase().includes(searchTerm.toLowerCase())
@@ -63,27 +66,11 @@ export default function AllBlogPosts({ posts, initialPage }: AllBlogPostsProps) 
 
       return matchesSearch && matchesTags
     })
-  }, [posts, searchTerm, selectedTags])
+
 
   const totalPages = Math.ceil(filteredPosts.length / POSTS_PER_PAGE)
   const startIndex = (currentPage - 1) * POSTS_PER_PAGE
   const paginatedPosts = filteredPosts.slice(startIndex, startIndex + POSTS_PER_PAGE)
-
-  const handleTagToggle = (tag: string) => {
-    setSelectedTags((prev) => (prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]))
-    setFilterPage(1)
-  }
-
-  const handleSearchChange = (value: string) => {
-    setSearchTerm(value)
-    setFilterPage(1)
-  }
-
-  const clearAllFilters = () => {
-    setSearchTerm("")
-    setSelectedTags([])
-    setFilterPage(1)
-  }
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -97,12 +84,8 @@ export default function AllBlogPosts({ posts, initialPage }: AllBlogPostsProps) 
       <div className="mb-6">
         <div className="relative max-w-md mx-auto">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
-          <Input
-            placeholder="Szukaj artykułów..."
-            value={searchTerm}
-            onChange={(e) => handleSearchChange(e.target.value)}
-            className="pl-10"
-          />
+          <BlogSearch key={searchTerm} term={searchTerm} tags={selectedTags} />
+
         </div>
       </div>
 
@@ -113,9 +96,9 @@ export default function AllBlogPosts({ posts, initialPage }: AllBlogPostsProps) 
           {Object.entries(tagIcons).map(([tag, { icon: Icon, label, color }]) => {
             const isSelected = selectedTags.includes(tag)
             return (
-              <button
+              <Link prefetch={false} scroll={false}
                 key={tag}
-                onClick={() => handleTagToggle(tag)}
+                href={toggle(tag)}
                 className={`
                   flex flex-col items-center p-4 rounded-lg border-2 transition-all duration-200 min-w-[100px]
                   ${isSelected
@@ -126,7 +109,7 @@ export default function AllBlogPosts({ posts, initialPage }: AllBlogPostsProps) 
               >
                 <Icon className={`w-8 h-8 mb-2 ${isSelected ? "text-primary" : ""}`} />
                 <span className={`text-sm font-medium ${isSelected ? "text-primary" : ""}`}>{label}</span>
-              </button>
+              </Link>
             )
           })}
         </div>
@@ -145,23 +128,21 @@ export default function AllBlogPosts({ posts, initialPage }: AllBlogPostsProps) 
                 <Badge key={tag} variant="secondary" className="flex items-center gap-1">
                   <Icon className="w-3 h-3" />
                   {label}
-                  <button onClick={() => handleTagToggle(tag)} className="ml-1 hover:text-destructive">
+                  <Link prefetch={false} href={toggle(tag)} aria-label={"Usuń filtr " + label} className="ml-1 hover:text-destructive">
                     <X className="w-3 h-3" />
-                  </button>
+                  </Link>
                 </Badge>
               )
             })}
             {searchTerm && (
               <Badge variant="secondary" className="flex items-center gap-1">
                 <Search className="w-3 h-3" />{searchTerm}
-                <button onClick={() => setSearchTerm("")} className="ml-1 hover:text-destructive">
+                <Link href={url(1, selectedTags, "")} aria-label="Usuń wyszukiwanie" className="ml-1 hover:text-destructive">
                   <X className="w-3 h-3" />
-                </button>
+                </Link>
               </Badge>
             )}
-            <Button variant="ghost" size="sm" onClick={clearAllFilters}>
-              Wyczyść wszystko
-            </Button>
+            <Button variant="ghost" size="sm" asChild><Link href="/blog">Wyczyść wszystko</Link></Button>
           </div>
         </div>
       )}
@@ -233,7 +214,7 @@ export default function AllBlogPosts({ posts, initialPage }: AllBlogPostsProps) 
 
                 <CardFooter>
                   <Button variant="link" asChild className="px-0">
-                    <Link href={`/blog/${post.id}`} className="flex items-center">
+                    <Link prefetch={false} href={`/blog/${post.id}`} className="flex items-center">
                       Czytaj więcej
                       <ArrowRight className="w-4 h-4 ml-1" />
                     </Link>
@@ -250,13 +231,9 @@ export default function AllBlogPosts({ posts, initialPage }: AllBlogPostsProps) 
                 <Button variant="outline" size="icon" disabled aria-label="Poprzednia strona">
                   <ChevronLeft className="h-4 w-4" />
                 </Button>
-              ) : isFiltering ? (
-                <Button variant="outline" size="icon" onClick={() => setFilterPage((prev) => Math.max(prev - 1, 1))} aria-label="Poprzednia strona">
-                  <ChevronLeft className="h-4 w-4" />
-                </Button>
               ) : (
                 <Button variant="outline" size="icon" asChild>
-                  <Link href={currentPage === 2 ? "/blog" : `/blog?page=${currentPage - 1}`} aria-label="Poprzednia strona">
+                  <Link href={url(currentPage - 1)} prefetch={false} aria-label="Poprzednia strona">
                     <ChevronLeft className="h-4 w-4" />
                   </Link>
                 </Button>
@@ -316,19 +293,9 @@ export default function AllBlogPosts({ posts, initialPage }: AllBlogPostsProps) 
                         </span>
                       )
                     }
-                    return isFiltering ? (
-                      <Button
-                        key={page}
-                        variant={currentPage === page ? "default" : "outline"}
-                        size="sm"
-                        onClick={() => setFilterPage(page as number)}
-                        className="w-10"
-                      >
-                        {page}
-                      </Button>
-                    ) : (
+                    return (
                       <Button key={page} variant={currentPage === page ? "default" : "outline"} size="sm" asChild className="w-10">
-                        <Link href={page === 1 ? "/blog" : `/blog?page=${page}`} aria-current={currentPage === page ? "page" : undefined}>
+                        <Link href={url(Number(page))} prefetch={false} aria-current={currentPage === page ? "page" : undefined}>
                           {page}
                         </Link>
                       </Button>
@@ -341,13 +308,9 @@ export default function AllBlogPosts({ posts, initialPage }: AllBlogPostsProps) 
                 <Button variant="outline" size="icon" disabled aria-label="Następna strona">
                   <ChevronRight className="h-4 w-4" />
                 </Button>
-              ) : isFiltering ? (
-                <Button variant="outline" size="icon" onClick={() => setFilterPage((prev) => Math.min(prev + 1, totalPages))} aria-label="Następna strona">
-                  <ChevronRight className="h-4 w-4" />
-                </Button>
               ) : (
                 <Button variant="outline" size="icon" asChild>
-                  <Link href={`/blog?page=${currentPage + 1}`} aria-label="Następna strona">
+                  <Link href={url(currentPage + 1)} prefetch={false} aria-label="Następna strona">
                     <ChevronRight className="h-4 w-4" />
                   </Link>
                 </Button>
@@ -363,9 +326,7 @@ export default function AllBlogPosts({ posts, initialPage }: AllBlogPostsProps) 
             <h3 className="text-lg font-semibold mb-2">Nie znaleziono artykułów</h3>
             <p>Spróbuj zmienić kryteria wyszukiwania lub wybierz inne tagi.</p>
           </div>
-          <Button variant="outline" onClick={clearAllFilters}>
-            Wyczyść filtry
-          </Button>
+          <Button variant="outline" asChild><Link href="/blog">Wyczyść filtry</Link></Button>
         </div>
       )}
 

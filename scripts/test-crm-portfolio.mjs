@@ -29,7 +29,7 @@ const db = {
   release() {}
 };
 const load = createTsLoader({
-  "next/cache":{revalidatePath:(...args)=>revalidations.push(args)},
+  "next/cache":{revalidateTag:tag=>revalidations.push([tag]),revalidatePath:(...args)=>revalidations.push(args)},
   "@/lib/db":{getPool:()=>({connect:async()=>db})}
 });
 const {POST} = load("app/api/crm/portfolio/route.ts");
@@ -63,6 +63,8 @@ try {
   assert.equal(writes[0][7],"esd");
   assert.equal(JSON.parse(writes[0][13]).mainAlt,payload.photos[0].alt);
   assert.ok(revalidations.some(([p])=>p==="/sitemap.xml"));
+  assert.ok(revalidations.some(([p])=>p==="public-portfolio"));
+  assert.ok(revalidations.some(([p])=>p==="/galeria"));
   const count=headCalls;
   const retry=await POST(req(payload));
   assert.ok(revalidations.some(([p])=>p==="/posadzki-elektrostatyczne"));
