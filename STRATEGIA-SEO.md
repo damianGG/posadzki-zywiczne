@@ -7,16 +7,24 @@ Przeczytaj rejestr i ostatnie PR-y na main. Wybierz pierwsze otwarte P0, potem P
 
 ## 22.12.2026 • Stan produkcji i prace w PR
 
-### Produkcja po #140 • main 58129c8
+### Produkcja po [#142](https://github.com/damianGG/posadzki-zywiczne/pull/142) • 22.12.2026 • main 840fd75
+
+- [x] Vercel potwierdził publikację #132, #141 i zmian statycznych w jednym wdrożeniu. GitHub potwierdził scalenie wszystkich trzech PR. Testy SEO i Lighthouse Mobile zakończone powodzeniem.
+- [x] Mapa bez zmian. Wszystkie 322 unikalne URL zwróciły HTTP 200 bez przekierowania, z własnym canonicalem i bez noindex, w tym 243 artykuły i 33 realizacje. Przed zmianą 291 odpowiedzi 200. Przy kolejnym GET poradnika ESD Kraków i realizacji garażu 100 m² w Przemyślu nagłówek x-vercel-cache potwierdził HIT.
+- [x] Przeglądarka produkcyjna. Lista pokazuje 33 realizacje, filtr garaży 14, galeria 89 zdjęć. Działa powiększenie i Escape, wyszukiwanie ESD oraz przejście z adresu wyceny poradnika ESD Kraków do kroku 3 z wyborem Firma i Strefa ESD. Bez wysłania formularza.
+- [ ] Neon, wyczerpany limit transferu wychodzącego. Po 01.01.2027 UTC sprawdzić pobranie pełnych danych z bazy i działanie kalkulatora z aktualnym cennikiem. Potwierdzić dostarczenie prawdziwego zapytania do CRM i poczty. Do tego czasu sprawdzać zapytania również w poczcie.
+- [ ] Powtórzyć inspekcje Google dla 31 przywróconych realizacji oraz 13 poradników poniżej. Porównać 23.12.2026–19.01.2027 z 24.11–21.12.2026 z uwzględnieniem świąt i awarii.
+
+### Stan przed naprawą • #140 • main 58129c8
 
 - [x] [Mapa](https://www.posadzkizywiczne.com/sitemap.xml) zawiera 322 unikalne adresy. Odczyt GET bez przekierowań wykazał 291 odpowiedzi 200, w tym 243/243 artykuły, pięć ofert miast, /systemy i /realizacje. Każdy artykuł ma własny canonical i nie ma meta noindex. Adres główny z ukośnikiem i bez niego oznacza ten sam korzeń domeny.
 - [x] GSC, właściwość domenowa, mapa www bez błędów i ostrzeżeń, ostatni zgłoszony odczyt 17.12.2026 23:27 UTC. Inspekcja adresów wykazała 32/40 w Małopolsce (ESD 6/8) i 13/18 na Podkarpaciu (7 + 8 oraz Rzeszów, garaż i ESD). Wszystkie 45 zaindeksowanych mają zgodny canonical Google. Nie oznacza to ponownego pobrania każdej aktualizacji.
 - [ ] Ponowić inspekcje po kolejnym pobraniu mapy. Google nie zna jeszcze poniższych adresów pod /blog/. Nie zmieniać ich slugów.
   - Małopolska — `posadzki-esd-niepolomice`, `renowacja-posadzki-esd-zabierzow`, `schody-w-zamieszkanym-domu-chrzanow`, `taras-przy-apartamencie-zakopane`, `taras-nad-garazem-nowy-targ`, `zywica-w-mieszkaniu-tarnow`, `podloga-w-lokalu-uslugowym-nowy-sacz`, `posadzka-w-laboratorium-krakow`.
   - Podkarpacie — `posadzki-zywiczne-swilcza`, `posadzka-zywiczna-garaz-boguchwala-tyczyn`, `posadzki-zywiczne-garaz-przemysl`, `posadzki-zywiczne-krosno`, `posadzki-zywiczne-jaroslaw`.
-- [ ] **P0. Przywrócić dostęp do bazy.** Dwa odczyty 31 z 33 adresów realizacji zwróciły 404. Widoczne tylko dwie pozycje lokalne. Vercel, produkcja, 22.12 około 07:51 UTC, /realizacje i zapytania szczegółowe zgłaszają przekroczenie limitu bazy. Ustalić zasób i limit w panelu dostawcy. Nie kasować linków ani pozycji z mapy. Sprawdzić również kalkulator, zapis CRM i potwierdzenia zapytań.
+- [x] **P0. Rozpoznanie awarii portfolio.** Dwa odczyty 31 z 33 adresów realizacji zwróciły 404. Widoczne tylko dwie pozycje lokalne. Vercel, produkcja, 22.12 około 07:51 UTC, /realizacje i zapytania szczegółowe zgłaszają przekroczenie limitu bazy. Status po naprawie opisano powyżej.
 
-### Zmiany oczekujące na publikację
+### Zmiany opublikowane razem w #142
 
 - [x] [PR #141](https://github.com/damianGG/posadzki-zywiczne/pull/141) rozróżnia błąd bazy od braku rekordu. W razie awarii wykorzystuje pełną kopię opublikowanych realizacji z cache mapy, o ile istnieje. Bez kopii i wiarygodnej odpowiedzi z bazy nie zapisuje fałszywego 404. Testy npm test na Next 15.5.9 przeszły. Po przywróceniu bazy odświeżyć mapę i zweryfikować ponownie wszystkie adresy przez node scripts/audit-seo-sitemap.mjs.
 - [x] [PR #132](https://github.com/damianGG/posadzki-zywiczne/pull/132) P3. Scalono main do gałęzi PR. Zachowano opisy miast i obsługę przemysłu z CRM. Pięć stron ma nawigację usług, zdjęcie lokalne, regionalne lub opisany przykład. Liczniki i linki do miast respektują korektę Izdebnik/Kraków. /systemy porównuje cztery technologie.
@@ -34,7 +42,7 @@ Przeczytaj rejestr i ostatnie PR-y na main. Wybierz pierwsze otwarte P0, potem P
 
 ### Publikacja i pomiar
 
-- [ ] Po publikacji zapisać osobne daty i SHA. Zweryfikować 33 adresy realizacji, liczniki miast, obustronne linki przy następnej publikacji z CRM i ścieżkę poradnik → oferta ESD → formularz. Sprawdzić na telefonie i komputerze.
+- [ ] Zweryfikować liczniki miast, obustronne linki przy następnej publikacji z CRM i ścieżkę poradnik → oferta ESD → formularz. Sprawdzić na telefonie i komputerze.
 - [ ] Zachować dane bazowe przed wypadnięciem z 30-dniowego okna. Porównać 28 pełnych dni przed i po publikacji, osobno według strony wejścia, urządzenia i zapytania przy podobnej pozycji. Dla nowych URL ustalić pierwszą bazę. W CRM liczyć unikalne zapytania organiczne o wykonanie z miejscowością i zakresem, liczbę przygotowanych ofert i wygranych zleceń. Sprawdzić event quote_confirmed i zgodność z CRM. Oddzielić okres awarii i kontakty odzyskane z poczty.
 
 ## Rejestr • 17.12.2026
@@ -176,4 +184,4 @@ Wybrane artykuły Neila Patela i materiały Google. Szczegóły procesu CRM, tes
 - [x] Poradniki, miasta, systemy i szczegóły realizacji powstają na żądanie. Serwer generuje listę wpisów, kategorie, wyniki wyszukiwania i miniatury galerii. Podgląd zdjęć pobiera się po kliknięciu. Dawne filtry portfolio prowadzą do podstron kategorii. Zachowano paginację /blog?page=2.
 - [x] Wspólna pamięć danych Next dla opublikowanego portfolio na dobę. Przy zimnym odczycie lub odświeżaniu możliwe jedno zapytanie o opublikowane rekordy na instancję cache. CRM i panel odświeżają dane po zapisie. W razie przekroczenia transferu do 01.01.2027 UTC używamy kopii z repo. Po tym terminie błąd odświeżenia ma zachować ostatnią pełną wersję w cache, bez automatycznego przywracania wycofanych realizacji.
 - [x] Testy npm test i node scripts/test-seo-blog.mjs. Test serii 100 odczytów po rozgrzaniu pamięci bez dodatkowych zapytań.
-- [ ] Po publikacji sprawdzić pełną mapę, indeksację 31 przywróconych stron oraz liczbę potwierdzonych zapytań z wejść organicznych. Po resecie limitu zweryfikować odczyt Neon, rzeczywistą publikację z CRM i widoczność w obu kierunkach. Porównać transfer i CU-h po 7 i 28 dniach. Aktualizować awaryjną kopię po zmianach w portfolio.
+- [ ] Sprawdzić indeksację 31 przywróconych stron oraz liczbę potwierdzonych zapytań z wejść organicznych. Po resecie limitu zweryfikować odczyt Neon, rzeczywistą publikację z CRM i widoczność w obu kierunkach. Porównać transfer i CU-h po 7 i 28 dniach. Aktualizować awaryjną kopię po zmianach w portfolio.
