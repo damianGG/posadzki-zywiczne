@@ -1,3 +1,5 @@
+import { projectInCity } from "@/lib/portfolio-guides";
+import { garageCase, garageCasePrice, garageTerms } from "@/lib/calculator-terms";
 import ServiceHero from "@/components/service-hero";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -7,7 +9,7 @@ import { getAllRealizacje } from "@/lib/realizacje";
 import { absoluteUrl, SITE_EMAIL, SITE_URL } from "@/lib/site-config";
 import { generatePageMetadata } from "@/lib/seo";
 import { getBreadcrumbSchema } from "@/lib/structured-data";
-import { getLocalServicePage, isProjectInCity, localServicePages } from "@/lib/local-service-pages";
+import { getLocalServicePage, localServicePages } from "@/lib/local-service-pages";
 
 export const revalidate = 300;
 export const dynamicParams = false;
@@ -50,7 +52,7 @@ export default async function LocalServicePage({ params }: Props) {
   const projects = all
     .filter(project =>
       Boolean(project.slug && project.images.main) &&
-      isProjectInCity(project.location, page.city),
+      projectInCity(project, page.city),
     ).slice(0, 6);
 
   const examples = {
@@ -61,7 +63,7 @@ export default async function LocalServicePage({ params }: Props) {
     warszawa: ["Gliwice", "Mielec"],
   }[page.slug];
   const featured = examples.flatMap(town =>
-    all.filter(item => item.slug && item.images.main && isProjectInCity(item.location, town))
+    all.filter(item => item.slug && item.images.main && projectInCity(item, town))
       .filter(item => page.slug !== "warszawa" || item.slug.includes("garaz"))
       .slice(0, 1)
   );
@@ -122,7 +124,7 @@ export default async function LocalServicePage({ params }: Props) {
       <ServiceHero
         path={"/posadzki-zywiczne/" + page.slug} eyebrow="Wykonanie i renowacja"
         title={"Posadzki żywiczne " + page.city}
-        description="Powiedz, co najtrudniej Ci dziś domyć i jak korzystasz z podłogi. Dobierzemy fakturę, zaplanujemy prace i ustalimy termin powrotu do codziennych zajęć."
+        description={page.slug === "krakow" ? "Planujesz garaż, balkon lub halę w Krakowie? Zobacz nasze prace, porównaj wykończenia i prześlij zdjęcia podłoża do wyceny." : page.slug === "rzeszow" ? "Od garażu po halę produkcyjną w Rzeszowie. Zobacz, jak przygotowujemy beton i dobieramy fakturę do ruchu i częstotliwości mycia." : "Powiedz, co najtrudniej Ci dziś domyć i jak korzystasz z podłogi. Dobierzemy fakturę, zaplanujemy prace i ustalimy termin powrotu do codziennych zajęć."}
         image={heroProject?.images.main || "/garaz/garaz-zywica-2.jpg"}
         alt={heroProject?.title || "Przykładowe wykończenie posadzki żywicznej w garażu"}
         location={heroProject?.location || "Przykład technologii – poza lokalnym portfolio"} project={heroProject?.slug}
@@ -220,15 +222,15 @@ export default async function LocalServicePage({ params }: Props) {
         <div className="grid gap-6 rounded-2xl border bg-muted/30 p-6 md:grid-cols-2 md:items-center md:p-8">
           <div>
             <h2 id="local-cost-heading" className="text-2xl font-bold md:text-3xl">Ile kosztuje posadzka żywiczna {page.cityLocative}?</h2>
-            <p className="mt-3 leading-relaxed text-muted-foreground">Cena zależy od metrażu, stanu betonu, systemu, cokołów i zakresu napraw. Do wstępnej kalkulacji garażu możesz użyć naszego kalkulatora bez podawania danych kontaktowych.</p>
+            <p className="mt-3 leading-relaxed text-muted-foreground">Cena zależy od metrażu, stanu betonu, systemu i zakresu napraw. {garageTerms}</p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link href="/kalkulator?typ=garaz" className="rounded-lg bg-primary px-5 py-3 font-semibold text-primary-foreground">Oblicz koszt garażu</Link>
               <Link href={quote} className="rounded-lg border bg-background px-5 py-3 font-semibold">Wyceń inny obiekt</Link>
             </div>
           </div>
           <div className="rounded-xl border bg-background p-5">
-            <p className="text-sm font-medium text-muted-foreground">Przykład z naszego portfolio – garaż 45 m²</p>
-            <p className="mt-2 text-3xl font-bold">7 500 zł netto</p>
+            <p className="text-sm font-medium text-muted-foreground">Przykład z naszego portfolio – garaż {garageCase.area} m²</p>
+            <p className="mt-2 text-3xl font-bold">{garageCasePrice} netto</p>
             <p className="mt-3 text-sm text-muted-foreground">Historyczna cena konkretnego zlecenia, a nie aktualny cennik lokalny. Zakres obejmował przygotowanie podłoża, żywicę, kratkę, cokoły i uszczelnienie.</p>
             <Link href="/garaze#cena" className="mt-4 inline-block font-semibold text-primary underline underline-offset-4">Zobacz zakres przykładowej realizacji</Link>
           </div>
@@ -282,9 +284,26 @@ export default async function LocalServicePage({ params }: Props) {
           <Link href="/parkingi" className="rounded-lg border p-5 font-semibold hover:border-primary">Posadzki parkingowe</Link>
           <Link href="/systemy" className="rounded-lg border p-5 font-semibold hover:border-primary">Systemy epoksydowe i poliuretanowe</Link>
           <Link href={`/blog/posadzki-zywiczne-${page.slug}`} className="rounded-lg border p-5 font-semibold hover:border-primary">
-            Poradnik techniczny – {page.city}
+            {page.slug === "rzeszow" ? "Pięć realizacji w Rzeszowie – od kuchni po halę" : `Poradnik techniczny – ${page.city}`}
           </Link>
+          {page.slug === "rzeszow" && (
+            <>
+              <Link href="/blog/posadzka-zywiczna-do-garazu-rzeszow" className="rounded-lg border p-5 font-semibold hover:border-primary">Żywica do garażu w Rzeszowie – płatki czy kwarc?</Link>
+              <Link href="/blog/posadzki-esd-rzeszow" className="rounded-lg border p-5 font-semibold hover:border-primary">Posadzki ESD w Rzeszowie – wycena i pomiary</Link>
+            </>
+          )}
         </div>
+        {page.slug === "rzeszow" && (
+          <div className="mt-10">
+            <h2 className="text-2xl font-bold">Posadzki dla firm w Rzeszowie</h2>
+            <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+              <Link href="/blog/posadzka-zywiczna-przemyslowa-rzeszow" className="rounded-lg border p-5 font-semibold hover:border-primary">Hale i magazyny – jak dobrać system do ruchu wózków?</Link>
+              <Link href="/blog/renowacja-posadzek-rzeszow" className="rounded-lg border p-5 font-semibold hover:border-primary">Renowacja posadzek – kiedy wystarczy naprawa?</Link>
+              <Link href="/blog/posadzka-do-warsztatu-rzeszow" className="rounded-lg border p-5 font-semibold hover:border-primary">Warsztat samochodowy – podnośniki i płyny eksploatacyjne</Link>
+              <Link href="/blog/posadzki-do-zakladow-spozywczych-rzeszow" className="rounded-lg border p-5 font-semibold hover:border-primary">Zakłady spożywcze – przykład kuchni w Millenium Hall</Link>
+            </div>
+          </div>
+        )}
         <p className="mt-8 text-muted-foreground">
           Prace wyceniamy indywidualnie po ustaleniu zakresu.{" "}
           <Link href={quote} className="font-semibold text-primary hover:underline">Skontaktuj się w sprawie realizacji {page.cityLocative}.</Link>

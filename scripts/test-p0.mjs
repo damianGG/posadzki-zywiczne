@@ -51,9 +51,9 @@ try {
   await assert.rejects(request, /kompletnej listy/);
   assert.equal(writes, 0, "cold outage must not cache a partial sitemap");
   const rows = Array.from({ length: 32 }, (_, i) => ({
-    slug: i === 0 ? "local-a" : `cms-${i}`, title: "CMS", created_at: "2026-12-01", images: {},
+    publication_status: "published", slug: i === 0 ? "local-a" : `cms-${i}`, title: "CMS", created_at: "2026-12-01", images: {},
   }));
-  databaseResult = { success: true, data: rows };
+  databaseResult = { success: true, data: [...rows, { ...rows[1], slug: "hidden", publication_status: "draft" }] };
   const good = projects(await request());
   assert.equal(good.length, 33);
   assert.equal(new Set(good.map(x => x.url)).size, 33, "deduplicate local/CMS slugs");

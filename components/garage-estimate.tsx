@@ -1,5 +1,6 @@
 "use client";
 
+import { garageTerms } from "@/lib/calculator-terms";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -74,7 +75,7 @@ export default function GarageEstimate() {
           valid ? "Nie udało się obliczyć ceny. Skorzystaj z pełnego kalkulatora lub napisz do nas." : null}
       </div>
       {price !== null && <>
-        <p className="text-sm leading-relaxed text-zinc-600">Jasnoszary RAL 7035, cokół w cenie. VAT i kwotę brutto potwierdzimy w ofercie.</p>
+        <p className="text-sm leading-relaxed text-zinc-600">Jasnoszary RAL 7035. {garageTerms}</p>
         <Link className="action brand-accent-button mt-5 w-full" href={"/zamow?" + quote}>Wyceń posadzkę <ArrowUpRight /></Link>
       </>}
       <Link href={catalog && valid ? "/kalkulator?typ=garaz&metraz=" + encodeURIComponent(area) + "&wyglad=" + look : "/kalkulator?typ=garaz"} className="text-link mt-3">Pełny kalkulator garażu <ArrowUpRight /></Link>

@@ -1,10 +1,14 @@
+import { getAllBlogPosts } from "@/lib/blog";
+import { guidesForProject, projectInCity } from "@/lib/portfolio-guides";
+import { projectService } from "@/lib/project-service";
+import { productionHall } from "@/lib/featured-projects";
 import { getAllRealizacje, getRealizacjaBySlug, getCategoryDisplayName } from '@/lib/realizacje';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Metadata } from 'next';
 import { SITE_URL, absoluteUrl } from '@/lib/site-config';
-import { isProjectInCity, localServicePages } from '@/lib/local-service-pages';
+import { localServicePages } from '@/lib/local-service-pages';
 import { Badge } from '@/components/ui/badge';
 import { CTA2 } from '@/blocks/cta/cta2';
 import RealizationTechnology from "@/components/realization-technology";
@@ -36,16 +40,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: `${realizacja.title} | Realizacje Posadzek Żywicznych`,
-    description: realizacja.description,
+    description: realizacja.metaDescription || realizacja.description,
     keywords: realizacja.keywords.join(', '),
     openGraph: {
       title: realizacja.title,
-      description: realizacja.description,
+      description: realizacja.metaDescription || realizacja.description,
       url: `${SITE_URL}/realizacje/${slug}`,
       images: [
         {
           url: absoluteUrl(realizacja.images.main),
-          alt: realizacja.title,
+          alt: realizacja.images.mainAlt || realizacja.title,
         },
       ],
       type: 'article',
@@ -65,10 +69,12 @@ export default async function RealizacjaDetailPage({ params }: Props) {
     notFound();
   }
 
-  const localService = Object.values(localServicePages).find(page => isProjectInCity(realizacja.location, page.city));
+  const service = projectService(realizacja.slug === productionHall ? "przemysl" : realizacja.category);
+  const localService = Object.values(localServicePages).find(page => projectInCity(realizacja, page.city));
 
   // Get related projects from the same category
   const allRealizacje = await getAllRealizacje();
+  const guides = guidesForProject(realizacja, getAllBlogPosts());
   const relatedProjects = allRealizacje
     .filter(r => r.category === realizacja.category && r.slug !== realizacja.slug)
     .slice(0, 3);
@@ -78,7 +84,7 @@ export default async function RealizacjaDetailPage({ params }: Props) {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: realizacja.title,
-    description: realizacja.description,
+    description: realizacja.metaDescription || realizacja.description,
     image: absoluteUrl(realizacja.images.main),
     datePublished: realizacja.date,
     author: {
@@ -97,7 +103,7 @@ export default async function RealizacjaDetailPage({ params }: Props) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }}
       />
 
       <div className="guide-page w-full">
@@ -131,12 +137,13 @@ export default async function RealizacjaDetailPage({ params }: Props) {
               </h1>
 
               <div className="flex flex-wrap gap-6 text-gray-600 mb-8">
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                   </svg>
                   <span>{realizacja.location}</span>
+                  {service && <Link className="font-medium text-primary underline underline-offset-4" href={service.href}>{service.label}</Link>}
                   {localService && (
                     <Link href={`/posadzki-zywiczne/${localService.slug}`} className="font-medium text-primary underline underline-offset-4">
                       Posadzki żywiczne {localService.cityLocative} – oferta
@@ -181,6 +188,7 @@ export default async function RealizacjaDetailPage({ params }: Props) {
               <ImageGallery 
                 images={realizacja.images.gallery}
                 mainImage={realizacja.images.main}
+                mainAlt={realizacja.images.mainAlt}
                 title={realizacja.title}
               />
             </div>
@@ -362,6 +370,17 @@ export default async function RealizacjaDetailPage({ params }: Props) {
         </section>
 
         <RealizationTechnology realization={realizacja} />
+
+        {guides.length > 0 && (
+          <section className="container mx-auto max-w-6xl px-4 py-8">
+            <h2 className="text-2xl font-bold">Poradniki do podobnych prac</h2>
+            <ul className="mt-4 grid gap-4 md:grid-cols-3">
+              {guides.map(guide => <li key={guide.id}>
+                <Link href={"/blog/" + guide.id} className="block rounded-xl border p-5 font-medium hover:underline">{guide.title}</Link>
+              </li>)}
+            </ul>
+          </section>
+        )}
 
         {/* Related Projects */}
         {relatedProjects.length > 0 && (

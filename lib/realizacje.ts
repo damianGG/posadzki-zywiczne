@@ -19,6 +19,7 @@ function mapToRealizacja(data: RealizacjaData): Realizacja {
     'posadzka-w-domu': 'domy-mieszkania',
     'posadzka-w-mieszkaniu': 'domy-mieszkania',
     'posadzka-w-gastronomii': 'pomieszczenia-czyste', // clean rooms include gastronomy/food service
+    'przemysl': 'przemysl', 'esd': 'esd', 'parkingi': 'parkingi',
     // Short format (old, for backward compatibility with existing records)
     'garaz': 'garaze',
     'kuchnia': 'kuchnie',
@@ -76,13 +77,15 @@ function mapToRealizacja(data: RealizacjaData): Realizacja {
     title: data.title,
     h1: data.h1,
     description: data.description,
+    metaDescription: data.meta_description,
     category,
     location: data.location,
-    date: data.created_at || new Date().toISOString(),
+    date: data.created_at || "",
     tags: data.tags || [],
     images: {
       main: finalMainImage,
-      gallery: finalGallery,
+      mainAlt: data.images?.mainAlt,
+      gallery: finalGallery.map(url => { const original = data.images?.gallery?.find(img => typeof img === 'object' && img.url === url); return original && typeof original === 'object' ? original : url; }),
     },
     details: {
       surface: data.surface_area || '',
@@ -112,7 +115,7 @@ export const getAllRealizacje = cache(async (requireDatabase = false): Promise<R
     });
 
     if (result.success && result.data) {
-      databaseProjects = result.data.map(mapToRealizacja);
+      databaseProjects = result.data.filter(row => row.publication_status === "published").map(mapToRealizacja);
     } else {
       if (requireDatabase) throw new Error('Nie można pobrać kompletnej listy realizacji.');
       console.error('Error loading realizacje from database:', result.error);
@@ -189,7 +192,7 @@ export async function getRealizacjaBySlug(slug: string): Promise<Realizacja | nu
   try {
     const result = await getRealizacjaBySlugFromDB(slug);
     
-    if (!result.success || !result.data) {
+    if (!result.success || !result.data || result.data.publication_status !== "published") {
       return chatgptRealizacje.find(project => project.slug === slug) || null;
     }
 
@@ -212,7 +215,7 @@ export async function getRealizacjeMetadata(): Promise<RealizacjeMetadata> {
     'kuchnie': 0,
     'balkony-tarasy': 0,
     'domy-mieszkania': 0,
-    'pomieszczenia-czyste': 0,
+    'pomieszczenia-czyste': 0, 'przemysl': 0, 'esd': 0, 'parkingi': 0,
   };
 
   allRealizacje.forEach((realizacja) => {

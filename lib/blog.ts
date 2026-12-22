@@ -2,6 +2,7 @@ import fs from "fs"
 import path from "path"
 
 export interface BlogPost {
+  portfolio?: import("./portfolio-guides").GuideScope
   id: string
   slug?: string
   title: string
@@ -43,55 +44,30 @@ export type BlogPostSummary = Pick<
 const dataBlogDirectory = path.join(process.cwd(), "data/blog")
 const contentPostsDirectory = path.join(process.cwd(), "content/posts")
 
+function readPublishedPosts(directory: string): BlogPost[] {
+  if (!fs.existsSync(directory)) return []
+
+  return fs.readdirSync(directory)
+    .filter(file => file.endsWith(".json"))
+    .flatMap((file): BlogPost[] => {
+      const fullPath = path.join(directory, file)
+      const content = fs.readFileSync(fullPath, "utf8")
+      try {
+        const post = JSON.parse(content) as BlogPost
+        if (post?.status !== "published") return []
+        return [{ ...post, id: path.basename(file, ".json") }]
+      } catch (error) {
+        console.error("Invalid blog JSON:", fullPath, error)
+        return []
+      }
+    })
+}
+
 export function getAllBlogPosts(): BlogPost[] {
-  try {
-    const allPostsData: BlogPost[] = []
-    
-    // Read from data/blog directory
-    if (fs.existsSync(dataBlogDirectory)) {
-      const dataFileNames = fs.readdirSync(dataBlogDirectory)
-      const dataPosts = dataFileNames
-        .filter((fileName) => fileName.endsWith(".json"))
-        .map((fileName) => {
-          const id = fileName.replace(/\.json$/, "")
-          const fullPath = path.join(dataBlogDirectory, fileName)
-          const fileContents = fs.readFileSync(fullPath, "utf8")
-          const postData = JSON.parse(fileContents) as BlogPost
-
-          return {
-            ...postData,
-            id,
-          }
-        })
-      allPostsData.push(...dataPosts)
-    }
-    
-    // Read from content/posts directory
-    if (fs.existsSync(contentPostsDirectory)) {
-      const contentFileNames = fs.readdirSync(contentPostsDirectory)
-      const contentPosts = contentFileNames
-        .filter((fileName) => fileName.endsWith(".json"))
-        .map((fileName) => {
-          const id = fileName.replace(/\.json$/, "")
-          const fullPath = path.join(contentPostsDirectory, fileName)
-          const fileContents = fs.readFileSync(fullPath, "utf8")
-          const postData = JSON.parse(fileContents) as BlogPost
-
-          return {
-            ...postData,
-            id,
-          }
-        })
-      allPostsData.push(...contentPosts)
-    }
-    
-    return allPostsData
-      .filter((post) => post.status === "published")
-      .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
-  } catch (error) {
-    console.error("Error reading blog posts:", error)
-    return []
-  }
+  // A malformed article must not remove unrelated URLs from the sitemap.
+  // Let filesystem failures propagate instead of caching an empty index.
+  return [...readPublishedPosts(dataBlogDirectory), ...readPublishedPosts(contentPostsDirectory)]
+    .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
 }
 
 export function getBlogPostBySlug(slug: string): BlogPost | null {

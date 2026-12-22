@@ -1,9 +1,10 @@
+import { projectInCity } from "@/lib/portfolio-guides";
 import { getCategoryDisplayName } from '@/lib/realizacje-helpers';
 import type { Realizacja } from '@/types/realizacje';
 import Image from 'next/image';
 import Link from 'next/link';
 import { industrialProjects } from '@/lib/featured-projects';
-import { localServicePages, isProjectInCity } from '@/lib/local-service-pages';
+import { localServicePages } from '@/lib/local-service-pages';
 import { Button } from '@/components/ui/button';
 
 interface Props {
@@ -13,7 +14,7 @@ interface Props {
 
 const categories = [
   'garaze', 'przemysl', 'balkony-tarasy', 'schody',
-  'domy-mieszkania', 'kuchnie', 'pomieszczenia-czyste',
+  'domy-mieszkania', 'kuchnie', 'pomieszczenia-czyste', 'esd', 'parkingi',
 ] as const;
 
 function projectFacts({ location, details }: Realizacja) {
@@ -29,13 +30,13 @@ function projectFacts({ location, details }: Realizacja) {
 export default function RealizacjeClient({ realizacje, selectedCategory }: Props) {
   const active = categories.find(category => category === selectedCategory);
   const filtered = realizacje.filter(project => active === 'przemysl'
-    ? industrialProjects.has(project.slug)
+    ? (industrialProjects.has(project.slug) || project.category === 'przemysl')
     : !active || project.category === active);
+  const hasIndustry = realizacje.some(project => (industrialProjects.has(project.slug) || project.category === 'przemysl'));
   const localCoverage = Object.values(localServicePages).map(page => ({
     ...page,
-    count: realizacje.filter(project => isProjectInCity(project.location, page.city)).length,
+    count: realizacje.filter(project => project.slug && project.images.main && projectInCity(project, page.city)).length,
   }));
-  const hasIndustry = realizacje.some(project => industrialProjects.has(project.slug));
 
   return (
     <div className="site-shell pt-10 md:pt-16">
@@ -58,7 +59,7 @@ export default function RealizacjeClient({ realizacje, selectedCategory }: Props
       </nav>
       <section className="mt-8 rounded-2xl border p-5 md:p-6" aria-labelledby="coverage-heading">
         <h2 id="coverage-heading" className="text-xl font-semibold">Realizacje i oferta w Twoim mieście</h2>
-        <p className="mt-2 text-sm text-muted-foreground">Liczba opublikowanych projektów w danym mieście. Przejdź do oferty, aby zobaczyć także przykłady z regionu i zamówić wycenę.</p>
+        <p className="mt-2 text-sm text-muted-foreground">Liczby obejmują wszystkie kategorie realizacji ze zdjęciem. Przejdź do oferty, aby zobaczyć także przykłady z regionu i zamówić wycenę.</p>
         <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {localCoverage.map(page => (
             <li key={page.slug}>
@@ -106,7 +107,7 @@ export default function RealizacjeClient({ realizacje, selectedCategory }: Props
                       </div>
                     )}
                     <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-zinc-950">
-                      {industrialProjects.has(project.slug) ? 'Przemysł' : getCategoryDisplayName(project.category)}
+                      {(industrialProjects.has(project.slug) || project.category === 'przemysl') ? 'Przemysł' : getCategoryDisplayName(project.category)}
                     </span>
                   </div>
                   <p className="mt-4 text-sm font-medium text-zinc-600">{projectFacts(project)}</p>

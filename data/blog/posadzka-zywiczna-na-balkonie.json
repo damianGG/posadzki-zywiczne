@@ -34,5 +34,10 @@
     "canonicalUrl": "https://posadzkizywiczne.com/blog/posadzka-zywiczna-na-balkonie"
   },
   "featured": false,
-  "status": "published"
+  "status": "published",
+  "portfolio": {
+    "categories": [
+      "balkony-tarasy"
+    ]
+  }
 }

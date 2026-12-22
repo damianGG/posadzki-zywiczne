@@ -42,5 +42,11 @@
     "canonicalUrl": "https://posadzkizywcizne.com/blog/posadzki-zywiczne-w-garazu-i-warsztacie"
   },
   "featured": false,
-  "status": "published"
+  "status": "published",
+  "portfolio": {
+    "categories": [
+      "garaze",
+      "parkingi"
+    ]
+  }
 }

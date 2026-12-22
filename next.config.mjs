@@ -8,7 +8,7 @@ const mediaMigrationState = JSON.parse(readFileSync(new URL("./data/public-cloud
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-    outputFileTracingIncludes: { '/sitemap.xml': ['./data/blog/**/*.json', './content/posts/**/*.json'] },
+    outputFileTracingIncludes: { '/realizacje/*': ['./data/blog/**/*.json', './content/posts/**/*.json'], '/blog/*': ['./data/blog/**/*.json', './content/posts/**/*.json'], '/sitemap.xml': ['./data/blog/**/*.json', './content/posts/**/*.json'] },
     pageExtensions: ['ts', 'tsx', 'mdx'],
     experimental: { 
         mdxRs: true,
@@ -33,6 +33,11 @@ const nextConfig = {
                 destination: '/blog/posadzki-zywiczne-sokolow-glogow-rzeszow-okolice',
                 permanent: true,
             },
+            ...["flowcrete", "sicon", "remmers", "sika"].map(brand => ({
+                source: `/blog/systemy-${brand}-do-gara%C5%BCy`,
+                destination: `/blog/systemy-${brand}-do-garazy`,
+                permanent: true,
+            })),
             ...cloudinaryRedirects,
         ];
     },

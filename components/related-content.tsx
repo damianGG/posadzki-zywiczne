@@ -1,3 +1,4 @@
+import { localServicePages } from "@/lib/local-service-pages"
 import Link from "next/link"
 import { ArrowUpRight, BookOpen } from "lucide-react"
 import type { BlogPost } from "@/lib/blog"
@@ -13,7 +14,10 @@ export default function RelatedContent({ post, allPosts }: RelatedContentProps) 
   const related = getRelatedArticles(post, allPosts)
   const service = getRelatedService(post)
 
-  if (!related.length && !service) return null
+  const city = Object.values(localServicePages).find(c =>
+    post.id.split("-").includes(c.slug) && !post.content.includes("/posadzki-zywiczne/" + c.slug)
+      && service?.href !== "/posadzki-zywiczne/" + c.slug)
+  if (!city && !related.length && !service) return null
 
   return (
     <aside aria-labelledby="related-content-title" className="my-10 rounded-xl border border-border bg-muted/30 p-6 not-prose">
@@ -22,6 +26,10 @@ export default function RelatedContent({ post, allPosts }: RelatedContentProps) 
         <h2 id="related-content-title" className="text-lg font-semibold">W tym temacie przeczytaj także</h2>
       </div>
       <ul className="grid gap-4 md:grid-cols-2">
+        {city && <li><Link className="block rounded-lg border bg-background p-4 hover:border-primary/50" href={"/posadzki-zywiczne/" + city.slug}>
+          <span className="font-semibold">Wykonanie posadzki {city.cityLocative}</span>
+          <span className="mt-1 block text-sm text-muted-foreground">Sprawdź zakres usług i przygotuj dane do wyceny.</span>
+        </Link></li>}
         {related.map((article) => (
           <li key={article.id}>
             <Link href={`/blog/${article.id}`} className="group block rounded-lg border bg-background p-4 hover:border-primary/50">

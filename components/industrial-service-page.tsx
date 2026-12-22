@@ -1,3 +1,5 @@
+import { getRealizacjeByCategory } from "@/lib/realizacje";
+import { localServicePages, isProjectInCity } from "@/lib/local-service-pages";
 import KitchenComparison from "@/components/kitchen-comparison";
 import Link from "next/link";
 import HallGuide from "@/components/hall-guide";
@@ -28,8 +30,10 @@ const applications = {
   },
 };
 
-export default function IndustrialServicePage({ slug }: { slug: keyof typeof industrialServices }) {
+export default async function IndustrialServicePage({ slug }: { slug: keyof typeof industrialServices }) {
   const page = industrialServices[slug];
+  const projects = slug === "hale-magazyny"
+    ? (await getRealizacjeByCategory("przemysl")).filter(p => p.slug && p.images.main).slice(0, 3) : [];
   const services = serviceGroups.flatMap(group => [...group.items]);
   return (
     <main className="service-page">
@@ -49,7 +53,17 @@ export default function IndustrialServicePage({ slug }: { slug: keyof typeof ind
           {page.questions.map(([question, answer]) => <details key={question} className="mt-4 border-b pb-4"><summary className="cursor-pointer py-2 font-medium">{question}</summary><p className="mt-2 leading-relaxed text-muted-foreground">{answer}</p></details>)}
         </section>
         {slug === "hale-magazyny" ? (
-          <Link className="text-link mt-6" href="/realizacje?kategoria=przemysl">Zobacz realizacje przemysłowe</Link>
+          <section className="mt-10">
+            <h2 className="text-2xl font-semibold">Realizacje przemysłowe</h2>
+            {projects.map(project => {
+              const city = Object.values(localServicePages).find(c => isProjectInCity(project.location, c.city))
+              return <div key={project.slug} className="flex flex-wrap gap-3 border-b py-4">
+                <Link className="font-semibold underline" href={"/realizacje/" + project.slug}>{project.title}</Link>
+                {city && <Link className="underline" href={"/posadzki-zywiczne/" + city.slug}>Oferta {city.cityLocative}</Link>}
+              </div>
+            })}
+            <Link className="text-link mt-6" href="/realizacje?kategoria=przemysl">Zobacz realizacje przemysłowe</Link>
+          </section>
         ) : (
           <section className="mt-12 rounded-xl bg-muted/40 p-6">
             <h2 className="text-2xl font-semibold">Poznaj zakres naszych prac</h2>

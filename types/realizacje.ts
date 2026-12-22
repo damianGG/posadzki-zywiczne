@@ -1,18 +1,20 @@
 import type { TechnologyLinks } from "@/lib/realization-materials";
 
-export type RealizacjaCategory = 'schody' | 'garaze' | 'kuchnie' | 'balkony-tarasy' | 'domy-mieszkania' | 'pomieszczenia-czyste';
+export type RealizacjaCategory = 'schody' | 'garaze' | 'kuchnie' | 'balkony-tarasy' | 'domy-mieszkania' | 'pomieszczenia-czyste' | 'przemysl' | 'esd' | 'parkingi';
 
 export interface Realizacja {
   slug: string;
   title: string; // SEO title (≤ 60 characters)
   h1?: string; // H1 heading (similar to title but not identical)
   description: string;
+  metaDescription?: string;
   category: RealizacjaCategory;
   location: string;
   date: string;
   tags: string[]; // e.g., ["garaż", "epoksyd", "antypoślizg"]
   images: {
     main: string;
+    mainAlt?: string;
     gallery: Array<string | { url: string; alt?: string; hidden?: boolean }>;
   };
   details: {

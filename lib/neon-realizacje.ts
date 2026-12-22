@@ -7,6 +7,7 @@ import type { TechnologyLinks } from "@/lib/realization-materials";
 import { insertRow, isDatabaseConfigured, query, queryOne, updateRow } from './db';
 
 export interface RealizacjaData {
+  publication_status?: string;
   id?: string;
   slug: string;
   title: string;
@@ -28,6 +29,7 @@ export interface RealizacjaData {
   og_description?: string;
   images: {
     main?: string;
+    mainAlt?: string;
     gallery?: Array<{
       url: string;
       alt?: string;
