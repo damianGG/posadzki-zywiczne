@@ -286,6 +286,9 @@ export default async function LocalServicePage({ params }: Props) {
           <Link href={`/blog/posadzki-zywiczne-${page.slug}`} className="rounded-lg border p-5 font-semibold hover:border-primary">
             {page.slug === "rzeszow" ? "Pięć realizacji w Rzeszowie – od kuchni po halę" : `Poradnik techniczny – ${page.city}`}
           </Link>
+          {page.slug === "krakow" && (
+            <Link href="/blog/posadzki-esd-krakow" className="rounded-lg border p-5 font-semibold hover:border-primary">ESD w Krakowie – jak wyznaczyć strefę EPA do wyceny?</Link>
+          )}
           {page.slug === "rzeszow" && (
             <>
               <Link href="/blog/posadzka-zywiczna-do-garazu-rzeszow" className="rounded-lg border p-5 font-semibold hover:border-primary">Żywica do garażu w Rzeszowie – płatki czy kwarc?</Link>

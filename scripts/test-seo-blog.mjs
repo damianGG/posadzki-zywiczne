@@ -102,3 +102,11 @@ assert.ok(projectInCity(project("crm", "Rzeszów, ul. Testowa", "esd"), "Rzeszó
 assert.ok(!projectInCity(project("crm", "Kraków okolice", "esd"), "Kraków"))
 assert.ok(projectInCity(legacyGarage, "Izdebnik"))
 assert.ok(!projectInCity(legacyGarage, "Kraków"))
+
+const {findLook, findPlace} = await import("../lib/visual-offers.ts")
+assert.equal(findLook(findPlace("firma"), "esd")?.id, "esd")
+for (const city of ["katowice", "tarnow"]) {
+  const post = blogFile("posadzki-zywiczne-" + city)
+  assert.ok(post.seo.metaTitle.includes("Posadzki żywiczne"))
+  assert.ok(post.seo.metaDescription.includes("wycen"))
+}

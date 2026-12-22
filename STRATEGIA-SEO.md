@@ -5,6 +5,38 @@
 ## Jak kontynuować
 Przeczytaj rejestr i ostatnie PR-y na main. Wybierz pierwsze otwarte P0, potem P1. Sprawdź obecny stan przed edycją. W PR aktualizuj rejestr, datę, wynik testu, link do dowodu i następny krok. [x] oznacza wykonany zakres konkretnego wiersza. Wdrożenie i pomiar skutków mają oddzielne wpisy. Checklistę poniżej kopiuj dla każdego URL.
 
+## 22.12.2026 • Stan produkcji i prace w PR
+
+### Produkcja po #140 • main 58129c8
+
+- [x] [Mapa](https://www.posadzkizywiczne.com/sitemap.xml) zawiera 322 unikalne adresy. Odczyt GET bez przekierowań wykazał 291 odpowiedzi 200, w tym 243/243 artykuły, pięć ofert miast, /systemy i /realizacje. Każdy artykuł ma własny canonical i nie ma meta noindex. Adres główny z ukośnikiem i bez niego oznacza ten sam korzeń domeny.
+- [x] GSC, właściwość domenowa, mapa www bez błędów i ostrzeżeń, ostatni zgłoszony odczyt 17.12.2026 23:27 UTC. Inspekcja adresów wykazała 32/40 w Małopolsce (ESD 6/8) i 13/18 na Podkarpaciu (7 + 8 oraz Rzeszów, garaż i ESD). Wszystkie 45 zaindeksowanych mają zgodny canonical Google. Nie oznacza to ponownego pobrania każdej aktualizacji.
+- [ ] Ponowić inspekcje po kolejnym pobraniu mapy. Google nie zna jeszcze poniższych adresów pod /blog/. Nie zmieniać ich slugów.
+  - Małopolska — `posadzki-esd-niepolomice`, `renowacja-posadzki-esd-zabierzow`, `schody-w-zamieszkanym-domu-chrzanow`, `taras-przy-apartamencie-zakopane`, `taras-nad-garazem-nowy-targ`, `zywica-w-mieszkaniu-tarnow`, `podloga-w-lokalu-uslugowym-nowy-sacz`, `posadzka-w-laboratorium-krakow`.
+  - Podkarpacie — `posadzki-zywiczne-swilcza`, `posadzka-zywiczna-garaz-boguchwala-tyczyn`, `posadzki-zywiczne-garaz-przemysl`, `posadzki-zywiczne-krosno`, `posadzki-zywiczne-jaroslaw`.
+- [ ] **P0. Przywrócić dostęp do bazy.** Dwa odczyty 31 z 33 adresów realizacji zwróciły 404. Widoczne tylko dwie pozycje lokalne. Vercel, produkcja, 22.12 około 07:51 UTC, /realizacje i zapytania szczegółowe zgłaszają przekroczenie limitu bazy. Ustalić zasób i limit w panelu dostawcy. Nie kasować linków ani pozycji z mapy. Sprawdzić również kalkulator, zapis CRM i potwierdzenia zapytań.
+
+### Zmiany oczekujące na publikację
+
+- [x] [PR #141](https://github.com/damianGG/posadzki-zywiczne/pull/141) rozróżnia błąd bazy od braku rekordu. W razie awarii wykorzystuje pełną kopię opublikowanych realizacji z cache mapy, o ile istnieje. Bez kopii i wiarygodnej odpowiedzi z bazy nie zapisuje fałszywego 404. Testy npm test na Next 15.5.9 przeszły. Po przywróceniu bazy odświeżyć mapę i zweryfikować ponownie wszystkie adresy przez node scripts/audit-seo-sitemap.mjs.
+- [x] [PR #132](https://github.com/damianGG/posadzki-zywiczne/pull/132) P3. Scalono main do gałęzi PR. Zachowano opisy miast i obsługę przemysłu z CRM. Pięć stron ma nawigację usług, zdjęcie lokalne, regionalne lub opisany przykład. Liczniki i linki do miast respektują korektę Izdebnik/Kraków. /systemy porównuje cztery technologie.
+- [x] Test tytułów i opisów. Dane GSC www, 24.11–19.12.2026, 26 dni w dostępnym oknie. To punkt diagnostyczny, obejmuje wcześniejsze wersje stron.
+
+| Strona | Kliknięcia / wyświetlenia | CTR | Pozycja | Zmiana |
+|---|---:|---:|---:|---|
+| /garaze | 0 / 101 | 0% | 5,29 | wykonanie z cokołem i kalkulacja według metrażu |
+| /blog/posadzki-zywiczne-katowice | 1 / 598 | 0,17% | 8,44 | fraza lokalna i wybór faktury, odrębnie od oferty miasta |
+| /blog/posadzki-zywiczne-tarnow | 2 / 466 | 0,43% | 5,87 | garaż, balkon i wycena, osobna ścieżka dla firm |
+
+- [x] Na komputerach fraza „posadzki żywiczne katowice” miała 99 wyświetleń, „posadzki antyelektrostatyczne tarnów” 35. Na mobile „posadzki żywiczne do garażu” miały 5 wyświetleń do /garaze. Mała próba. Zostawiono bez zmian poradnik cenowy objęty P0-03c.
+- [x] [Flowcrete](https://www.flowcrete.eu/pl-pl/posadzki-zywiczne/znajdz-system-posadzkowy/peran-esd-sl/) łączy dobór posadzki z ruchem i obciążeniem. [Sika](https://pol.sika.com/pl/budownictwo/posadzki/przemys-chemicznyfarmaceutyczny/posadzki-epoksydowe-systemsikafloormultidur/sikafloor-2350-esd.html) opisuje warianty wykończenia. Na naszej stronie ESD dodano informacje potrzebne do porównania zakresów wyceny, w tym kotwienie maszyn, zmianę stanowisk, mycie i odbiór. Linki do Niepołomic, Zabierzowa, Tarnowa i Sanoka. Poradniki z wyłączną kategorią ESD prowadzą do oferty i formularza z wybranym typem obiektu. Nie dodano artykułów ani realizacji.
+- [x] Lokalnie node scripts/test-seo-blog.mjs na 53 pobranych wpisach, w tym cała grupa 40, test dopasowania miejscowości i opcji firma/esd. Kontrola TypeScript modułów dopasowania, ofert wizualnych i miast. Pełny build sprawdza Vercel.
+
+### Publikacja i pomiar
+
+- [ ] Po publikacji zapisać osobne daty i SHA. Zweryfikować 33 adresy realizacji, liczniki miast, obustronne linki przy następnej publikacji z CRM i ścieżkę poradnik → oferta ESD → formularz. Sprawdzić na telefonie i komputerze.
+- [ ] Zachować dane bazowe przed wypadnięciem z 30-dniowego okna. Porównać 28 pełnych dni przed i po publikacji, osobno według strony wejścia, urządzenia i zapytania przy podobnej pozycji. Dla nowych URL ustalić pierwszą bazę. W CRM liczyć unikalne zapytania organiczne o wykonanie z miejscowością i zakresem, liczbę przygotowanych ofert i wygranych zleceń. Sprawdzić event quote_confirmed i zgodność z CRM. Oddzielić okres awarii i kontakty odzyskane z poczty.
+
 ## Rejestr • 17.12.2026
 - [x] P0-01 | Treść trzech poradników garażowych. Cokół w cenie, kwoty netto, zakres przykładu 45 m² za 7 500 zł, linki do oferty i kalkulatora. Zasady w [calculator-terms](lib/calculator-terms.ts). Pliki i test w [teście SEO](scripts/test-seo-blog.mjs).
 - [x] P0-02 | [Indeks bloga](lib/blog.ts) pomija błędny JSON i loguje jego ścieżkę. Test lokalny `node scripts/test-seo-blog.mjs` na Node 24 przeszedł dla obu katalogów, błędnego JSON i szkicu.

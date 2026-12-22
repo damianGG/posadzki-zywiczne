@@ -21,6 +21,7 @@ interface BlogArticleDynamicProps {
 
 export default async function BlogArticleDynamic({ post, allPosts }: BlogArticleDynamicProps) {
   const [beforeRelated, afterRelated] = post.content.split("<!-- related-content -->")
+  const esdGuide = post.portfolio?.categories.length === 1 && post.portfolio.categories[0] === "esd"
   const projects = post.portfolio ? projectsForGuide(post.portfolio, await getAllRealizacje()) : undefined
   const localCity = stoneCities.find(city => post.id === "posadzki-zywiczne-" + city.slug)
   const canonicalUrl = `${SITE_URL}/blog/${post.id}`
@@ -144,13 +145,17 @@ export default async function BlogArticleDynamic({ post, allPosts }: BlogArticle
         <footer className="mt-12 pt-8 border-t">
           <Card>
             <CardHeader>
-              <CardTitle>Potrzebujesz profesjonalnej posadzki żywicznej?</CardTitle>
+              <CardTitle>{esdGuide ? "Planujesz wykonanie lub renowację posadzki ESD?" : "Potrzebujesz profesjonalnej posadzki żywicznej?"}</CardTitle>
               <CardDescription>
-                Skontaktuj się z naszymi ekspertami i otrzymaj bezpłatną wycenę dla swojego projektu.
+                {esdGuide ? (
+                  <>Podaj miejscowość, metraż strefy i możliwy czas wyłączenia hali. Sprawdź <Link className="underline" href="/posadzki-elektrostatyczne">zakres prac i odbioru posadzki ESD</Link>.</>
+                ) : "Skontaktuj się z naszymi ekspertami i otrzymaj bezpłatną wycenę dla swojego projektu."}
               </CardDescription>
             </CardHeader>
             <CardFooter>
-              <Button asChild><Link href="/kontakt">Skontaktuj się z nami</Link></Button>
+              <Button asChild>
+                {esdGuide ? <Link href="/zamow?miejsce=firma&wyglad=esd">Zapytaj o wycenę ESD</Link> : <Link href="/kontakt">Skontaktuj się z nami</Link>}
+              </Button>
             </CardFooter>
           </Card>
         </footer>

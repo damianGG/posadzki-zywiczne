@@ -57,6 +57,12 @@ export default function RealizacjeClient({ realizacje, selectedCategory }: Props
           </Button>
         ))}
       </nav>
+      {active === 'esd' && (
+        <p className="mt-6">
+          <Link className="font-semibold underline" href="/blog/posadzki-zywiczne-sanok">Planowanie prac ESD na przykładzie Sanoka</Link>
+          {' · '}<Link className="font-semibold underline" href="/posadzki-elektrostatyczne">Dobór systemu i wycena ESD</Link>
+        </p>
+      )}
       <section className="mt-8 rounded-2xl border p-5 md:p-6" aria-labelledby="coverage-heading">
         <h2 id="coverage-heading" className="text-xl font-semibold">Realizacje i oferta w Twoim mieście</h2>
         <p className="mt-2 text-sm text-muted-foreground">Liczby obejmują wszystkie kategorie realizacji ze zdjęciem. Przejdź do oferty, aby zobaczyć także przykłady z regionu i zamówić wycenę.</p>
