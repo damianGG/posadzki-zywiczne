@@ -1,5 +1,5 @@
 import { getAllBlogPosts } from "@/lib/blog";
-import { guidesForProject } from "@/lib/portfolio-guides";
+import { guidesForProject, projectInCity } from "@/lib/portfolio-guides";
 import { projectService } from "@/lib/project-service";
 import { productionHall } from "@/lib/featured-projects";
 import { getAllRealizacje, getRealizacjaBySlug, getCategoryDisplayName } from '@/lib/realizacje';
@@ -8,24 +8,24 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Metadata } from 'next';
 import { SITE_URL, absoluteUrl } from '@/lib/site-config';
-import { isProjectInCity, localServicePages } from '@/lib/local-service-pages';
+import { localServicePages } from '@/lib/local-service-pages';
 import { Badge } from '@/components/ui/badge';
 import { CTA2 } from '@/blocks/cta/cta2';
 import RealizationTechnology from "@/components/realization-technology";
 import { ImageGallery } from '@/components/ui/image-gallery';
 
-// Revalidate every 60 seconds to show new realizacje
-export const revalidate = 60;
+
+export const revalidate = false;
+export const dynamic = "force-static";
+export const dynamicParams = true;
 
 type Props = {
   params: Promise<{ slug: string }>;
 };
 
-export async function generateStaticParams() {
-  const realizacje = await getAllRealizacje();
-  return realizacje.map((realizacja) => ({
-    slug: realizacja.slug,
-  }));
+// Render on the first request. Content changes are invalidated by the publisher.
+export function generateStaticParams() {
+  return [];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -46,12 +46,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: realizacja.title,
       description: realizacja.metaDescription || realizacja.description,
       url: `${SITE_URL}/realizacje/${slug}`,
-      images: [
+      images: realizacja.images.main ? [
         {
           url: absoluteUrl(realizacja.images.main),
           alt: realizacja.images.mainAlt || realizacja.title,
         },
-      ],
+      ] : [],
       type: 'article',
       publishedTime: realizacja.date,
     },
@@ -70,13 +70,13 @@ export default async function RealizacjaDetailPage({ params }: Props) {
   }
 
   const service = projectService(realizacja.slug === productionHall ? "przemysl" : realizacja.category);
-  const localService = Object.values(localServicePages).find(page => isProjectInCity(realizacja.location, page.city));
+  const localService = Object.values(localServicePages).find(page => projectInCity(realizacja, page.city));
 
   // Get related projects from the same category
   const allRealizacje = await getAllRealizacje();
   const guides = guidesForProject(realizacja, getAllBlogPosts());
   const relatedProjects = allRealizacje
-    .filter(r => r.category === realizacja.category && r.slug !== realizacja.slug)
+    .filter(r => r.images.main && r.category === realizacja.category && r.slug !== realizacja.slug)
     .slice(0, 3);
 
   // Structured data for SEO
@@ -85,7 +85,7 @@ export default async function RealizacjaDetailPage({ params }: Props) {
     '@type': 'Article',
     headline: realizacja.title,
     description: realizacja.metaDescription || realizacja.description,
-    image: absoluteUrl(realizacja.images.main),
+    image: realizacja.images.main ? absoluteUrl(realizacja.images.main) : undefined,
     datePublished: realizacja.date,
     author: {
       '@type': 'Organization',
@@ -182,7 +182,7 @@ export default async function RealizacjaDetailPage({ params }: Props) {
         </section>
 
         {/* Main Image with Gallery */}
-        <section className="w-full py-8">
+        {realizacja.images.main && <section className="w-full py-8">
           <div className="container mx-auto px-4">
             <div className="max-w-6xl mx-auto">
               <ImageGallery 
@@ -193,7 +193,7 @@ export default async function RealizacjaDetailPage({ params }: Props) {
               />
             </div>
           </div>
-        </section>
+        </section>}
 
         {/* Details Grid */}
         <section className="w-full py-12">

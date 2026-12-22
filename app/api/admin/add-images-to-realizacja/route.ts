@@ -1,3 +1,4 @@
+import { invalidatePortfolio } from "@/lib/invalidate-portfolio";
 /**
  * API Route: /api/admin/add-images-to-realizacja
  * 
@@ -55,6 +56,7 @@ export async function POST(request: NextRequest) {
 
     console.log('✅ Successfully added images to realizacja');
 
+    invalidatePortfolio();
     // Return success response
     return NextResponse.json({
       success: true,

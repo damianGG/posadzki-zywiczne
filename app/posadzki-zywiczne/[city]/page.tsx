@@ -1,3 +1,4 @@
+import { projectInCity } from "@/lib/portfolio-guides";
 import { garageCase, garageCasePrice, garageTerms } from "@/lib/calculator-terms";
 import ServiceHero from "@/components/service-hero";
 import type { Metadata } from "next";
@@ -8,15 +9,18 @@ import { getAllRealizacje } from "@/lib/realizacje";
 import { absoluteUrl, SITE_EMAIL, SITE_URL } from "@/lib/site-config";
 import { generatePageMetadata } from "@/lib/seo";
 import { getBreadcrumbSchema } from "@/lib/structured-data";
-import { getLocalServicePage, isProjectInCity, localServicePages } from "@/lib/local-service-pages";
+import { getLocalServicePage } from "@/lib/local-service-pages";
 
-export const revalidate = 300;
-export const dynamicParams = false;
+export const revalidate = false;
+export const dynamic = "force-static";
+export const dynamicParams = true;
+
 
 type Props = { params: Promise<{ city: string }> };
 
+// Render on the first request. Content changes are invalidated by the publisher.
 export function generateStaticParams() {
-  return Object.keys(localServicePages).map(city => ({ city }));
+  return [];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -51,7 +55,7 @@ export default async function LocalServicePage({ params }: Props) {
   const projects = all
     .filter(project =>
       Boolean(project.slug && project.images.main) &&
-      isProjectInCity(project.location, page.city),
+      projectInCity(project, page.city),
     ).slice(0, 6);
 
   const examples = {
@@ -62,10 +66,11 @@ export default async function LocalServicePage({ params }: Props) {
     warszawa: ["Gliwice", "Mielec"],
   }[page.slug];
   const featured = examples.flatMap(town =>
-    all.filter(item => item.slug && item.images.main && isProjectInCity(item.location, town))
+    all.filter(item => item.slug && item.images.main && projectInCity(item, town))
       .filter(item => page.slug !== "warszawa" || item.slug.includes("garaz"))
       .slice(0, 1)
   );
+  const heroProject = projects[0] ?? (["rzeszow", "krakow", "katowice"].includes(page.slug) ? featured[0] : undefined);
   const intro = {
     katowice: "Realizacje na Górnym Śląsku",
     krakow: "Zobacz też posadzkę w pomieszczeniu czystym w Olkuszu",
@@ -123,13 +128,18 @@ export default async function LocalServicePage({ params }: Props) {
         path={"/posadzki-zywiczne/" + page.slug} eyebrow="Wykonanie i renowacja"
         title={"Posadzki żywiczne " + page.city}
         description={page.slug === "krakow" ? "Planujesz garaż, balkon lub halę w Krakowie? Zobacz nasze prace, porównaj wykończenia i prześlij zdjęcia podłoża do wyceny." : page.slug === "rzeszow" ? "Od garażu po halę produkcyjną w Rzeszowie. Zobacz, jak przygotowujemy beton i dobieramy fakturę do ruchu i częstotliwości mycia." : "Powiedz, co najtrudniej Ci dziś domyć i jak korzystasz z podłogi. Dobierzemy fakturę, zaplanujemy prace i ustalimy termin powrotu do codziennych zajęć."}
-        image={projects[0]?.images.main || "/hala-wegrzce.webp"}
-        alt={projects[0]?.title || "Posadzka w hali w Węgrzcach koło Krakowa"}
-        location={projects[0]?.location || "Hala · Węgrzce koło Krakowa"} project={projects[0]?.slug}
+        image={heroProject?.images.main || "/garaz/garaz-zywica-2.jpg"}
+        alt={heroProject?.title || "Przykładowe wykończenie posadzki żywicznej w garażu"}
+        location={heroProject?.location || "Przykład technologii – poza lokalnym portfolio"} project={heroProject?.slug}
         more={["#local-cost-heading", "Sprawdź koszt"]}
       />
 
       <section className="container mx-auto max-w-6xl px-4 py-12">
+        <nav aria-label="Obszary oferty" className="mb-8 flex flex-wrap gap-3 text-sm">
+          {[["Garaże", "/garaze"], ["Domy i mieszkania", "/kuchnia-salon"], ["Balkony i tarasy", "/posadzki-zywiczne-na-balkony"], ["Hale i magazyny", "/hale-magazyny"], ["ESD", "/posadzki-elektrostatyczne"], ["Realizacje", "/realizacje"]].map(([label, href]) => (
+            <Link key={href} href={href} className="rounded-full border px-4 py-2 font-medium hover:border-primary">{label}</Link>
+          ))}
+        </nav>
         <h2 className="text-2xl font-bold md:text-3xl">Jak dobieramy posadzkę {page.cityLocative}?</h2>
         <p className="mt-4 max-w-4xl leading-relaxed text-muted-foreground">{page.lead}</p>
         <p className="mt-4 max-w-4xl leading-relaxed text-muted-foreground">{page.localContext}</p>
@@ -187,7 +197,7 @@ export default async function LocalServicePage({ params }: Props) {
       )}
 
       {featured.length > 0 && (
-        <section className="container mx-auto max-w-6xl py-10" aria-labelledby="regional-heading">
+        <section className="container mx-auto max-w-6xl px-4 py-10" aria-labelledby="regional-heading">
           <h2 id="regional-heading" className="text-2xl font-bold">{intro}</h2>
           <p className="mt-3 text-muted-foreground">
             {page.slug === "warszawa" ? "Przy wycenie garażu w Warszawie podaj metraż, stan betonu i dostęp do prądu. Możesz dołączyć zdjęcia rys oraz wjazdu."
@@ -270,6 +280,7 @@ export default async function LocalServicePage({ params }: Props) {
         <h2 className="text-2xl font-bold">Zobacz szczegóły oferty i poradniki</h2>
         <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           <Link href="/garaze" className="rounded-lg border p-5 font-semibold hover:border-primary">Posadzki żywiczne do garaży</Link>
+          <Link href="/kuchnia-salon" className="rounded-lg border p-5 font-semibold hover:border-primary">Posadzki do domów i mieszkań</Link>
           <Link href="/posadzki-zywiczne-na-balkony" className="rounded-lg border p-5 font-semibold hover:border-primary">Balkony i tarasy</Link>
           <Link href="/posadzki-elektrostatyczne" className="rounded-lg border p-5 font-semibold hover:border-primary">Posadzki elektrostatyczne ESD</Link>
           <Link href="/hale-magazyny" className="rounded-lg border p-5 font-semibold hover:border-primary">Posadzki przemysłowe do hal</Link>
@@ -278,6 +289,9 @@ export default async function LocalServicePage({ params }: Props) {
           <Link href={`/blog/posadzki-zywiczne-${page.slug}`} className="rounded-lg border p-5 font-semibold hover:border-primary">
             {page.slug === "rzeszow" ? "Pięć realizacji w Rzeszowie – od kuchni po halę" : `Poradnik techniczny – ${page.city}`}
           </Link>
+          {page.slug === "krakow" && (
+            <Link href="/blog/posadzki-esd-krakow" className="rounded-lg border p-5 font-semibold hover:border-primary">ESD w Krakowie – jak wyznaczyć strefę EPA do wyceny?</Link>
+          )}
           {page.slug === "rzeszow" && (
             <>
               <Link href="/blog/posadzka-zywiczna-do-garazu-rzeszow" className="rounded-lg border p-5 font-semibold hover:border-primary">Żywica do garażu w Rzeszowie – płatki czy kwarc?</Link>

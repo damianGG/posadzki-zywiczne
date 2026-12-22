@@ -16,7 +16,7 @@ import { getCategoryDisplayName } from "@/lib/realizacje-helpers";
 import OrderFlow from "@/components/order-flow";
 import GarageEstimate from "@/components/garage-estimate";
 
-export const revalidate = 300;
+export const revalidate = false;
 
 const workSteps = [
   ["Rozmowa i wycena", "Prześlij metraż i zdjęcia. Ustalimy, jak korzystasz z pomieszczenia i co powinna uwzględniać oferta."],

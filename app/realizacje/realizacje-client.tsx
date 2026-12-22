@@ -1,19 +1,17 @@
+import { categories } from "@/lib/portfolio-categories";
+import { projectInCity } from "@/lib/portfolio-guides";
 import { getCategoryDisplayName } from '@/lib/realizacje-helpers';
 import type { Realizacja } from '@/types/realizacje';
 import Image from 'next/image';
 import Link from 'next/link';
 import { industrialProjects } from '@/lib/featured-projects';
+import { localServicePages } from '@/lib/local-service-pages';
 import { Button } from '@/components/ui/button';
 
 interface Props {
   realizacje: Realizacja[];
   selectedCategory?: string;
 }
-
-const categories = [
-  'garaze', 'przemysl', 'balkony-tarasy', 'schody',
-  'domy-mieszkania', 'kuchnie', 'pomieszczenia-czyste', 'esd', 'parkingi',
-] as const;
 
 function projectFacts({ location, details }: Realizacja) {
   const area = String(details.surface || '').trim();
@@ -31,12 +29,16 @@ export default function RealizacjeClient({ realizacje, selectedCategory }: Props
     ? (industrialProjects.has(project.slug) || project.category === 'przemysl')
     : !active || project.category === active);
   const hasIndustry = realizacje.some(project => (industrialProjects.has(project.slug) || project.category === 'przemysl'));
+  const localCoverage = Object.values(localServicePages).map(page => ({
+    ...page,
+    count: realizacje.filter(project => project.slug && project.images.main && projectInCity(project, page.city)).length,
+  }));
 
   return (
     <div className="site-shell pt-10 md:pt-16">
       <p className="brand-eyebrow mb-4">Posadzki z bliska</p>
       <h1 className="text-3xl font-semibold tracking-tight sm:text-5xl">
-        Nasze realizacje <span className="text-zinc-500">({filtered.length})</span>
+        {active ? getCategoryDisplayName(active) : "Nasze realizacje"} <span className="text-zinc-500">({filtered.length})</span>
       </h1>
       <p className="guide-intro">Wybierz pomieszczenie i zajrzyj do środka. Porównaj wykończenia oraz zobacz, jak przygotowaliśmy podłoże.</p>
       <nav className="mt-5 flex flex-wrap gap-2" aria-label="Filtrowanie realizacji">
@@ -45,12 +47,32 @@ export default function RealizacjeClient({ realizacje, selectedCategory }: Props
         </Button>
         {categories.map(category => category === 'przemysl' && !hasIndustry && active !== category ? null : (
           <Button key={category} asChild variant={active === category ? 'default' : 'outline'} className="h-11 rounded-full px-3">
-            <Link href={`/realizacje?kategoria=${category}`} aria-current={active === category ? 'page' : undefined}>
+            <Link href={`/realizacje/kategoria/${category}`} aria-current={active === category ? 'page' : undefined}>
               {category === 'przemysl' ? 'Przemysł' : getCategoryDisplayName(category)}
             </Link>
           </Button>
         ))}
       </nav>
+      {active === 'esd' && (
+        <p className="mt-6">
+          <Link className="font-semibold underline" href="/blog/posadzki-zywiczne-sanok">Planowanie prac ESD na przykładzie Sanoka</Link>
+          {' · '}<Link className="font-semibold underline" href="/posadzki-elektrostatyczne">Dobór systemu i wycena ESD</Link>
+        </p>
+      )}
+      <section className="mt-8 rounded-2xl border p-5 md:p-6" aria-labelledby="coverage-heading">
+        <h2 id="coverage-heading" className="text-xl font-semibold">Realizacje i oferta w Twoim mieście</h2>
+        <p className="mt-2 text-sm text-muted-foreground">Liczby obejmują wszystkie kategorie realizacji ze zdjęciem. Przejdź do oferty, aby zobaczyć także przykłady z regionu i zamówić wycenę.</p>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          {localCoverage.map(page => (
+            <li key={page.slug}>
+              <Link href={"/posadzki-zywiczne/" + page.slug} className="block rounded-xl border p-4 hover:border-primary">
+                <span className="block font-semibold">{page.city}</span>
+                <span className="mt-1 block text-sm text-muted-foreground">{page.count > 0 ? "Projekty w mieście: " + page.count : "Oferta i przykłady technologii"}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
       <section className="pb-12 pt-6 sm:pt-8" aria-label="Projekty">
         {filtered.length === 0 ? (
           <div className="py-16 text-center">

@@ -20,11 +20,13 @@ interface GalleryImage {
 
 interface GaleriaClientProps {
   images: GalleryImage[];
+  start: number;
+  onClose: () => void;
 }
 
-export default function GaleriaClient({ images }: GaleriaClientProps) {
-  const [isOpen, setIsOpen] = useState(false);
-  const [currentIndex, setCurrentIndex] = useState(0);
+export default function GaleriaClient({ images, start, onClose }: GaleriaClientProps) {
+  const isOpen = true;
+  const [currentIndex, setCurrentIndex] = useState(start);
   const [isMobile, setIsMobile] = useState(false);
   
   // Embla carousel for mobile - vertical axis
@@ -39,23 +41,6 @@ export default function GaleriaClient({ images }: GaleriaClientProps) {
   const imageCloudinaryStatus = useMemo(() => {
     return images.map(img => isCloudinaryUrl(img.url));
   }, [images]);
-
-  // Generate tiny blur placeholder for Cloudinary images
-  const getBlurDataURL = useCallback((url: string, isCloudinary: boolean) => {
-    if (!isCloudinary) return undefined;
-    
-    // Generate a tiny 10px wide blurred version for placeholder
-    try {
-      const loader = cloudinaryLoader({
-        src: url,
-        width: 10,
-        quality: 10
-      });
-      return loader;
-    } catch {
-      return undefined;
-    }
-  }, []);
 
   // Detect if device is mobile
   useEffect(() => {
@@ -92,14 +77,7 @@ export default function GaleriaClient({ images }: GaleriaClientProps) {
     };
   }, [emblaApi]);
 
-  const openGallery = (index: number) => {
-    setCurrentIndex(index);
-    setIsOpen(true);
-  };
-
-  const closeGallery = () => {
-    setIsOpen(false);
-  };
+  const closeGallery = onClose;
 
   const goToPrevious = useCallback(() => {
     if (emblaApi && isMobile) {
@@ -135,7 +113,7 @@ export default function GaleriaClient({ images }: GaleriaClientProps) {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, goToPrevious, goToNext]);
+  }, [isOpen, goToPrevious, goToNext, closeGallery]);
 
   // Prevent body scroll when modal is open
   useEffect(() => {
@@ -203,42 +181,6 @@ export default function GaleriaClient({ images }: GaleriaClientProps) {
 
   return (
     <>
-      {/* Gallery Grid */}
-      <section className="w-full py-16">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {images.map((image, index) => (
-              <div
-                key={index}
-                className="work-reveal relative aspect-square rounded-lg overflow-hidden shadow-md cursor-pointer group"
-                onClick={() => openGallery(index)}
-              >
-                <NextImage
-                  src={image.url}
-                  alt={image.realizacjaTitle}
-                  fill
-                  className="object-cover transition-transform duration-300 group-hover:scale-110"
-                  sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, 20vw"
-                  quality={75}
-                  loading={index < 8 ? "eager" : "lazy"}
-                  placeholder={imageCloudinaryStatus[index] ? "blur" : "empty"}
-                  blurDataURL={getBlurDataURL(image.url, imageCloudinaryStatus[index])}
-                  loader={imageCloudinaryStatus[index] ? cloudinaryLoader : undefined}
-                  unoptimized={!imageCloudinaryStatus[index]}
-                />
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors duration-300 flex items-end p-3">
-                  <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <Badge className="text-xs">
-                      {getCategoryDisplayName(image.category)}
-                    </Badge>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Fullscreen Viewer - With Embla Carousel for mobile */}
       {isOpen && (
         <div 

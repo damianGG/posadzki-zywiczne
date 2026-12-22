@@ -7,9 +7,10 @@ import { absoluteUrl } from "@/lib/site-config"
 import RelatedRealizations from "@/components/related-realizations"
 
 interface Props { params: Promise<{ city: string }> }
-export const dynamicParams = false
-export const revalidate = 300
-export function generateStaticParams() { return stoneCities.map(({ slug }) => ({ city: slug })) }
+export const dynamicParams = true
+export const dynamic = "force-static"
+export const revalidate = false;
+export function generateStaticParams() { return [] }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { city } = await params

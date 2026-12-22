@@ -1,3 +1,4 @@
+import { invalidatePortfolio } from "@/lib/invalidate-portfolio";
 import { projectService } from "@/lib/project-service";
 import { createHmac, createHash, timingSafeEqual } from "node:crypto";
 import { revalidatePath } from "next/cache";
@@ -87,6 +88,7 @@ export async function POST(request: Request) {
       if(old) {
         if(old.payload_hash!==hash) {await db.query("ROLLBACK");return new Response(null,{status:409});}
         await db.query("COMMIT");
+        invalidatePortfolio();
         return Response.json({slug:old.slug});
       }
       // Only accept reachable image assets from the configured Cloudinary account.
@@ -108,12 +110,10 @@ export async function POST(request: Request) {
       await db.query("COMMIT");
     } catch (e) {await db.query("ROLLBACK");throw e;} finally {db.release();}
   } catch {return new Response(null,{status:503});}
-  try { revalidatePath("/blog/[slug]", "page") } catch (error) { console.error("Blog revalidation failed", error) }
-  // The committed record is authoritative even if cache invalidation fails.
-  try {
-    const service = projectService(p.category)
-    if (service) revalidatePath(service.href)
-  } catch {}
-  try {revalidatePath("/");revalidatePath("/realizacje");revalidatePath("/realizacje/"+slug);revalidatePath("/posadzki-zywiczne/[city]","page");revalidatePath("/sitemap.xml");} catch {}
+  invalidatePortfolio();
+  const service = projectService(p.category);
+  if (service) {
+    try { revalidatePath(service.href); } catch (error) { console.error("Service cache refresh failed", error); }
+  }
   return Response.json({slug},{status:201});
 }

@@ -177,6 +177,25 @@ export default function PosadzkiElektrostatycznePage() {
         </div>
       </section>
 
+      <section className="container mx-auto max-w-6xl px-4 py-12" aria-labelledby="esd-brief">
+        <h2 id="esd-brief" className="text-3xl font-bold">Co ustalić przed wyceną posadzki ESD?</h2>
+        <p className="mt-4 max-w-3xl">Zacznij od planu hali. Zaznacz stanowiska, trasy wózków i przejścia, które muszą pozostać czynne. Opisz ruch pieszy, obciążenia i sposób mycia podłogi.</p>
+        <div className="mt-6 grid gap-5 md:grid-cols-3">
+          {[
+            ["Nowa linia produkcyjna", "Podaj rozmieszczenie maszyn i termin montażu. Zaznacz miejsca kotwienia na rzucie strefy.", "posadzki-esd-niepolomice", "Kotwienie maszyn – poradnik dla Niepołomic"],
+            ["Zmiana układu stanowisk", "Zaznacz stare otwory i uszkodzenia. Podaj, które fragmenty można wyłączyć z pracy na czas naprawy.", "renowacja-posadzki-esd-zabierzow", "Naprawa miejscowa – poradnik dla Zabierzowa"],
+            ["Odbiór strefy EPA", "Dołącz wymagania zakładu. Ustal, jakie pomiary mają znaleźć się w protokole i kto zatwierdza ich wyniki.", "posadzki-esd-tarnow", "Jak czytać protokół pomiarów ESD"],
+          ].map(([title, detail, slug, label]) => (
+            <article key={slug} className="rounded-xl border p-5">
+              <h3 className="text-lg font-semibold">{title}</h3>
+              <p className="my-3 text-muted-foreground">{detail}</p>
+              <Link className="font-medium underline underline-offset-4" href={"/blog/" + slug}>{label}</Link>
+            </article>
+          ))}
+        </div>
+        <p className="mt-6">Jak podzielić prace, gdy zakład nie może zatrzymać całej produkcji? Zobacz <Link className="font-medium underline" href="/blog/posadzki-zywiczne-sanok">poradnik o etapowaniu prac ESD na przykładzie Sanoka</Link>.</p>
+      </section>
+
       <div className="container mx-auto max-w-6xl px-4"><RelatedSystems application="esd" title="Rozwiązania Sto do posadzek ESD" /></div>
       <section className="container mx-auto max-w-6xl px-4 py-16">
         <div className="rounded-2xl bg-zinc-900 px-7 py-10 text-white md:px-12 md:py-14">

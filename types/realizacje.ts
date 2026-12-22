@@ -9,6 +9,7 @@ export interface Realizacja {
   description: string;
   metaDescription?: string;
   category: RealizacjaCategory;
+  projectType?: string;
   location: string;
   date: string;
   tags: string[]; // e.g., ["garaż", "epoksyd", "antypoślizg"]

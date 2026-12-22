@@ -1,3 +1,4 @@
+import { invalidatePortfolio } from "./invalidate-portfolio";
 /**
  * Neon helper functions for Realizacje
  * Provides CRUD operations for realizacje in the Neon Postgres database
@@ -96,6 +97,7 @@ export async function createRealizacja(data: RealizacjaData): Promise<{ success:
       ...(data.technology_links ? { technology_links: data.technology_links } : {}),
     });
 
+    invalidatePortfolio();
     return { success: true, data: result };
   } catch (err) {
     console.error('Error creating realizacja:', err);
@@ -113,6 +115,7 @@ export async function updateRealizacja(slug: string, data: Partial<RealizacjaDat
     });
 
     if (!result) return { success: false, error: 'Realizacja nie znaleziona' };
+    invalidatePortfolio();
     return { success: true, data: result };
   } catch (err) {
     console.error('Error updating realizacja:', err);
@@ -125,6 +128,7 @@ export async function deleteRealizacja(slug: string): Promise<{ success: boolean
 
   try {
     await query('delete from realizacje where slug = $1', [slug]);
+    invalidatePortfolio();
     return { success: true };
   } catch (err) {
     console.error('Error deleting realizacja:', err);
@@ -132,12 +136,12 @@ export async function deleteRealizacja(slug: string): Promise<{ success: boolean
   }
 }
 
-export async function getRealizacjaBySlug(slug: string): Promise<{ success: boolean; data?: RealizacjaData; error?: string }> {
+export async function getRealizacjaBySlug(slug: string): Promise<{ success: boolean; notFound?: boolean; data?: RealizacjaData; error?: string }> {
   if (!isDatabaseConfigured()) return { success: false, error: NOT_CONFIGURED };
 
   try {
     const row = await queryOne<RealizacjaData & Record<string, unknown>>('select * from realizacje where slug = $1', [slug]);
-    if (!row) return { success: false, error: 'Realizacja nie znaleziona' };
+    if (!row) return { success: false, notFound: true, error: 'Realizacja nie znaleziona' };
     return { success: true, data: row };
   } catch (err) {
     console.error('Error getting realizacja:', err);
@@ -195,4 +199,17 @@ export async function slugExists(slug: string): Promise<boolean> {
   } catch {
     return false;
   }
+}
+
+// Keep administration fields, drafts and unpublished records out of the public cache.
+export async function listPublishedRealizacje(): Promise<RealizacjaData[]> {
+  if (!isDatabaseConfigured()) throw new Error(NOT_CONFIGURED);
+  return query<RealizacjaData & Record<string, unknown>>(`
+    SELECT slug, title, h1, description, meta_description, project_type,
+           location, created_at, tags, images, surface_area, technology, color,
+           duration, features, keywords, content, faq, publication_status,
+           to_jsonb(r)->'technology_links' AS technology_links
+    FROM realizacje AS r
+    WHERE publication_status = 'published'
+    ORDER BY created_at DESC`);
 }

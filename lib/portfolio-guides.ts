@@ -13,12 +13,16 @@ const corrections: Record<string, {city?: string; category?: RealizacjaCategory}
   "olkusz-posadzki-epoksydowe-w-pomieszczeniach-czystych-olkusz-gastronomia": {"category":"pomieszczenia-czyste"},
 }
 
+export function projectInCity(project: Realizacja, city: string) {
+  const town = corrections[project.slug]?.city ?? project.location.split(/[,;]/)[0]
+  return Boolean(city.trim()) && fold(town) === fold(city)
+}
+
 function rank(scope: GuideScope, project: Realizacja) {
   const fix = corrections[project.slug]
   if (!scope.categories.includes(fix?.category ?? project.category)) return 0
   if (!scope.city) return 1
-  const town = fold(fix?.city ?? project.location.split(/[,;]/)[0])
-  return town === fold(scope.city) ? (scope.categories.length === 1 ? 3 : 2) : 0
+  return projectInCity(project, scope.city) ? (scope.categories.length === 1 ? 3 : 2) : 0
 }
 
 // getAllRealizacje supplies published projects in descending date order.

@@ -2,12 +2,12 @@ import { getAllRealizacje } from '@/lib/realizacje';
 import { CTA2 } from '@/blocks/cta/cta2';
 import { Metadata } from 'next';
 import { absoluteUrl } from '@/lib/site-config';
-import { Suspense } from 'react';
-import GaleriaClient from './galeria-client';
+import GalleryViewer from "./viewer";
+import {getCategoryDisplayName} from "@/lib/realizacje-helpers";
+import Image from "next/image";
 import { RealizacjaCategory } from '@/types/realizacje';
 
-// Revalidate every 60 seconds to show new images
-export const revalidate = 60;
+export const revalidate = false;
 
 export const metadata: Metadata = {
   title: 'Galeria Zdjęć - Posadzki Żywiczne | Wszystkie Realizacje',
@@ -80,10 +80,22 @@ export default async function GaleriaPage() {
         <p className="mt-5 font-semibold">{allImages.length} zdjęć · {allRealizacje.length} realizacji</p>
       </header>
 
-      {/* Client-side gallery component */}
-      <Suspense fallback={<div className="w-full py-8 text-center">Ładowanie galerii...</div>}>
-        <GaleriaClient images={allImages} />
-      </Suspense>
+      <section className="container mx-auto px-4 py-16">
+        <GalleryViewer images={allImages}>
+          {allImages.map((image, index) => (
+            <button type="button" key={index} data-photo={index}
+              aria-label={"Powiększ zdjęcie " + (index + 1) + " – " + image.realizacjaTitle}
+              className="work-reveal relative aspect-square rounded-lg overflow-hidden shadow-md cursor-pointer group">
+              <Image src={image.url} alt={image.realizacjaTitle} fill
+                sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 25vw"
+                className="object-cover transition-transform duration-300 group-hover:scale-110" />
+              <span className="absolute inset-0 flex items-end p-3 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 bg-black/40">
+                <span className="rounded-full bg-primary text-primary-foreground px-3 py-1 text-xs">{getCategoryDisplayName(image.category)}</span>
+              </span>
+            </button>
+          ))}
+        </GalleryViewer>
+      </section>
 
       {/* CTA Section */}
       <CTA2 />

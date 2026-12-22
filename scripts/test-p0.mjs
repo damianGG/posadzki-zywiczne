@@ -12,11 +12,17 @@ const { workAsyncStorage } = require("next/dist/server/app-render/work-async-sto
 // injected. In particular, a failed refresh must not replace the good snapshot.
 let databaseResult = { success: false, error: "database offline" };
 let databaseCalls = 0;
+const previousUrl = process.env.NEON_DATABASE_URL;
+process.env.NEON_DATABASE_URL = "mock";
 const local = [{ slug: "local-a", date: "2026-11-01" }, { slug: "local-b", date: "2026-11-02" }];
 const loadSitemap = createTsLoader({
   "next/cache": { unstable_cache },
   "react": { cache: fn => fn },
-  "./neon-realizacje": { listRealizacje: async () => { databaseCalls++; return databaseResult; } },
+  "./neon-realizacje": { listPublishedRealizacje: async () => {
+    databaseCalls++;
+    if (!databaseResult.success) throw Error(databaseResult.error);
+    return databaseResult.data;
+  } },
   "./chatgpt-realizacje": { chatgptRealizacje: local },
   "./realizacje-helpers": {},
   "@/lib/blog": { getAllBlogPosts: () => [] },
@@ -26,7 +32,7 @@ const loadSitemap = createTsLoader({
   "@/lib/stone-cities": { stoneCities: [] },
 });
 const { default: sitemap } = loadSitemap("app/sitemap.ts");
-const { getAllRealizacje } = loadSitemap("lib/realizacje.ts");
+const { getAllRealizacje, getRealizacjaBySlug } = loadSitemap("lib/realizacje.ts");
 const entries = new Map();
 let stale = false, writes = 0;
 const incrementalCache = {
@@ -34,10 +40,10 @@ const incrementalCache = {
   get: async key => entries.has(key) ? { value: entries.get(key), isStale: stale } : null,
   set: async (key, value) => { entries.set(key, value); writes++; },
 };
-async function request() {
+async function request(render = sitemap) {
   const store = { incrementalCache, route: "/sitemap.xml/route", forceDynamic: true };
   return workAsyncStorage.run(store, async () => {
-    const result = await sitemap();
+    const result = await render();
     await Promise.all(Object.values(store.pendingRevalidates || {}));
     return result;
   });
@@ -47,8 +53,8 @@ const originalError = console.error;
 const expectedErrors = [];
 console.error = (...args) => expectedErrors.push(args);
 try {
-  assert.equal((await getAllRealizacje()).length, 2, "portfolio retains local fallback");
-  await assert.rejects(request, /kompletnej listy/);
+  await assert.rejects(request, /database offline/);
+  await assert.rejects(request(() => getRealizacjaBySlug("cms-1")), /database offline/);
   assert.equal(writes, 0, "cold outage must not cache a partial sitemap");
   const rows = Array.from({ length: 32 }, (_, i) => ({
     publication_status: "published", slug: i === 0 ? "local-a" : `cms-${i}`, title: "CMS", created_at: "2026-12-01", images: {},
@@ -65,17 +71,31 @@ try {
   stale = true;
   databaseResult = { success: false, error: "database offline again" };
   assert.equal(projects(await request()).length, 33, "failed refresh serves last complete list");
+  assert.equal((await request(() => getRealizacjaBySlug("cms-1"))).slug, "cms-1");
+  assert.equal((await request(() => getAllRealizacje())).length, 33);
+  assert.equal(await request(() => getRealizacjaBySlug("hidden")), null);
   assert.equal(writes, writesAfterSuccess, "never save a failed refresh");
   databaseResult = { success: true, data: [...rows, { ...rows[1], slug: "new-project" }] };
   await request(); // stale-while-revalidate
   stale = false;
   assert.equal(projects(await request()).length, 34, "new project appears after refresh without rebuild");
   databaseResult = { success: true, data: [] };
-  assert.equal((await getAllRealizacje(true)).length, 2, "a successful empty CMS is distinct from an outage");
+  entries.clear();
+  assert.equal((await request(() => getAllRealizacje())).length, 2, "a successful empty CMS is distinct from an outage");
 } finally {
+  if (previousUrl === undefined) delete process.env.NEON_DATABASE_URL;
+  else process.env.NEON_DATABASE_URL = previousUrl;
   console.error = originalError;
 }
-assert.ok(expectedErrors.length > 0);
+// Shared between 100 page renders, including metadata and project details.
+const baseline = databaseCalls;
+for (let i=0; i<100; i++) await request(() => getRealizacjaBySlug("local-a"));
+assert.equal(databaseCalls, baseline);
+const snapshot = require("../data/portfolio-public.json");
+assert.equal(new Set(snapshot.map(p=>p.slug)).size, 31);
+assert.ok(snapshot.every(p=>p.title && p.date && p.location && p.description));
+assert.ok(snapshot.every(p=>!p.images.main || p.images.main.startsWith("https://res.cloudinary.com/")));
+
 
 // The web server component, REST and MCP all read this same catalog. A legacy
 // zero-priced cokol becomes explicit inclusion, without changing unrelated fees.

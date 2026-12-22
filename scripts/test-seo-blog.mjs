@@ -63,7 +63,7 @@ try {
 }
 
 
-const { projectsForGuide, guidesForProject } = await import("../lib/portfolio-guides.ts")
+const { projectsForGuide, guidesForProject, projectInCity } = await import("../lib/portfolio-guides.ts")
 const scope = { city: "Kraków", categories: ["esd"] }
 const project = (slug,location="Krakow, ul. Testowa",category="esd") =>
   ({slug,location,category,images:{main:"photo"}})
@@ -96,4 +96,17 @@ for (const article of articles) {
   const publishedProject = project("new",article.portfolio.city,article.portfolio.categories[0])
   assert.equal(projectsForGuide(article.portfolio,[publishedProject])[0].slug,"new")
   assert.equal(guidesForProject(publishedProject,[article])[0].id,article.id)
+}
+
+assert.ok(projectInCity(project("crm", "Rzeszów, ul. Testowa", "esd"), "Rzeszów"))
+assert.ok(!projectInCity(project("crm", "Kraków okolice", "esd"), "Kraków"))
+assert.ok(projectInCity(legacyGarage, "Izdebnik"))
+assert.ok(!projectInCity(legacyGarage, "Kraków"))
+
+const {findLook, findPlace} = await import("../lib/visual-offers.ts")
+assert.equal(findLook(findPlace("firma"), "esd")?.id, "esd")
+for (const city of ["katowice", "tarnow"]) {
+  const post = blogFile("posadzki-zywiczne-" + city)
+  assert.ok(post.seo.metaTitle.includes("Posadzki żywiczne"))
+  assert.ok(post.seo.metaDescription.includes("wycen"))
 }
