@@ -106,7 +106,7 @@ export default function RootLayout({
         />
       </head>
 
-      <GoogleTagManager gtmId="GTM-5D97JCZ5" />
+      <GoogleTagManager gtmId="GTM-T2FBHCCN" />
 
       {!gaManagedByGtm && <>
       <Script
