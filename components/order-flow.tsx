@@ -9,7 +9,7 @@ import { useSearchParams } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check, Phone } from "lucide-react";
 import { findLook, findPlace, floorPlaces, type PlaceId } from "@/lib/visual-offers";
 
-import { sendGTMEvent } from "@next/third-parties/google";
+import { trackContact } from "@/components/lead-entry";
 import { entry } from "@/lib/lead-source";
 
 const steps = ["Miejsce", "Wykończenie", "Wycena"];
@@ -184,7 +184,7 @@ export default function OrderFlow({ heading = "h2" }: { heading?: "h1" | "h2" })
       form.append("payload", JSON.stringify(payload));
       photos.forEach(photo => form.append("photos", photo));
       const response = await fetch("/api/wycena", { method: "POST", body: form });
-      const data = (await response.json().catch(() => ({}))) as { message?: string; mailto?: boolean };
+      const data = (await response.json().catch(() => ({}))) as { success?: boolean; message?: string; mailto?: boolean };
       if (!response.ok) {
         focusError.current = true;
         if (response.status === 503) {
@@ -197,9 +197,7 @@ export default function OrderFlow({ heading = "h2" }: { heading?: "h1" | "h2" })
         return;
       }
       setSent(true);
-      try {
-        sendGTMEvent({ event: "quote_confirmed", service: place.id });
-      } catch { /* Analytics must never interrupt the confirmation. */ }
+      if (data.success === true && !honey.trim()) trackContact("quote_confirmed", place.id);
     } catch {
       focusError.current = true;
       setError("Brak połączenia. Zadzwoń: 507 384 619.");
