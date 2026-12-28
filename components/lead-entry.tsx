@@ -6,7 +6,18 @@ import { sendGTMEvent } from '@next/third-parties/google'
 
 type ContactEvent = 'phone_click' | 'whatsapp_click' | 'calculator_pdf_sent' | 'quote_confirmed'
 
+declare global {
+  interface Window {
+    trackCompanyContact?: (event: ContactEvent, service?: string) => void
+  }
+}
+
 export function trackContact(event: ContactEvent, service?: string) {
+  try {
+    window.trackCompanyContact?.(event, service)
+  } catch {
+    // GTM can still receive the event if the direct GA4 tag fails.
+  }
   try {
     sendGTMEvent({ event, service: service ?? null })
   } catch {
