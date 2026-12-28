@@ -1,5 +1,6 @@
 "use client"
 
+import { trackContact } from "@/components/lead-entry"
 import React, { useState, useEffect, useCallback, useMemo } from "react"
 import { calculateFloorEstimate } from "@/lib/calculator-engine"
 import { CALCULATOR_PRICE_NOTE, CALCULATOR_WARRANTY_NOTE } from "@/lib/calculator-terms"
@@ -1582,7 +1583,8 @@ export default function KalkulatorPosadzkiClient({ initialData, presetGarage = f
 
                 const result = await response.json()
 
-                if (result.success) {
+                if (response.ok && result.success === true) {
+                    trackContact("calculator_pdf_sent")
                     // Uruchom konfetti po wysłaniu emaila
                     triggerConfetti()
                     setShowEmailInput(false)
