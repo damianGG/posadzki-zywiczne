@@ -112,7 +112,7 @@ export default function RootLayout({
       <Script
         id="google-analytics-script"
         strategy="afterInteractive"
-        src="https://www.googletagmanager.com/gtag/js?id=G-VCXQVYV8TG"
+        src="https://www.googletagmanager.com/gtag/js?id=G-3R2704QQY2"
       />
       <Script
         id="google-analytics-init"
@@ -122,7 +122,13 @@ export default function RootLayout({
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', 'G-VCXQVYV8TG');
+            gtag('config', 'G-3R2704QQY2');
+            window.trackCompanyContact = function(event, service) {
+              gtag('event', event === 'quote_confirmed' ? 'generate_lead' : event, {
+                send_to: 'G-3R2704QQY2',
+                ...(service ? { service: service } : {})
+              });
+            };
           `,
         }}
       />
