@@ -5,6 +5,19 @@
 ## Jak kontynuować
 Przeczytaj rejestr i ostatnie PR-y na main. Wybierz pierwsze otwarte P0, potem P1. Sprawdź obecny stan przed edycją. W PR aktualizuj rejestr, datę, wynik testu, link do dowodu i następny krok. [x] oznacza wykonany zakres konkretnego wiersza. Wdrożenie i pomiar skutków mają oddzielne wpisy. Checklistę poniżej kopiuj dla każdego URL.
 
+## 02.01.2027 • P5 • Garaże
+
+- [x] Pięć nowych poradników i dwie aktualizacje w gałęzi seo/p5-garaze-2027-01-02. Na produkcji przed zmianą widoczne były dwa poradniki o podobnych tytułach porównujące epoksyd i poliuretan. Rozdzielono dobór warstw i dobór faktury. Źródła i przykłady w tekstach.
+- [Jaka wylewka do garażu? Beton, jastrych cementowy, anhydryt czy żywica](data/blog/jaka-wylewka-do-garazu.json)
+- [Mikrocement do garażu pod samochód. Kiedy wybrać go zamiast żywicy?](data/blog/mikrocement-do-garazu.json)
+- [Wylewka epoksydowa do garażu. Zużycie przy 2 mm, koszt i pierwszy wjazd](data/blog/wylewka-epoksydowa-do-garazu.json)
+- [Żywica epoksydowa do garażu czy poliuretan? Jak dobrać grunt, bazę i lakier](data/blog/jak-wybrac-zywice-do-garazu.json)
+- [Jaka posadzka żywiczna do garażu? Płatki, piasek kwarcowy czy barwione kruszywo](data/blog/jaka-posadzka-zywiczna-do-garazu.json)
+- [Epoxy garage floor po polsku. Jak odtworzyć efekt amerykańskiego garażu z płatkami](data/blog/epoxy-garage-floor.json)
+- [Żywica do garażu samodzielnie czy z wykonawcą? Pełny koszt na przykładzie 30 m²](data/blog/zywica-do-garazu-samodzielnie-czy-z-wykonawca.json)
+- [x] Test lokalny `node scripts/test-seo-blog.mjs` na wycinku repozytorium (56 opublikowanych plików) oraz kontrola HTML, liczby kolumn, cen netto, canonicali i linków przychodzących w serii. Bez pełnego builda.
+- [ ] Po scaleniu sprawdzić 7 adresów na produkcji, zdjęcia, CTA, sitemapę i kanoniczne URL. Po 7 i 28 dniach od wdrożenia porównać strony wejścia i zapytania w GSC, kontakty w GA4 oraz potwierdzone zlecenia w CRM. Dla nowych stron mierzyć od pierwszych wyświetleń. Sprawdzić nakładanie się zapytań między poradnikami.
+
 ## 22.12.2026 • Stan produkcji i prace w PR
 
 ### Produkcja po #140 • main 58129c8
